@@ -261,6 +261,19 @@ def test_every_html_page_has_watch_directory_backlink(site):
         assert 'href="https://watch.grokforum.site/?' not in html, path
 
 
+def test_every_html_page_has_eoe_notice(site):
+    addr = "privacy@" + "grokforum.site"
+    pages = sorted(site.rglob("*.html"))
+    assert pages, "expected built HTML pages"
+    for path in pages:
+        html = path.read_text(encoding="utf-8")
+        assert "E&amp;OE." in html, path
+        assert "E&OE." not in html, path
+        assert "Findings are subject to the source data." in html, path
+        assert 'Our methodology is published on the <a href="/method/">Method and sources</a> page.' in html, path
+        assert f'Report errors to <a href="mailto:{addr}">{addr}</a>; confirmed errors will be retracted.' in html, path
+
+
 def test_reviewed_oxpeckers_and_wc_department_are_on_the_register(site):
     assert "oxpeckers" in C.SOURCES
     assert C.SOURCES["oxpeckers"][1] == "https://oxpeckers.org/"
