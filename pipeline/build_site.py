@@ -2,21 +2,28 @@
 
 Usage: python pipeline/build_site.py [outdir]     (default: build/site)
 
-Output is deterministic (no timestamps), has no secrets and no third-party
-requests. By default every page carries a robots noindex meta, a visible DRAFT
-banner, and robots.txt Disallow: /. Indexing is a deploy-time opt-in only:
+Output has no secrets and no third-party requests. The DRAFT banner and the
+file manifest carry a figures date taken from the official layer CSVs and a
+last-updated date in Africa/Johannesburg (SAST). For a reproducible build,
+set CW_BUILD_DATE (YYYY-MM-DD) or SOURCE_DATE_EPOCH (UTC Unix timestamp);
+CW_BUILD_DATE wins if both are set. By default every page carries a robots
+noindex meta, a visible DRAFT banner, and robots.txt Disallow: /. Indexing is a deploy-time opt-in only:
 CW_INDEXABLE=1 and CW_SITE_HOST=crimewatch.grokforum.site must both be set;
 any other host is refused. The opt-in is never set in CI. Nothing here deploys
 or publishes. The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
 """
+import csv
 import hashlib
 import html
 import json
 import math
 import os
+import re
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -93,9 +100,79 @@ def resolve_indexable(indexable=None, host=None) -> bool:
 
 
 
+SAST = ZoneInfo("Africa/Johannesburg")
+FIGURES_PERIOD_FILES = (
+    DATA / "stations_q2_2026_27_layers.csv",
+    DATA / "districts_q2_2026_27_layers.csv",
+)
+
+
 # ---------------------------------------------------------------- helpers
 def e(text) -> str:
     return html.escape(str(text), quote=True)
+
+
+def _unique_period(path: Path) -> str:
+    if not path.is_file():
+        raise ContentError(f"official data file not found: {path.name}")
+    values = set()
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if not reader.fieldnames or "period" not in reader.fieldnames:
+            raise ContentError(f"{path.name}: missing period column")
+        for row in reader:
+            value = (row.get("period") or "").strip()
+            if value:
+                values.add(value)
+    if len(values) != 1:
+        found = sorted(values) or "none"
+        raise ContentError(f"{path.name}: expected one official period, found {found}")
+    return values.pop()
+
+
+def figures_as_of_text() -> str:
+    """Return the official figures period from the derived layer CSVs."""
+    periods = [_unique_period(path) for path in FIGURES_PERIOD_FILES]
+    if len(set(periods)) != 1:
+        raise ContentError("official layer files disagree on period: " + ", ".join(periods))
+    raw = periods[0]
+    # Display month ranges with an en dash, matching the rest of the site.
+    return re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", "–", raw)
+
+
+def _format_sast_date(when: datetime) -> str:
+    return f"{when.day} {when.strftime('%B %Y')} (SAST)"
+
+
+def last_updated_text() -> str:
+    """Return the build date in SAST.
+
+    CW_BUILD_DATE (YYYY-MM-DD, a calendar date in SAST) wins if set.
+    Otherwise SOURCE_DATE_EPOCH (UTC Unix timestamp) is converted to SAST.
+    Otherwise the current time in SAST is used.
+    """
+    raw_date = os.environ.get("CW_BUILD_DATE", "").strip()
+    raw_epoch = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
+    if raw_date:
+        try:
+            parsed = datetime.strptime(raw_date, "%Y-%m-%d")
+        except ValueError:
+            raise ContentError(f"CW_BUILD_DATE={raw_date!r} is not a YYYY-MM-DD date") from None
+        return _format_sast_date(parsed)
+    if raw_epoch:
+        try:
+            ts = int(raw_epoch)
+        except ValueError:
+            raise ContentError(f"SOURCE_DATE_EPOCH={raw_epoch!r} is not a Unix timestamp") from None
+        if ts < 0:
+            raise ContentError(f"SOURCE_DATE_EPOCH={raw_epoch!r} is not a Unix timestamp")
+        when = datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(SAST)
+        return _format_sast_date(when)
+    return _format_sast_date(datetime.now(SAST))
+
+
+def banner_dates() -> tuple[str, str]:
+    return figures_as_of_text(), last_updated_text()
 
 
 def src_links(ids) -> str:
@@ -124,6 +201,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
     )
     script_tags = "".join(f'<script src="{s}" defer></script>' for s in scripts)
     robots = "index, follow" if indexable else "noindex, nofollow"
+    figures_as_of, last_updated = banner_dates()
     return f"""<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -138,7 +216,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Edition of {e(C.EDITION)}. Official and civil-society figures are shown side by side and are never added together. Private victims and suspects appear only as totals.</p></div>
+<div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Figures as of {e(figures_as_of)}. Last updated {e(last_updated)}. Official and civil-society figures are shown side by side and are never added together. Private victims and suspects appear only as totals.</p></div>
 <header><p class="brand"><a href="/">CrimeWatch SA</a></p>
 <nav aria-label="Site"><ul>{nav}</ul></nav></header>
 <main id="main">
@@ -195,8 +273,10 @@ def map_payload(long_df, stations, districts, pop):
         st_rows.append({"s": r["station"], "d": r["district"], "p": r["province"],
                         "v": {k: [int(r[k]), int(r[f"{k}_q2_2025"])] for k in avail}})
     disputes = {k: [v["district_row"], v["station_rows_sum"]] for k, v in known.items()}
+    figures_as_of, last_updated = banner_dates()
     return {
-        "edition": C.EDITION,
+        "figures_as_of": figures_as_of,
+        "last_updated": last_updated,
         "period": "Jul–Sep 2026 (vs Jul–Sep 2025)",
         "source": C.SOURCES["saps_q2_xlsx"][1],
         "layers": [{"key": k, "label": lab, "available": ok} for k, lab, ok in LAYERS],
@@ -443,7 +523,10 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
     manifest = {rel: hashlib.sha256((out / rel).read_bytes()).hexdigest() for rel in sorted(files)}
-    (out / "manifest.json").write_text(json.dumps({"edition": C.EDITION, "files": manifest}, indent=2) + "\n")
+    figures_as_of, last_updated = banner_dates()
+    (out / "manifest.json").write_text(
+        json.dumps({"figures_as_of": figures_as_of, "last_updated": last_updated, "files": manifest}, indent=2) + "\n"
+    )
     return out
 
 
