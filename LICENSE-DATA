@@ -1,7 +1,7 @@
 # Licence for data, text and site content originated by this project
 
-Data, text and site content originated by this project (as distinct from
-the software, which is licensed under LICENSE) are licensed under the
+The following material originated by this project (as distinct from
+the software, which is licensed under LICENSE) is licensed under the
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 licence (CC BY-NC-SA 4.0):
 
@@ -9,14 +9,17 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 Attribution: Credit: grokforum.site (https://grokforum.site)
 
-This licence covers only material this project originated: editorial text,
-methodology, compiled registers, derived tables produced by the project,
-and the arrangement and presentation of the site. It does not cover
-official or third-party source material, which remains under its own
-terms. That includes, where present, government datasets and workbooks,
-Official Gazette instruments, Electoral Commission data, eTenders / OCDS
+This licence covers only the project's editorial text, methodology,
+scores and commentary, and the arrangement and presentation of the
+site. It does not cover official or third-party source material.
+Official-source figures, including derived aggregates and extracts,
+stay under the source's terms and are not relicensed by this
+repository. That includes, where present, government datasets and
+workbooks (including from SAPS, National Treasury and AGSA), Official
+Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS
 releases, municipal award registers, audit publications, news-outlet
-quotations and extracts, and public-domain basemaps such as Natural Earth.
+quotations and extracts, and public-domain basemaps such as Natural
+Earth.
 
 See README.md and COMMERCIAL.md.
 
