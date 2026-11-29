@@ -1,5 +1,7 @@
 # Licence for data, text and site content originated by this project
 
+Copyright (c) 2026 grokforum.site
+
 The following material originated by this project (as distinct from
 the software, which is licensed under LICENSE) is licensed under the
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
@@ -14,12 +16,37 @@ scores and commentary, and the arrangement and presentation of the
 site. It does not cover official or third-party source material.
 Official-source figures, including derived aggregates and extracts,
 stay under the source's terms and are not relicensed by this
+repository.
+
+## Scope by path
+
+The following paths, to the extent they are the project's editorial
+text, methodology, scores and commentary, or arrangement and
+presentation, are under this licence. Official-source figures,
+including derived aggregates and extracts, that appear in those files
+still stay under the source's terms:
+
+- `README.md`
+- `STATUS.md`
+- `changes/`
+- `pipeline/README.md`
+- `ci/certs/README.md`
+
+## Official and third-party material (not under this licence)
+
+This licence does not cover official or third-party source material.
+Official-source figures, including derived aggregates and extracts,
+stay under the source's terms and are not relicensed by this
 repository. That includes, where present, government datasets and
 workbooks (including from SAPS, National Treasury and AGSA), Official
 Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS
 releases, municipal award registers, audit publications, news-outlet
 quotations and extracts, and public-domain basemaps such as Natural
 Earth.
+
+
+`data/` (SAPS figures and derived aggregates, Natural Earth geojson, and other official extracts) stays under the source's terms.
+`ci/certs/saps-chain.pem` is excluded. It holds third-party public CA certificates used to fetch the official SAPS workbook, and is not licensed as project software or content.
 
 See README.md and COMMERCIAL.md.
 
