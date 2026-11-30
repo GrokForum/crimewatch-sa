@@ -3,6 +3,49 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-11-30",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official or news item with a fetched source was added on this lean morning run.",
+      "items": []
+    },
+    {
+      "date": "2026-11-29",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Cabinet's 27 November statement lists the appointment of a new national head of the Hawks. In a separate matter, the Hawks said two suspects were arrested in KwaZulu-Natal over an alleged R2 million bribe offered to a senior Hawks official. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-11-29-hawks-head",
+          "kind": "official",
+          "title": "Cabinet confirms new national head of the Hawks",
+          "place": "South Africa",
+          "summary": "In a statement issued on 27 November 2026 about the 25 November Cabinet meeting, Cabinet listed Lieutenant-General Nhlanhla Sibusiso Mkwanazi as National Head of the Directorate for Priority Crime Investigation (the Hawks). All Cabinet appointments are subject to verification of qualifications and security clearances.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "South African Government",
+              "url": "https://www.gov.za/news/cabinet-statements/media-briefings/statement-cabinet-meeting-wednesday-25-november-2026-27-nov"
+            }
+          ]
+        },
+        {
+          "id": "2026-11-29-hawks-bribe",
+          "kind": "news",
+          "title": "Two arrested over alleged R2 million bribe offered to a Hawks official",
+          "place": "KwaZulu-Natal",
+          "summary": "The Hawks said two suspects were arrested after allegedly offering a senior Hawks official R2 million, R1 million of it handed over, to interfere with investigations linked to uMngeni-uThukela Water. They face corruption charges, with a first appearance set for 30 November 2026 in the Durban Specialised Commercial Crimes Court. This records what was charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "EWN",
+              "url": "https://www.ewn.co.za/2026/11/28/two-arrested-in-kzn-over-r2m-bribe-linked-to-umngeni-uthukela-water-probe"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "compiled_sast": "about 06:00 SAST",
       "summary": "A Cabinet statement issued on 27 November about the 25 November meeting repeated official second-quarter changes; the murder decline of 3.5% is already on the published pages of this site. Former SARS commissioner Edward Kieswetter told the Madlanga Commission that 80 illicit-tobacco cases were handed to the NPA in 2025/26, with no progress to his knowledge. No headline quarterly figure changed.",
