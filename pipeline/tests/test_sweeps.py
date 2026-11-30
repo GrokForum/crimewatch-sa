@@ -561,6 +561,10 @@ def test_backfilled_sweep_days_have_cited_items():
             "2026-11-28-cabinet-q2": "Proven",
             "2026-11-28-kieswetter-commission": "Alleged",
         },
+        "2026-11-29": {
+            "2026-11-29-hawks-head": "Proven",
+            "2026-11-29-hawks-bribe": "Alleged",
+        },
     }
     for date, wanted in expected.items():
         assert date in by_date, date
@@ -570,6 +574,6 @@ def test_backfilled_sweep_days_have_cited_items():
         for ident, label in wanted.items():
             assert got[ident]["sources"], ident
             assert got[ident]["label"] == label, (ident, got[ident]["label"])
-    for date in ("2026-11-22", "2026-11-24"):
+    for date in ("2026-11-22", "2026-11-24", "2026-11-30"):
         assert by_date[date]["items"] == []
         assert by_date[date]["summary"] == sweeps.LEAN_EMPTY_SUMMARY
