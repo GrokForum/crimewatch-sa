@@ -6,7 +6,7 @@ The public licences in `LICENSE` and `LICENSE-DATA` allow free non-commercial us
 
 Permitted uses of the project's software, and of its editorial text, methodology, scores and commentary, and of the arrangement and presentation of the site, are the uses those licences allow.
 
-Commercial use of that material requires a written licence from the project. Any such licence may include a revenue share with the project.
+Commercial use of that material requires a written licence from the project. Any such licence will include a revenue share for the owner.
 
 To discuss a commercial licence, write to privacy@grokforum.site. That is the only published contact address.
 
