@@ -3,6 +3,12 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-11-30",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official or news item with a fetched source was added on this lean morning run.",
+      "items": []
+    },
+    {
       "date": "2026-11-29",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Cabinet's 27 November statement lists the appointment of a new national head of the Hawks. The Hawks said two suspects were arrested in KwaZulu-Natal over an alleged R2 million bribe offered to a senior Hawks official. No headline quarterly figure changed.",
