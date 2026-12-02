@@ -152,7 +152,7 @@ def _daily_dir_entries(root: Path):
     """Yield immediate child paths whose name is 'daily' when case-folded."""
     root = Path(root)
     try:
-        entries = root.iterdir()
+        entries = list(root.iterdir())
     except OSError:
         return
     for entry in entries:
