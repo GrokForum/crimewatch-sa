@@ -46,7 +46,10 @@ def test_pages_exist(site):
     assert "README.md" in cfg and "changes/" in cfg and "STATUS.md" in cfg
 
 
-def test_build_is_deterministic(site, tmp_path):
+def test_build_is_deterministic(tmp_path, monkeypatch):
+    monkeypatch.setenv("CW_BUILD_DATE", "2026-11-28")
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    site = bs.build(tmp_path / "once")
     other = bs.build(tmp_path / "again")
     for path in sorted(site.rglob("*")):
         if path.is_file():
@@ -446,6 +449,133 @@ def test_gate_catches_format_and_joiner_chars_around_at(site_copy):
     _inject(site_copy, "method/index.html", "<p>" + hidden + "</p>")
     fails = sg.check_site(site_copy, private_names=[])
     assert any("email pattern" in f for f in fails), fails
+
+
+# ---- RFC-008: banner dates derived from official data and the build ----
+_PIPELINE_SRC = (
+    ROOT / "pipeline" / "site_content.py",
+    ROOT / "pipeline" / "build_site.py",
+    ROOT / "pipeline" / "site_gate.py",
+)
+
+
+def _official_period_display():
+    import csv
+    values = set()
+    for name in ("stations_q2_2026_27_layers.csv", "districts_q2_2026_27_layers.csv"):
+        with (ROOT / "data" / name).open(newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                value = (row.get("period") or "").strip()
+                if value:
+                    values.add(value)
+    assert values == {"Jul-Sep 2026"}
+    return "Jul–Sep 2026"
+
+
+def test_no_stale_edition_constant():
+    literal_edition = re.compile(
+        r"""EDITION\s*=\s*['\"]|Edition of |figures_as_of\s*=\s*['\"]\d"""
+    )
+    for path in _PIPELINE_SRC:
+        text = path.read_text()
+        assert "EDITION" not in text, path.name
+        assert "Edition of" not in text, path.name
+        assert not literal_edition.search(text), path.name
+
+
+def test_banner_figures_as_of_matches_data(site):
+    period = _official_period_display()
+    expected = f"Figures as of {period}."
+    for rel in PAGES + ["404.html"]:
+        html = (site / rel).read_text()
+        assert expected in html, rel
+        assert "Edition of" not in html
+        assert "<strong>DRAFT.</strong>" in html
+    manifest = json.loads((site / "manifest.json").read_text())
+    assert manifest["figures_as_of"] == period
+    assert "edition" not in manifest
+    d = map_data(site)
+    assert d["figures_as_of"] == period
+    assert "edition" not in d
+
+
+def test_banner_last_updated_follows_cw_build_date(tmp_path, monkeypatch):
+    monkeypatch.setenv("CW_BUILD_DATE", "2026-01-15")
+    monkeypatch.delenv("SOURCE_DATE_EPOCH", raising=False)
+    out = bs.build(tmp_path / "dated")
+    expected = "Last updated 15 January 2026 (SAST)."
+    html = (out / "index.html").read_text()
+    assert expected in html
+    assert f"Figures as of {_official_period_display()}." in html
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["last_updated"] == "15 January 2026 (SAST)"
+    d = map_data(out)
+    assert d["last_updated"] == "15 January 2026 (SAST)"
+    assert sg.check_site(out, private_names=[]) == []
+
+
+def test_banner_last_updated_follows_source_date_epoch(tmp_path, monkeypatch):
+    # 28 November 2026, 00:30 SAST is still 27 November in UTC.
+    monkeypatch.delenv("CW_BUILD_DATE", raising=False)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1795818600")
+    out = bs.build(tmp_path / "epoch")
+    expected = "Last updated 28 November 2026 (SAST)."
+    assert expected in (out / "index.html").read_text()
+    assert expected in (out / "daily-sweeps" / "index.html").read_text()
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["last_updated"] == "28 November 2026 (SAST)"
+
+
+def test_cw_build_date_wins_over_source_date_epoch(tmp_path, monkeypatch):
+    monkeypatch.setenv("CW_BUILD_DATE", "2026-02-01")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1795818600")
+    out = bs.build(tmp_path / "both")
+    html = (out / "index.html").read_text()
+    assert "Last updated 1 February 2026 (SAST)." in html
+    assert "28 November 2026" not in html.split('<div class="draft"', 1)[1].split("</div>", 1)[0]
+
+
+def test_invalid_build_date_overrides_fail_closed(monkeypatch):
+    monkeypatch.setenv("CW_BUILD_DATE", "28 November 2026")
+    with pytest.raises(bs.ContentError, match="CW_BUILD_DATE"):
+        bs.last_updated_text()
+    monkeypatch.delenv("CW_BUILD_DATE")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "not-a-timestamp")
+    with pytest.raises(bs.ContentError, match="SOURCE_DATE_EPOCH"):
+        bs.last_updated_text()
+
+
+def test_mixed_or_missing_period_fails_closed(tmp_path, monkeypatch):
+    import shutil
+    src = ROOT / "data" / "stations_q2_2026_27_layers.csv"
+    fake_data = tmp_path / "data"
+    fake_data.mkdir()
+    shutil.copy(src, fake_data / src.name)
+    shutil.copy(ROOT / "data" / "districts_q2_2026_27_layers.csv", fake_data / "districts_q2_2026_27_layers.csv")
+    monkeypatch.setattr(bs, "FIGURES_PERIOD_FILES", (
+        fake_data / "stations_q2_2026_27_layers.csv",
+        fake_data / "districts_q2_2026_27_layers.csv",
+    ))
+    stations = fake_data / "stations_q2_2026_27_layers.csv"
+    text = stations.read_text().replace("Jul-Sep 2026", "Apr-Jun 2026", 1)
+    stations.write_text(text)
+    with pytest.raises(bs.ContentError, match="expected one official period"):
+        bs.figures_as_of_text()
+
+
+def test_layer_files_disagreeing_on_period_fails_closed(tmp_path, monkeypatch):
+    import shutil
+    fake_data = tmp_path / "data"
+    fake_data.mkdir()
+    stations = fake_data / "stations_q2_2026_27_layers.csv"
+    districts = fake_data / "districts_q2_2026_27_layers.csv"
+    shutil.copy(ROOT / "data" / "stations_q2_2026_27_layers.csv", stations)
+    shutil.copy(ROOT / "data" / "districts_q2_2026_27_layers.csv", districts)
+    monkeypatch.setattr(bs, "FIGURES_PERIOD_FILES", (stations, districts))
+    # Each file stays internally consistent; the two files disagree.
+    stations.write_text(stations.read_text().replace("Jul-Sep 2026", "Apr-Jun 2026"))
+    with pytest.raises(bs.ContentError, match="disagree on period"):
+        bs.figures_as_of_text()
 
 
 def test_home_page_has_goatcounter_pixel_and_badge_only(site):

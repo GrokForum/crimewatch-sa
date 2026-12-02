@@ -128,8 +128,8 @@ TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9]+")
 INCIDENT_AGG_RE = re.compile(r"\b87\b[^.<]{0,60}\bincident", re.IGNORECASE)
 PHONE_LOOSE_RE = re.compile(r"(?:\+27|\b0)[ -]?[1-8][0-9][ -]?[0-9]{3}[ -]?[0-9]{4}\b")
 
-MAP_TOP_KEYS = {"edition", "period", "source", "layers", "noData", "provinces",
-                "districts", "stations", "districtDisputes"}
+MAP_TOP_KEYS = {"figures_as_of", "last_updated", "period", "source", "layers", "noData",
+                "provinces", "districts", "stations", "districtDisputes"}
 MAP_ROW_KEYS = {"districts": {"d", "p", "v"}, "stations": {"s", "d", "p", "v"}}
 
 

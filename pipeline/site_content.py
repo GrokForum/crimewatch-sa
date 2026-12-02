@@ -1,4 +1,4 @@
-"""Public content for the CrimeWatch SA site (edition of 20 November 2026).
+"""Public content for the CrimeWatch SA site.
 
 Every figure row carries a fact label from the MediaWatch SA methodology and at
 least one source id from SOURCES. The site builder refuses to build if a label
@@ -10,7 +10,6 @@ combinations for private incidents. No organised-crime figures are named.
 Public officials appear only in their public role.
 """
 
-EDITION = "20 November 2026"
 LABELS = ("Proven", "Established", "Alleged", "Disputed", "Not established")
 
 Q2_PDF = "https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf"
