@@ -2,9 +2,11 @@
 
 Usage: python pipeline/build_site.py [outdir]     (default: build/site)
 
-Output has no secrets and no third-party requests. The DRAFT banner and the
-file manifest carry a figures date taken from the official layer CSVs and a
-last-updated date in Africa/Johannesburg (SAST). For a reproducible build,
+Output has no secrets, no third-party scripts, and no cookies. The home page
+loads only the cookieless GoatCounter pixel and official SVG badge. The DRAFT
+banner and the file manifest carry a figures date taken from the official
+layer CSVs and a last-updated date in Africa/Johannesburg (SAST). For a
+reproducible build,
 set CW_BUILD_DATE (YYYY-MM-DD) or SOURCE_DATE_EPOCH (UTC Unix timestamp);
 CW_BUILD_DATE wins if both are set. By default every page carries a robots
 noindex meta, a visible DRAFT banner, and robots.txt Disallow: /. Indexing is a deploy-time opt-in only:
