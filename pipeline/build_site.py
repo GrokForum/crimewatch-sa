@@ -60,8 +60,21 @@ PAGES = [
     ("/method/", "Method and sources"),
 ]
 
-CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; "
+CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
+       "img-src 'self' https://grokforum.goatcounter.com; "
        "base-uri 'none'; form-action 'none'")
+GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
+GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
+GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
+GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
+GC_HOME_MARKUP = f"<p>{GC_PIXEL_IMG}{GC_BADGE_IMG}</p>"
+JEKYLL_CONFIG = (
+    "# CrimeWatch SA public draft site. Keep the repo README off the site.\n"
+    "exclude:\n"
+    "  - README.md\n"
+    "  - changes/\n"
+    "  - STATUS.md\n"
+)
 
 APPROVED_SITE_HOST = "crimewatch.grokforum.site"
 PRIVACY_EMAIL = "privacy@grokforum.site"
@@ -148,7 +161,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 <p>Privacy contact: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
 <p><a href="{e(C.SOURCES['watch_directory'][1])}" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
-<p>{e("E&OE")}. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method and sources</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p></footer>
+<p>{e("E&OE")}. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method and sources</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p>{GC_HOME_MARKUP if path == "/" else ""}</footer>
 </body>
 </html>
 """
@@ -338,6 +351,8 @@ def method_page(indexable=False):
 <h2>Privacy</h2><ul>{popia}</ul>
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
+<h2>How this site treats visitors</h2>
+<p>The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. The privacy contact is already in the footer.</p>
 <h2>Source register</h2>
 <table><thead><tr><th>Source</th><th>Type</th><th>Link</th></tr></thead><tbody>{reg}</tbody></table>"""
     return page("/method/", "Method and sources", body, indexable=indexable)
@@ -429,6 +444,7 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         "daily-sweeps/index.html": daily_sweeps_page(catalog, indexable=live),
         "404.html": not_found_page(indexable=live),
         "robots.txt": robots,
+        "_config.yml": JEKYLL_CONFIG,
         "assets/map-data.js": "window.CW_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
         "assets/sweeps-data.js": "window.CW_SWEEPS = " + json.dumps(sweep_payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
     }
