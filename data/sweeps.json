@@ -3,6 +3,98 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-02",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "The North West Provincial Initiation Coordinating Committee said 21 children had been rescued from illegal initiation schools and seven people arrested. SABC News reported that Orange Farm police had opened 51 missing persons cases between 14 and 30 November and set up a task team on incidents linked to initiation schools. Police said three people were shot dead in Khayelitsha and that a police officer was a possible suspect. Court reports from the last 24 hours on the Lavender Hill mass-shooting case and the Phala Phala farm theft sentences are listed below. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-02-nw-initiation-rescues",
+          "kind": "official",
+          "title": "North West committee reports children rescued from illegal initiation schools",
+          "place": "Ngaka Modiri Molema and Bojanala Platinum districts, North West",
+          "summary": "In a statement dated 1 December 2026, the North West Provincial Initiation Coordinating Committee (PICC) said that, following reports of minors being forcibly taken to illegal initiation schools, 21 children were rescued: five in Letlhabile in Bojanala Platinum, where the school was shut down, and 14 from Majemantsho, Sannieshof, Mareetsane and Dithakong villages in Ngaka Modiri Molema. In a separate intervention in Mareetsane, it said a man was arrested for allegedly operating an illegal initiation school without meeting the requirements of the Customary Initiation Act, and that two of the five initiates in his care sustained serious injuries and were hospitalised. The statement says the operation led to seven arrests: five principals and two caregivers. The second initiation intake in the province is on 8 December 2026. The rescue figures are the committee's own account; the arrests record what was alleged, not what has been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "South African Government",
+              "url": "https://www.gov.za/news/media-statements/north-west-traditional-affairs-condemns-abduction-minors-initiation-schools"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-orange-farm-missing",
+          "kind": "news",
+          "title": "Orange Farm police open 51 missing persons cases linked to initiation schools",
+          "place": "Orange Farm, Gauteng",
+          "summary": "SABC News reported on 1 December 2026 that police had opened 51 missing persons cases in just over two weeks, involving both children and adults, and that Orange Farm police had set up a task team to investigate incidents linked to initiation schools after 51 missing persons cases were opened between 14 and 30 November. SABC News also reported a Gauteng CoGTA spokesperson as saying that criminals are exploiting initiation practices to abduct boys without parental consent. The 51 figure is a count of missing persons cases opened, not a count of confirmed abductions.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127739487392526364"
+            },
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127823224654139819"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-khayelitsha-ipid",
+          "kind": "news",
+          "title": "Three people shot dead in Khayelitsha; a police officer is a possible suspect",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "In an IOL report dated 1 December 2026, the Western Cape SAPS provincial head of media communication said three people were shot and killed in an incident in Khayelitsha the previous night and that, as a police officer is a possible suspect, the matter had been handed to the Independent Police Investigative Directorate (IPID). An IPID spokesperson said the case was under investigation, that the suspect was arrested and under police guard, that no child was involved, and that all the deceased were civilians. The report describes this as a developing story. The suspect is not named. This records what police and IPID said, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/weekend-argus/news/2026-12-01-police-officer-possible-suspect-after-three-killed-in-khayelitsha/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-lavender-hill-bail",
+          "kind": "news",
+          "title": "Lavender Hill mass-shooting accused abandon bail application",
+          "place": "Lavender Hill, Western Cape",
+          "summary": "IOL reported on 1 December 2026 that four men arrested over the mass shooting in Blode Street, Lavender Hill, on Saturday, 24 October 2026, in which five people were killed and three injured, abandoned their bail application in the Wynberg Magistrate's Court. The report says they were formally charged with five counts of murder, three counts of attempted murder, possession of a firearm and possession of ammunition, and that police believe the motive is gang-related. The Western Cape Police Commissioner said firearms seized at a Muizenberg roadblock the morning after the shooting were linked to it by ballistic testing. The case was postponed to 4 March 2027 for further investigation. The accused are not named. The charges and the police account of motive are what was alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-phala-phala-sentences",
+          "kind": "news",
+          "title": "Two people sentenced for the theft at the Phala Phala farm",
+          "place": "Modimolle, Limpopo",
+          "summary": "The Mail & Guardian reported that the Modimolle Regional Court in Limpopo, having convicted two people on 2 November 2026 of stealing $580 000 from President Cyril Ramaphosa's Phala Phala farm in February 2020, sentenced them on 1 December. One, described in the report as the mastermind, received five years for conspiracy to commit housebreaking with intent to steal and theft, five years for housebreaking and 10 years for money laundering; the money-laundering sentence runs concurrently with the others, so he will serve 10 years. The other, a former temporary domestic worker at the farm, was sentenced to five years. A third accused was acquitted of all charges. The report says the magistrate said the two could be eligible for parole after 10 months, depending on their behaviour, but would then be under correctional supervision. The convicted people are not named here.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "Mail & Guardian",
+              "url": "https://mg.co.za/news/south-africa/2026-12-01-10-years-in-jail-for-phala-phala-farm-theft-mastermind/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-01",
       "compiled_sast": "about 15:15 SAST",
       "summary": "SAnews reported Acting Minister Cachalia's Operation Prosper figures for Cape Flats and Eastern Cape precincts from April to September 2026. AfriForum submitted a report on 47 selected farm attacks to the UN Special Rapporteur on torture and marked 1 December as its first International Day against farm murders. Police said two farm workers were found dead in the Klerkskraal area on 25 November and five suspects were arrested. Other court and arrest reports from the last 24 hours are listed below. No headline quarterly figure changed.",
