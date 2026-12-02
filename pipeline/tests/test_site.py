@@ -562,6 +562,22 @@ def test_mixed_or_missing_period_fails_closed(tmp_path, monkeypatch):
     with pytest.raises(bs.ContentError, match="expected one official period"):
         bs.figures_as_of_text()
 
+
+def test_layer_files_disagreeing_on_period_fails_closed(tmp_path, monkeypatch):
+    import shutil
+    fake_data = tmp_path / "data"
+    fake_data.mkdir()
+    stations = fake_data / "stations_q2_2026_27_layers.csv"
+    districts = fake_data / "districts_q2_2026_27_layers.csv"
+    shutil.copy(ROOT / "data" / "stations_q2_2026_27_layers.csv", stations)
+    shutil.copy(ROOT / "data" / "districts_q2_2026_27_layers.csv", districts)
+    monkeypatch.setattr(bs, "FIGURES_PERIOD_FILES", (stations, districts))
+    # Each file stays internally consistent; the two files disagree.
+    stations.write_text(stations.read_text().replace("Jul-Sep 2026", "Apr-Jun 2026"))
+    with pytest.raises(bs.ContentError, match="disagree on period"):
+        bs.figures_as_of_text()
+
+
 def test_home_page_has_goatcounter_pixel_and_badge_only(site):
     home = (site / "index.html").read_text(encoding="utf-8")
     assert home.count(bs.GC_PIXEL_IMG) == 1
