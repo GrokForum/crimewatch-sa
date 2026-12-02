@@ -40,8 +40,10 @@ def map_data(site):
 
 
 def test_pages_exist(site):
-    for rel in PAGES + ["404.html", "robots.txt", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "manifest.json"]:
+    for rel in PAGES + ["404.html", "robots.txt", "_config.yml", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "manifest.json"]:
         assert (site / rel).is_file(), rel
+    cfg = (site / "_config.yml").read_text(encoding="utf-8")
+    assert "README.md" in cfg and "changes/" in cfg and "STATUS.md" in cfg
 
 
 def test_build_is_deterministic(site, tmp_path):
@@ -444,3 +446,41 @@ def test_gate_catches_format_and_joiner_chars_around_at(site_copy):
     _inject(site_copy, "method/index.html", "<p>" + hidden + "</p>")
     fails = sg.check_site(site_copy, private_names=[])
     assert any("email pattern" in f for f in fails), fails
+
+
+def test_home_page_has_goatcounter_pixel_and_badge_only(site):
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert home.count(bs.GC_PIXEL_IMG) == 1
+    assert home.count(bs.GC_BADGE_IMG) == 1
+    assert 'p=/crimewatch/' in home
+    assert "/counter//crimewatch/.svg" in home
+    assert "count.js" not in home and "gc.zgo.at" not in home
+    assert f'content="{bs.CSP}"' in home
+    for rel in PAGES + ["404.html"]:
+        if rel == "index.html":
+            continue
+        html = (site / rel).read_text(encoding="utf-8")
+        assert bs.GC_PIXEL_SRC not in html and bs.GC_BADGE_SRC not in html, rel
+        assert "count.js" not in html and "gc.zgo.at" not in html, rel
+        assert f'content="{bs.CSP}"' in html, rel
+
+
+def test_method_page_discloses_home_page_goatcounter_badge(site):
+    html = (site / "method" / "index.html").read_text(encoding="utf-8")
+    assert "How this site treats visitors" in html
+    assert "fetched from GoatCounter on each home-page view" in html
+    assert "privacy@grokforum.site" in html
+    assert "Disallow: /" in (site / "robots.txt").read_text(encoding="utf-8")
+
+
+def test_gate_requires_exact_goatcounter_csp_and_home_only_markup(site, site_copy):
+    html = (site_copy / "index.html").read_text(encoding="utf-8")
+    (site_copy / "index.html").write_text(html.replace(bs.CSP, "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"), encoding="utf-8")
+    fails = sg.check_site(site_copy, private_names=[])
+    assert any("inexact Content-Security-Policy" in f for f in fails), fails
+    other = site_copy / "method" / "index.html"
+    other.write_text(other.read_text(encoding="utf-8").replace("</footer>", bs.GC_HOME_MARKUP + "</footer>"), encoding="utf-8")
+    # restore home CSP so the method-page badge is the point of this check
+    (site_copy / "index.html").write_text(html, encoding="utf-8")
+    fails = sg.check_site(site_copy, private_names=[])
+    assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails

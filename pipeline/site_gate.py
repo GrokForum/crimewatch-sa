@@ -47,8 +47,16 @@ BANNED_HASHES_FILE = Path(__file__).resolve().parent / "banned_terms.sha256"
 
 REQUIRED_PAGES = ["index.html", "heat-map/index.html", "high-profile/index.html",
                   "media-gap/index.html", "daily-sweeps/index.html",
-                  "method/index.html", "robots.txt"]
-TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt"}
+                  "method/index.html", "robots.txt", "_config.yml"]
+TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml"}
+GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
+GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
+GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
+GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
+EXPECTED_CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
+                "img-src 'self' https://grokforum.goatcounter.com; "
+                "base-uri 'none'; form-action 'none'")
+JEKYLL_EXCLUDES = ("README.md", "changes/", "STATUS.md")
 
 HIDDEN_TAGS = ("template", "textarea", "noscript", "script", "style")
 HIDDEN_META = re.compile(r"(?is)<meta\b[^>]*\bnoindex\b")
@@ -265,10 +273,20 @@ def check_html(site: Path, rel: str, text: str, allowed_urls: set, indexable: bo
     if "DRAFT" not in p.draft_text:
         fails.append(f"{rel}: missing visible DRAFT banner")
     csp = p.meta.get("content-security-policy", "")
-    if "default-src 'none'" not in csp or "script-src 'self'" not in csp:
-        fails.append(f"{rel}: missing or weak Content-Security-Policy meta")
+    if csp != EXPECTED_CSP:
+        fails.append(f"{rel}: missing or inexact Content-Security-Policy meta")
     if p.inline_script:
         fails.append(f"{rel}: inline script")
+    if "count.js" in text or "gc.zgo.at" in text:
+        fails.append(f"{rel}: has a GoatCounter script")
+    is_home = rel == "index.html"
+    if is_home:
+        if text.count(GC_PIXEL_IMG) != 1:
+            fails.append(f"{rel}: missing the GoatCounter count pixel")
+        if text.count(GC_BADGE_IMG) != 1:
+            fails.append(f"{rel}: missing the official GoatCounter SVG badge")
+    elif GC_PIXEL_SRC in text or GC_BADGE_SRC in text or "/count?p=" in text or "/counter/" in text:
+        fails.append(f"{rel}: must not have a GoatCounter pixel or badge")
     if p.handlers:
         fails.append(f"{rel}: inline event handler {p.handlers[0]}")
     for src in p.scripts + p.styles:
@@ -343,6 +361,16 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
                 fails.append("robots.txt: must contain 'Allow: /' when indexing is opted in")
         elif not re.search(r"(?m)^Disallow:\s*/\s*$", rtxt):
             fails.append("robots.txt: must contain 'Disallow: /' until publishing is approved")
+    cfg = site / "_config.yml"
+    if cfg.is_file():
+        cfg_text = cfg.read_text(encoding="utf-8")
+        for name in JEKYLL_EXCLUDES:
+            if name not in cfg_text:
+                fails.append(f"_config.yml: must exclude {name}")
+    if "method/index.html" in {p.relative_to(site).as_posix() for p in site.rglob("*.html")}:
+        method_html = (site / "method" / "index.html").read_text(encoding="utf-8")
+        if "fetched from GoatCounter on each home-page view" not in method_html:
+            fails.append("method/index.html does not say the visible badge is fetched from GoatCounter on each home-page view")
     for path in sorted(site.rglob("*")):
         if not path.is_file():
             continue
