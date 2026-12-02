@@ -2,6 +2,7 @@
 import json
 import shutil
 from datetime import date, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -358,3 +359,20 @@ def test_build_succeeds_into_a_missing_out_directory(tmp_path):
     assert (out / "index.html").is_file()
     assert (out / "manifest.json").is_file()
     assert (out / "robots.txt").is_file()
+
+
+def test_daily_dir_entries_catches_oserror_raised_while_iterating(tmp_path, monkeypatch):
+    missing = tmp_path / "no-such-out"
+    assert not missing.exists()
+
+    def lazy_iterdir(self):
+        def gen():
+            raise FileNotFoundError(
+                2, "No such file or directory", str(self)
+            )
+            yield  # pragma: no cover
+
+        return gen()
+
+    monkeypatch.setattr(Path, "iterdir", lazy_iterdir)
+    assert dr.daily_tree_present(missing) is False
