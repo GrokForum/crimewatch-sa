@@ -3,6 +3,279 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-02",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "The North West Provincial Initiation Coordinating Committee said 21 children had been rescued from illegal initiation schools and seven people arrested. SABC News reported that Orange Farm police had opened 51 missing persons cases between 14 and 30 November and set up a task team on incidents linked to initiation schools. Police said three people were shot dead in Khayelitsha and that a police officer was a possible suspect. Court reports from the last 24 hours on the Lavender Hill mass-shooting case and the Phala Phala farm theft sentences are listed below. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-02-nw-initiation-rescues",
+          "kind": "official",
+          "title": "North West committee reports children rescued from illegal initiation schools",
+          "place": "Ngaka Modiri Molema and Bojanala Platinum districts, North West",
+          "summary": "In a statement dated 1 December 2026, the North West Provincial Initiation Coordinating Committee (PICC) said that, following reports of minors being forcibly taken to illegal initiation schools, 21 children were rescued: five in Letlhabile in Bojanala Platinum, where the school was shut down, and 14 from Majemantsho, Sannieshof, Mareetsane and Dithakong villages in Ngaka Modiri Molema. In a separate intervention in Mareetsane, it said a man was arrested for allegedly operating an illegal initiation school without meeting the requirements of the Customary Initiation Act, and that two of the five initiates in his care sustained serious injuries and were hospitalised. The statement says the operation led to seven arrests: five principals and two caregivers. The second initiation intake in the province is on 8 December 2026. The rescue figures are the committee's own account; the arrests record what was alleged, not what has been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "South African Government",
+              "url": "https://www.gov.za/news/media-statements/north-west-traditional-affairs-condemns-abduction-minors-initiation-schools"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-orange-farm-missing",
+          "kind": "news",
+          "title": "Orange Farm police open 51 missing persons cases linked to initiation schools",
+          "place": "Orange Farm, Gauteng",
+          "summary": "SABC News reported on 1 December 2026 that police had opened 51 missing persons cases in just over two weeks, involving both children and adults, and that Orange Farm police had set up a task team to investigate incidents linked to initiation schools after 51 missing persons cases were opened between 14 and 30 November. SABC News also reported a Gauteng CoGTA spokesperson as saying that criminals are exploiting initiation practices to abduct boys without parental consent. The 51 figure is a count of missing persons cases opened, not a count of confirmed abductions.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127739487392526364"
+            },
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127823224654139819"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-khayelitsha-ipid",
+          "kind": "news",
+          "title": "Three people shot dead in Khayelitsha; a police officer is a possible suspect",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "In an IOL report dated 1 December 2026, the Western Cape SAPS provincial head of media communication said three people were shot and killed in an incident in Khayelitsha the previous night and that, as a police officer is a possible suspect, the matter had been handed to the Independent Police Investigative Directorate (IPID). An IPID spokesperson said the case was under investigation, that the suspect was arrested and under police guard, that no child was involved, and that all the deceased were civilians. The report describes this as a developing story. The suspect is not named. This records what police and IPID said, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/weekend-argus/news/2026-12-01-police-officer-possible-suspect-after-three-killed-in-khayelitsha/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-lavender-hill-bail",
+          "kind": "news",
+          "title": "Lavender Hill mass-shooting accused abandon bail application",
+          "place": "Lavender Hill, Western Cape",
+          "summary": "IOL reported on 1 December 2026 that four men arrested over the mass shooting in Blode Street, Lavender Hill, on Saturday, 24 October 2026, in which five people were killed and three injured, abandoned their bail application in the Wynberg Magistrate's Court. The report says they were formally charged with five counts of murder, three counts of attempted murder, possession of a firearm and possession of ammunition, and that police believe the motive is gang-related. The Western Cape Police Commissioner said firearms seized at a Muizenberg roadblock the morning after the shooting were linked to it by ballistic testing. The case was postponed to 4 March 2027 for further investigation. The accused are not named. The charges and the police account of motive are what was alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-02-phala-phala-sentences",
+          "kind": "news",
+          "title": "Two people sentenced for the theft at the Phala Phala farm",
+          "place": "Modimolle, Limpopo",
+          "summary": "The Mail & Guardian reported that the Modimolle Regional Court in Limpopo, having convicted two people on 2 November 2026 of stealing $580 000 from President Cyril Ramaphosa's Phala Phala farm in February 2020, sentenced them on 1 December. One, described in the report as the mastermind, received five years for conspiracy to commit housebreaking with intent to steal and theft, five years for housebreaking and 10 years for money laundering; the money-laundering sentence runs concurrently with the others, so he will serve 10 years. The other, a former temporary domestic worker at the farm, was sentenced to five years. A third accused was acquitted of all charges. The report says the magistrate said the two could be eligible for parole after 10 months, depending on their behaviour, but would then be under correctional supervision. The convicted people are not named here.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "Mail & Guardian",
+              "url": "https://mg.co.za/news/south-africa/2026-12-01-10-years-in-jail-for-phala-phala-farm-theft-mastermind/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "compiled_sast": "about 15:15 SAST",
+      "summary": "SAnews reported Acting Minister Cachalia's Operation Prosper figures for Cape Flats and Eastern Cape precincts from April to September 2026. AfriForum submitted a report on 47 selected farm attacks to the UN Special Rapporteur on torture and marked 1 December as its first International Day against farm murders. Police said two farm workers were found dead in the Klerkskraal area on 25 November and five suspects were arrested. Other court and arrest reports from the last 24 hours are listed below. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-01-operation-prosper",
+          "kind": "official",
+          "title": "Acting Minister reports Operation Prosper figures for Cape Flats and Eastern Cape",
+          "place": "Cape Flats and Eastern Cape",
+          "summary": "In a SAnews report dated 1 December 2026, Acting Minister of Police Firoz Cachalia, responding to questions for oral reply in the National Assembly recently (the sitting date is not given), said reported murders in Cape Flats precincts fell by 15.4% and attempted murders by 8% from 1 April to 30 September 2026. He said reported murders in the Eastern Cape fell by 8% and attempted murders by 27% over the same period, and that the figures were verified by the Statistician-General. He said nearly 46,000 joint patrols, 1,404 roadblocks and checkpoints and 2,398 search operations had been conducted, and that 43 illegal firearms had been recovered on the Cape Flats. These are the Minister's figures as reported, not a change to the published national SAPS second-quarter pack.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "SAnews",
+              "url": "https://www.sanews.gov.za/south-africa/operation-prosper-makes-progress"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-01-afriforum-un",
+          "kind": "civil-society",
+          "title": "AfriForum submits farm-attack report to the UN Special Rapporteur on torture",
+          "place": "South Africa",
+          "summary": "On 30 November 2026, AfriForum said its Deputy CEO had submitted the organisation's report More than robbery: Violence during attacks on farms and smallholdings in South Africa (2019–2025) to the UN Special Rapporteur on torture. A covering letter dated 26 November 2026, published with the submission, says the report examines 47 violent farm attacks in that period. AfriForum marked 1 December as its first International Day against farm murders. The letter says AfriForum applies its own working definition of torture, which does not require official involvement, and makes no legal determination that any incident meets the definition in Article 1 of the UN Convention against Torture. The submission describes violence in the selected cases; it does not show how often such violence occurs across all farm attacks.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "AfriForum",
+              "url": "https://www.artikels.afriforum.co.za/en/afriforum-submits-report-on-the-brutality-of-farm-attacks-to-the-un-requests-an-investigation/"
+            },
+            {
+              "title": "AfriForum letter to the Special Rapporteur, 26 November 2026",
+              "url": "https://www.artikels.afriforum.co.za/wp-content/uploads/2026/11/Dr-Perez-Sales-November-2026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-01-klerkskraal",
+          "kind": "news",
+          "title": "Police report two farm workers killed and five arrests in Klerkskraal",
+          "place": "Klerkskraal, North West",
+          "summary": "North West police said a farm owner discovered the bodies of two farm workers, aged 44 and 46, on the afternoon of 25 November 2026 in the Klerkskraal policing area. A police spokesperson said one was found in the veld with his hands tied and the other in a residence on the farm, and that both had visible injuries. Police said five suspects, aged between 20 and 54, were arrested on 26 November and were expected to appear in the Ventersdorp Magistrates' Court on 30 November. Police said confessions had linked the suspects to a stock-theft syndicate and that stock theft was believed to be the motive; that motive is the police account, not a finding. The outcome of the 30 November appearance had not been reported in the source used here. This records what police announced, not what has been proven in court.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-11-30-five-arrested-after-two-farm-workers-murdered-in-north-west/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-01-hawks-impersonation",
+          "kind": "news",
+          "title": "Two police officials appear in court over alleged impersonation of Hawks members",
+          "place": "Pretoria, Gauteng",
+          "summary": "The Hawks said two police officials, aged 42 and 51, stationed at the Tactical Operation Management Section in Pretoria, and a 42-year-old civilian were arrested on Monday, 30 November 2026, and appeared in the Pretoria Magistrates' Court on Tuesday, 1 December, on charges of corruption and kidnapping. A SAPS statement published on 1 December said the suspects allegedly posed as Hawks members on 19 January (the year is not stated in the published statement), searched a Pretoria businessman's home without a warrant, and extorted R100,000. This records what was charged and what police alleged, not what has been proven. The officials, the civilian and the complainant are not named.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/thepost/news/2026-12-01-police-officials-posing-as-hawks-members-charged-for-kidnapping-and-extorting-businessman/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-01-belhar-arrest",
+          "kind": "news",
+          "title": "Hawks arrest a suspect in the killing of an off-duty Belhar constable",
+          "place": "Belhar, Western Cape",
+          "summary": "The Hawks, with Delft SAPS Visible Policing, arrested a 25-year-old man on 29 November 2026 in connection with the killing of an off-duty 28-year-old police constable attached to the Belhar Crime Prevention Unit. The officer was shot in Belhar on 11 November at about 00:50. A Hawks spokesperson said the constable had confronted a person who was allegedly trying to rob his cousin, and that the person then drew a firearm and shot the constable in the chest; that account is what was alleged, not a finding. The arrested man was expected to appear in the Bellville Magistrate's Court on 30 November on charges of murder and attempted murder. The accused is not named. This records what was charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-11-30-man-accused-of-killing-off-duty-belhar-police-officer-to-appear-in-court/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-01-high-court-bail",
+          "kind": "news",
+          "title": "High Court grants bail to a former senior municipal police official and five co-accused",
+          "place": "Pretoria, Gauteng",
+          "summary": "On Tuesday, 1 December 2026, the Pretoria High Court granted R10,000 bail each to a former senior Ekurhuleni municipal police official and five co-accused, overturning an earlier refusal by the Brakpan Magistrate's Court. They face charges of murder, robbery with aggravating circumstances, and defeating or obstructing the administration of justice in the case of a Brakpan businessman whose body was allegedly dumped at Spaarwater Dam in Duduza, Nigel. The report says Judge Jacobus Strydom found exceptional circumstances, including the absence of direct evidence linking several of the accused to the alleged assault and killing, and a State concession that some accused were not directly involved. The accused and the deceased are not named here. The bail ruling is a court order; the charges remain alleged and have not been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/christmas-at-home-for-julius-mkhwanazi-after-high-court-bail-victory/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official or news item with a fetched source was added on this lean morning run.",
+      "items": []
+    },
+    {
+      "date": "2026-11-29",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Cabinet's 27 November statement lists the appointment of a new national head of the Hawks. In a separate matter, the Hawks said two suspects were arrested in KwaZulu-Natal over an alleged R2 million bribe offered to a senior Hawks official. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-11-29-hawks-head",
+          "kind": "official",
+          "title": "Cabinet confirms new national head of the Hawks",
+          "place": "South Africa",
+          "summary": "In a statement issued on 27 November 2026 about the 25 November Cabinet meeting, Cabinet listed Lieutenant-General Nhlanhla Sibusiso Mkwanazi as National Head of the Directorate for Priority Crime Investigation (the Hawks). All Cabinet appointments are subject to verification of qualifications and security clearances.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "South African Government",
+              "url": "https://www.gov.za/news/cabinet-statements/media-briefings/statement-cabinet-meeting-wednesday-25-november-2026-27-nov"
+            }
+          ]
+        },
+        {
+          "id": "2026-11-29-hawks-bribe",
+          "kind": "news",
+          "title": "Two arrested over alleged R2 million bribe offered to a Hawks official",
+          "place": "KwaZulu-Natal",
+          "summary": "The Hawks said two suspects were arrested after allegedly offering a senior Hawks official R2 million, R1 million of it handed over, to interfere with investigations linked to uMngeni-uThukela Water. They face corruption charges, with a first appearance set for 30 November 2026 in the Durban Specialised Commercial Crimes Court. This records what was charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "EWN",
+              "url": "https://www.ewn.co.za/2026/11/28/two-arrested-in-kzn-over-r2m-bribe-linked-to-umngeni-uthukela-water-probe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "A Cabinet statement issued on 27 November about the 25 November meeting repeated official second-quarter changes; the murder decline of 3.5% is already on the published pages of this site. Former SARS commissioner Edward Kieswetter told the Madlanga Commission that 80 illicit-tobacco cases were handed to the NPA in 2025/26, with no progress to his knowledge. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-11-28-cabinet-q2",
+          "kind": "official",
+          "title": "Cabinet statement on second-quarter crime statistics",
+          "place": "South Africa",
+          "summary": "In a statement issued on 27 November 2026 about the 25 November Cabinet meeting, Cabinet said murders declined by 3.5% between 1 July and 30 September 2026 compared with the same period in 2025, truck hijackings dropped by 27.9%, and robberies at residences and businesses both declined by 7%. These are the SAPS counts of recorded crime as Cabinet quoted them. The murder decline of 3.5% is already on the published pages of this site. The truck-hijacking and robbery figures Cabinet quoted are official SAPS counts, but they are not shown on the published pages.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "South African Government",
+              "url": "https://www.gov.za/news/cabinet-statements/media-briefings/statement-cabinet-meeting-wednesday-25-november-2026-27-nov"
+            }
+          ]
+        },
+        {
+          "id": "2026-11-28-kieswetter-commission",
+          "kind": "news",
+          "title": "Madlanga Commission hears evidence on illicit-tobacco cases",
+          "place": "South Africa",
+          "summary": "On 25 November 2026, former SARS commissioner Edward Kieswetter told the Madlanga Commission there is a gap between SARS, the police, the Hawks and the NPA. He pointed to more than 80 SARS investigations into illicit-tobacco syndicates, and said that in 2025/26 SARS handed 80 illicit-tobacco cases to the NPA, “with no progress to my knowledge.” He argued that the state should follow the money and freeze assets, not only make arrests. This is testimony to a commission and has not been tested.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "Daily Maverick",
+              "url": "https://www.dailymaverick.co.za/article/2026-11-25-follow-the-money-to-dismantle-organised-crime-kieswetter-tells-madlanga-commission/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "compiled_sast": "about 05:55 SAST",
       "summary": "Parliament’s Police Committee said detectives met 40% of their targets in the first and second quarter performance reports, with about 300 dockets for each station detective. No headline quarterly figure changed.",

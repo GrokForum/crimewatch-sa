@@ -40,8 +40,10 @@ def map_data(site):
 
 
 def test_pages_exist(site):
-    for rel in PAGES + ["404.html", "robots.txt", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "manifest.json"]:
+    for rel in PAGES + ["404.html", "robots.txt", "_config.yml", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "manifest.json"]:
         assert (site / rel).is_file(), rel
+    cfg = (site / "_config.yml").read_text(encoding="utf-8")
+    assert "README.md" in cfg and "changes/" in cfg and "STATUS.md" in cfg
 
 
 def test_build_is_deterministic(tmp_path, monkeypatch):
@@ -248,6 +250,33 @@ def test_privacy_contact_is_present(site):
         footer_hits += 1
     assert footer_hits == len(PAGES)
     assert addr in (site / "method" / "index.html").read_text()
+
+
+def test_every_html_page_has_watch_directory_backlink(site):
+    href = 'href="https://watch.grokforum.site/"'
+    text = "Part of the Watch network — watch.grokforum.site"
+    assert C.SOURCES["watch_directory"][1] == "https://watch.grokforum.site/"
+    assert C.SOURCES["watch_directory"][2] == "Watch directory"
+    pages = sorted(site.rglob("*.html"))
+    assert pages, "expected built HTML pages"
+    for path in pages:
+        html = path.read_text(encoding="utf-8")
+        assert href in html, path
+        assert text in html, path
+        assert 'href="https://watch.grokforum.site/?' not in html, path
+
+
+def test_every_html_page_has_eoe_notice(site):
+    addr = "privacy@" + "grokforum.site"
+    pages = sorted(site.rglob("*.html"))
+    assert pages, "expected built HTML pages"
+    for path in pages:
+        html = path.read_text(encoding="utf-8")
+        assert "E&amp;OE." in html, path
+        assert "E&OE." not in html, path
+        assert "Findings are subject to the source data." in html, path
+        assert 'Our methodology is published on the <a href="/method/">Method and sources</a> page.' in html, path
+        assert f'Report errors to <a href="mailto:{addr}">{addr}</a>; confirmed errors will be retracted.' in html, path
 
 
 def test_reviewed_oxpeckers_and_wc_department_are_on_the_register(site):
@@ -532,3 +561,40 @@ def test_mixed_or_missing_period_fails_closed(tmp_path, monkeypatch):
     stations.write_text(text)
     with pytest.raises(bs.ContentError, match="expected one official period"):
         bs.figures_as_of_text()
+
+def test_home_page_has_goatcounter_pixel_and_badge_only(site):
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert home.count(bs.GC_PIXEL_IMG) == 1
+    assert home.count(bs.GC_BADGE_IMG) == 1
+    assert 'p=/crimewatch/' in home
+    assert "/counter//crimewatch/.svg" in home
+    assert "count.js" not in home and "gc.zgo.at" not in home
+    assert f'content="{bs.CSP}"' in home
+    for rel in PAGES + ["404.html"]:
+        if rel == "index.html":
+            continue
+        html = (site / rel).read_text(encoding="utf-8")
+        assert bs.GC_PIXEL_SRC not in html and bs.GC_BADGE_SRC not in html, rel
+        assert "count.js" not in html and "gc.zgo.at" not in html, rel
+        assert f'content="{bs.CSP}"' in html, rel
+
+
+def test_method_page_discloses_home_page_goatcounter_badge(site):
+    html = (site / "method" / "index.html").read_text(encoding="utf-8")
+    assert "How this site treats visitors" in html
+    assert "fetched from GoatCounter on each home-page view" in html
+    assert "privacy@grokforum.site" in html
+    assert "Disallow: /" in (site / "robots.txt").read_text(encoding="utf-8")
+
+
+def test_gate_requires_exact_goatcounter_csp_and_home_only_markup(site, site_copy):
+    html = (site_copy / "index.html").read_text(encoding="utf-8")
+    (site_copy / "index.html").write_text(html.replace(bs.CSP, "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"), encoding="utf-8")
+    fails = sg.check_site(site_copy, private_names=[])
+    assert any("inexact Content-Security-Policy" in f for f in fails), fails
+    other = site_copy / "method" / "index.html"
+    other.write_text(other.read_text(encoding="utf-8").replace("</footer>", bs.GC_HOME_MARKUP + "</footer>"), encoding="utf-8")
+    # restore home CSP so the method-page badge is the point of this check
+    (site_copy / "index.html").write_text(html, encoding="utf-8")
+    fails = sg.check_site(site_copy, private_names=[])
+    assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails
