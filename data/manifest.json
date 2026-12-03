@@ -40,5 +40,12 @@
       "sha256": "3347dd2d8c6ccd81e2ccfbbeb27420d283a342bb1c4a6c98feb4bc4e13e588fc",
       "size": 104902
     }
+  },
+  "quarterly_release_check": {
+    "note": "Recorded check for a new SAPS quarterly release (RFC-012). A weekday run may only move last_checked or set newer_quarter_seen. It never retargets the workbook pin: a new official quarter needs a dedicated reviewed pin-bump change and a named owner GO.",
+    "last_checked": "2026-12-03",
+    "pinned_period": "Jul–Sep 2026",
+    "workbook_url": "https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.xlsx",
+    "newer_quarter_seen": null
   }
 }

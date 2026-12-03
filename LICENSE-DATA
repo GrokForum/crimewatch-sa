@@ -31,6 +31,8 @@ still stay under the source's terms:
 - `changes/`
 - `pipeline/README.md`
 - `ci/certs/README.md`
+- `data/high_profile.json` (editorial text, fact labels and arrangement only)
+- `data/media_gap.json` (editorial text, fact labels and arrangement only)
 
 ## Official and third-party material (not under this licence)
 
@@ -45,7 +47,7 @@ quotations and extracts, and public-domain basemaps such as Natural
 Earth.
 
 
-`data/` (SAPS figures and derived aggregates, Natural Earth geojson, and other official extracts) stays under the source's terms.
+`data/` (SAPS figures and derived aggregates, Natural Earth geojson, and other official extracts) stays under the source's terms, apart from the editorial text in the two page-data files listed above; the official and third-party figures and quotations in those files also stay under the source's terms.
 `ci/certs/saps-chain.pem` is excluded. It holds third-party public CA certificates used to fetch the official SAPS workbook, and is not licensed as project software or content.
 
 See README.md and COMMERCIAL.md.

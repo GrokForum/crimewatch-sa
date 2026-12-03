@@ -20,6 +20,14 @@ Fails closed (exit 1) if any generated file:
     list (path in env CW_PRIVATE_NAMES_FILE, kept outside the repository);
   - ships map data with keys outside the reviewed schema, or a source URL
     whose host is not on the reviewed source register;
+  - has malformed or missing page data (data/high_profile.json,
+    data/media_gap.json), missing or inverted freshness dates, a source off
+    the reviewed host list, a label other than the five, wording that names a
+    child, a home address, a family member or an organised-crime figure, a
+    /method/ fingerprint that no longer matches its text and date, a
+    quarterly SAPS check that would retarget the workbook pin, a non-daily
+    page without its Last checked / Last updated / Last reviewed stamp, or a
+    page-data entry missing from the built page (RFC-012);
   - turns the daily register flag on, or ships a /daily/ tree, unless
     answers (a) and (b) and a public-page GO are all recorded
     (pipeline/daily_preconditions.json).
@@ -37,6 +45,7 @@ from urllib.parse import unquote
 
 import build_site as bs
 import daily_release as dr
+import fresh_pages as F
 import site_content as C
 import sweeps as sw
 from popia_gate import ID_RE, PHONE_RE
@@ -337,6 +346,66 @@ def check_map_data(rel: str, text: str, allowed_urls: set) -> list:
     return fails
 
 
+FRESH_PAGES = {
+    "high-profile/index.html": "high_profile",
+    "media-gap/index.html": "media_gap",
+}
+QUARTERLY_PAGES = ("index.html", "heat-map/index.html")
+FRESHNESS_RE = re.compile(r'<p class="freshness">([^<]*)</p>')
+
+
+def _stamps(text: str) -> list:
+    return [html_lib.unescape(m) for m in FRESHNESS_RE.findall(text)]
+
+
+def check_freshness(site: Path) -> tuple:
+    """RFC-012 freshness checks. Returns (fails, extra reviewed URLs from page data)."""
+    fails = []
+    extra_urls = set()
+    docs = {}
+    for key, loader in (("high_profile", F.load_high_profile), ("media_gap", F.load_media_gap)):
+        try:
+            docs[key] = loader()
+        except (F.FreshError, sw.SweepError) as exc:
+            fails.append(f"page data: {exc}")
+    for doc in docs.values():
+        extra_urls |= F.source_urls(doc)
+    fails.extend(F.method_fails())
+    quarterly = None
+    try:
+        quarterly = F.load_quarterly_check(bs.figures_as_of_text())
+    except (F.FreshError, bs.ContentError) as exc:
+        fails.append(f"quarterly SAPS check: {exc}")
+    expected = {}
+    if "high_profile" in docs:
+        expected["high-profile/index.html"] = F.stamp_checked_updated(docs["high_profile"])
+    if "media_gap" in docs:
+        expected["media-gap/index.html"] = F.stamp_checked_updated(docs["media_gap"])
+    if F.parse_date(getattr(C, "METHOD_LAST_REVIEWED", None)):
+        expected["method/index.html"] = F.stamp_reviewed(C.METHOD_LAST_REVIEWED)
+    if quarterly is not None:
+        for rel in QUARTERLY_PAGES:
+            expected[rel] = F.stamp_quarterly(quarterly)
+    for rel in ("index.html", "heat-map/index.html", "high-profile/index.html",
+                "media-gap/index.html", "method/index.html"):
+        path = site / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        stamps = _stamps(text)
+        if not stamps:
+            fails.append(f"{rel}: missing its page-level freshness stamp")
+        elif rel in expected and expected[rel] not in stamps:
+            fails.append(f"{rel}: freshness stamp does not match the recorded dates")
+        key = FRESH_PAGES.get(rel)
+        if key in docs:
+            for ident in F.entry_ids(docs[key]):
+                if f'data-id="{ident}"' not in text:
+                    fails.append(f"{rel}: page-data entry {ident} is missing from the built page")
+                    break
+    return fails, extra_urls
+
+
 def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, host=None) -> list:
     site = Path(site)
     if not site.is_dir():
@@ -347,6 +416,9 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
     catalog = sw.load()
     allowed_urls = {u for _t, u, _k in C.SOURCES.values()} | sw.citation_urls(catalog)
     fails = []
+    fresh_fails, fresh_urls = check_freshness(site)
+    fails.extend(fresh_fails)
+    allowed_urls |= fresh_urls
     fails.extend(dr.gate_fails_for_site(site))
     for req in REQUIRED_PAGES:
         if not (site / req).is_file():

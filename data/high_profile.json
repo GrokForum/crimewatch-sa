@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "last_checked": "2026-12-03",
+  "last_updated": "2026-12-03",
+  "sections": [
+    {
+      "id": "murder",
+      "type": "Murder",
+      "entries": [
+        {
+          "id": "murder-01",
+          "label": "Proven",
+          "text": "5,590 murders recorded by SAPS in Jul–Sep 2026 (−3.5% from 5,794). Previous quarter 5,427 (Apr–Jun 2026).",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_q1_xlsm"
+            }
+          ]
+        },
+        {
+          "id": "murder-02",
+          "label": "Proven",
+          "text": "23,171 recorded in 2025/26; 25,573 in 2024/25; 27,590 in 2023/24 (SAPS briefing).",
+          "sources": [
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        },
+        {
+          "id": "murder-03",
+          "label": "Disputed",
+          "text": "For 2023/24 a ministerial reply gives 27,621 murders instead of 27,590. Both official figures are shown.",
+          "sources": [
+            {
+              "id": "nw2957"
+            },
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        },
+        {
+          "id": "murder-04",
+          "label": "Proven",
+          "text": "Per-day arithmetic: 60.8 (Q2 2026/27), 59.6 (Q1 2026/27), 63.5 (2025/26), 70.1 (2024/25). The often-quoted “about 85 a day” is above every recent official recorded daily equivalent.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rape-sexual-offences",
+      "type": "Rape and sexual offences",
+      "entries": [
+        {
+          "id": "rape-sexual-offences-01",
+          "label": "Proven",
+          "text": "9,908 rapes and 12,444 sexual offences recorded by SAPS in Jul–Sep 2026 (−2.4% and −2.7%). 51,608 sexual offences recorded in 2025/26.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        },
+        {
+          "id": "rape-sexual-offences-02",
+          "label": "Disputed",
+          "text": "“Only 1 in 9 rapes are reported” is not established as a current national rate. The primary paper usually cited (Jewkes & Abrahams 2002) is paywalled, so its exact wording and study area are unconfirmed; ISS Policy Brief 72 is only a secondary pointer to it.",
+          "sources": [
+            {
+              "id": "jewkes2002"
+            },
+            {
+              "id": "iss_pb72"
+            }
+          ]
+        },
+        {
+          "id": "rape-sexual-offences-03",
+          "label": "Established",
+          "text": "SADHS 1998 (women aged 15–49, Table 5.12): 15.2% of women ever forced to have sex sought help from the police, about 1 in 7. Established for 1998 only.",
+          "sources": [
+            {
+              "id": "sadhs1998"
+            }
+          ]
+        },
+        {
+          "id": "rape-sexual-offences-04",
+          "label": "Established",
+          "text": "The War at Home (Gauteng, fieldwork 2010): 1 in 25 of all rapes, and 1 in 13 of non-partner rapes, were reported to the police. Established for that Gauteng study only, not a current national rate.",
+          "sources": [
+            {
+              "id": "war_at_home"
+            }
+          ]
+        },
+        {
+          "id": "rape-sexual-offences-05",
+          "label": "Alleged",
+          "text": "Rape Crisis estimate: 645,580 sexual offences a year with 7.7% reported, built from older research and 2017 recorded-crime figures. Not a current official total.",
+          "sources": [
+            {
+              "id": "rape_crisis"
+            }
+          ]
+        },
+        {
+          "id": "rape-sexual-offences-06",
+          "label": "Established",
+          "text": "GPSJS 2025/26 cannot support a national unreported-rape total: Stats SA says sexual offences are undercounted in the survey, and its 22,000 individual incidences sit below the 51,608 already recorded by SAPS.",
+          "sources": [
+            {
+              "id": "gpsjs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gbv",
+      "type": "Gender-based violence",
+      "entries": [
+        {
+          "id": "gbv-01",
+          "label": "Proven",
+          "text": "Domestic-violence-related crimes flagged by SAPS, Apr–Jun 2026: 193 murders, 425 attempted murders, 871 rapes, 125 sexual assaults, 7,134 assault GBH and 14,392 common assaults. A flagged subset, not all GBV.",
+          "sources": [
+            {
+              "id": "saps_q1"
+            }
+          ]
+        },
+        {
+          "id": "gbv-02",
+          "label": "Proven",
+          "text": "2025/26 contact crime against women (18+): 199,145 (−2.2%); against children: 47,581 (+1.1%).",
+          "sources": [
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        },
+        {
+          "id": "gbv-03",
+          "label": "Established",
+          "text": "GPSJS 2025/26: 408,000 individuals experienced assault (survey population: 16 years and older); 70.3% of female victims said the perpetrator was known to them.",
+          "sources": [
+            {
+              "id": "gpsjs_media"
+            }
+          ]
+        },
+        {
+          "id": "gbv-04",
+          "label": "Proven",
+          "text": "186 FCS units with a 27% vehicle shortage, described by SAPS as limiting their capacity to serve all stations.",
+          "sources": [
+            {
+              "id": "saps_ar_brief"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kidnapping",
+      "type": "Kidnapping",
+      "entries": [
+        {
+          "id": "kidnapping-01",
+          "label": "Proven",
+          "text": "4,934 kidnappings recorded by SAPS in Jul–Sep 2026 (+3.4%); Gauteng 2,600. Ransom demanded in 199 of a 4,637-count circumstances sample; 33 extortion-related; 15 human trafficking.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "kidnapping-02",
+          "label": "Proven",
+          "text": "7,508 arrests for kidnapping in 2025/26 (7,543 in 2024/25). No standalone detection or conviction rate for kidnapping is published.",
+          "sources": [
+            {
+              "id": "saps_ar"
+            }
+          ]
+        },
+        {
+          "id": "kidnapping-orange-farm-initiation-2026-12",
+          "label": "Established",
+          "text": "Orange Farm, Gauteng: SABC News reported on 1 December 2026 that police had opened 51 missing persons cases between 14 and 30 November 2026, involving both children and adults, and that Orange Farm police had set up a task team on incidents linked to initiation schools. These are missing persons cases opened, not confirmed abductions or kidnapping charges.",
+          "sources": [
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127739487392526364"
+            },
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127823224654139819"
+            }
+          ]
+        },
+        {
+          "id": "kidnapping-north-west-initiation-2026-12",
+          "label": "Established",
+          "text": "North West: in a statement dated 1 December 2026, the Provincial Initiation Coordinating Committee said 21 children taken to illegal initiation schools had been rescued in the Bojanala Platinum and Ngaka Modiri Molema districts, and that the operation led to seven arrests (five principals and two caregivers). The rescue figures are the committee’s own account; the arrests record what was alleged, not what has been proven.",
+          "sources": [
+            {
+              "title": "South African Government, North West Traditional Affairs statement, 1 Dec 2026",
+              "url": "https://www.gov.za/news/media-statements/north-west-traditional-affairs-condemns-abduction-minors-initiation-schools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gang-violence-wc",
+      "type": "Gang violence (Western Cape)",
+      "entries": [
+        {
+          "id": "gang-violence-wc-01",
+          "label": "Proven",
+          "text": "In the SAPS Q2 murder causative-factor sample (5,396 of 5,590), 261 murders were classified as gang-related, 208 of them in the Western Cape (79.7%, arithmetic).",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "gang-violence-wc-02",
+          "label": "Proven",
+          "text": "Gang-related attempted murders in the sample: 232 of 271 nationally in the Western Cape (85.6%, arithmetic). Firearm murders in the instrument sample: Western Cape 732 of 2,552.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "gang-violence-wc-03",
+          "label": "Disputed",
+          "text": "Western Cape murder total, Jul–Sep 2026: 1,109 (provincial summary), 1,110 (age-and-sex table) or 1,113 (sum of station rows). The release does not reconcile them.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_q2_xlsx"
+            }
+          ]
+        },
+        {
+          "id": "gang-violence-wc-04",
+          "label": "Not established",
+          "text": "SAPS publishes no station table of gang-related murders, so no station-level gang layer is shown on the heat map.",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "gang-operation-prosper-2026-12",
+          "label": "Established",
+          "text": "Operation Prosper: in a SAnews report dated 1 December 2026, the Acting Minister of Police said reported murders in Cape Flats precincts fell by 15.4% and attempted murders by 8% from 1 April to 30 September 2026 (Eastern Cape over the same period: murders −8%, attempted murders −27%), figures he said were verified by the Statistician-General, and that 43 illegal firearms had been recovered on the Cape Flats. These are the Minister’s figures as reported, not a gang-related count and not a change to the published SAPS second-quarter pack.",
+          "sources": [
+            {
+              "title": "SAnews, ‘Operation Prosper makes progress’, 1 Dec 2026",
+              "url": "https://www.sanews.gov.za/south-africa/operation-prosper-makes-progress"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farm-rural",
+      "type": "Farm and rural violence",
+      "entries": [
+        {
+          "id": "farm-rural-01",
+          "label": "Proven",
+          "text": "SAPS Q2 2026/27: 8 attacks on rural communities (12 a year earlier) and 8 murders of the farming community (Eastern Cape 2, Free State 1, Gauteng 2, Mpumalanga 1, North West 2). Financial year to date (Apr–Sep 2026): 9 attacks and 9 murders (arithmetic from the two official packs).",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_q1"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-02",
+          "label": "Proven",
+          "text": "SAPS Q2 2025/26: 12 attacks (p28) and 12 murders of the farming community (p29) of 5,794 national murders.",
+          "sources": [
+            {
+              "id": "saps_q2_2025"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-03",
+          "label": "Proven",
+          "text": "Rural-community murders in ministerial replies: 69, 50, 51, 55 and 44 for 2020/21 to 2024/25.",
+          "sources": [
+            {
+              "id": "nw2957"
+            },
+            {
+              "id": "nw1027"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-04",
+          "label": "Alleged",
+          "text": "TLU SA’s own register (unaudited, own definition): 27 farm murders from 1 January to 7 October 2026; 32 in 2024 and 23 in 2025.",
+          "sources": [
+            {
+              "id": "tlu_oct"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-05",
+          "label": "Alleged",
+          "text": "AfriForum’s own register, calendar 2025: 184 farm attacks and 29 farm murders.",
+          "sources": [
+            {
+              "id": "afriforum_2025"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-06",
+          "label": "Alleged",
+          "text": "TLU SA cumulative register, 1990–2025 (2025 partial): 6,600 attacks and 2,309 murders.",
+          "sources": [
+            {
+              "id": "tlu_cum"
+            }
+          ]
+        },
+        {
+          "id": "farm-afriforum-un-submission-2026-11",
+          "label": "Established",
+          "text": "On 30 November 2026 AfriForum said it had submitted its report ‘More than robbery: Violence during attacks on farms and smallholdings in South Africa (2019–2025)’ to the UN Special Rapporteur on torture. Its covering letter, dated 26 November 2026, says the report examines 47 violent farm attacks in that period and applies AfriForum’s own working definition of torture, with no legal determination under the UN Convention against Torture. The submission describes violence in selected cases; it is not a count of how often such violence occurs and is not added to official or register totals.",
+          "sources": [
+            {
+              "title": "AfriForum, submission to the UN Special Rapporteur on torture, 30 Nov 2026",
+              "url": "https://www.artikels.afriforum.co.za/en/afriforum-submits-report-on-the-brutality-of-farm-attacks-to-the-un-requests-an-investigation/"
+            },
+            {
+              "title": "AfriForum letter to the Special Rapporteur, 26 Nov 2026",
+              "url": "https://www.artikels.afriforum.co.za/wp-content/uploads/2026/11/Dr-Perez-Sales-November-2026.pdf"
+            }
+          ]
+        },
+        {
+          "id": "farm-rural-07",
+          "label": "Established",
+          "text": "SAPS has no standalone ‘farm attack’ crime category; qualifying incidents are flagged under the Rural Safety Strategy. Official and civil-society counts use different definitions and periods and are not added together. Where independent counts exceed the official figure for the same period, the official figure appears lower, given those definitional differences.",
+          "sources": [
+            {
+              "id": "africacheck_farm"
+            },
+            {
+              "id": "saps_q2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "political-killings",
+      "type": "Political killings",
+      "entries": [
+        {
+          "id": "political-killings-01",
+          "label": "Not established",
+          "text": "No official national count. SAPS said in a written reply that compiling political-killing cases since 2020 would need manual verification of individual case records.",
+          "sources": [
+            {
+              "id": "nw4155"
+            }
+          ]
+        },
+        {
+          "id": "political-killings-02",
+          "label": "Alleged",
+          "text": "GI-TOC’s open-source database: 45 political attacks and at least 43 people killed, 1 January to 30 September 2026. Reported incidents, not adjudicated killings.",
+          "sources": [
+            {
+              "id": "gitoc"
+            }
+          ]
+        },
+        {
+          "id": "political-killings-03",
+          "label": "Alleged",
+          "text": "At the Q2 release the National Commissioner said the KwaZulu-Natal Political Killings Task Team has made 604 arrests since it was set up, with 151 accused sentenced; Gauteng’s team made 39 arrests in eight months and the Western Cape team 6 in three months. Official statements as reported; arrest totals, not counts of killings.",
+          "sources": [
+            {
+              "id": "enca_pktt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wildlife",
+      "type": "Rhino and other wildlife crime",
+      "entries": [
+        {
+          "id": "wildlife-01",
+          "label": "Proven",
+          "text": "352 rhinos poached in calendar 2025, down 16% from 420 in 2024; 230 in January–August 2026 against 248 in the same months of 2025.",
+          "sources": [
+            {
+              "id": "dffe_2025"
+            },
+            {
+              "id": "dffe_wrd"
+            }
+          ]
+        },
+        {
+          "id": "wildlife-02",
+          "label": "Proven",
+          "text": "NPA conviction rate for environmental crime as a whole, 2025/26: 90% (483 of 537). Not a rhino-only rate; no rhino-only conviction rate is published.",
+          "sources": [
+            {
+              "id": "npa_ar"
+            }
+          ]
+        },
+        {
+          "id": "wildlife-03",
+          "label": "Alleged",
+          "text": "SANParks data released under PAIA and reported second-hand: 951 elephant deaths in Kruger 2020–2025, 179 of them from illegal causes.",
+          "sources": [
+            {
+              "id": "dm_elephant"
+            }
+          ]
+        },
+        {
+          "id": "wildlife-04",
+          "label": "Not established",
+          "text": "No official national totals for abalone, pangolin, lion, elephant or cycad crime were found.",
+          "sources": [
+            {
+              "id": "dffe_wrd"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "id": "outcomes-2025-26",
+    "title": "Where reported cases end up (2025/26)",
+    "label": "Proven",
+    "intro": "Detection is SAPS's measure on reported charges; conviction rates are a share of finalised court cases, not of all reported crime. The two conviction series are shown side by side and not averaged.",
+    "rows": [
+      {
+        "id": "outcomes-murder",
+        "crime": "Murder",
+        "charges": "23,171",
+        "detection": "9.50% (10.13%)",
+        "saps_conviction": "81.89%",
+        "npa_conviction": "71% (2,431 of 3,436), NPA Annual Report Table 17. An earlier reply gave 75.3%: Disputed between the two official sources."
+      },
+      {
+        "id": "outcomes-sexual-offences",
+        "crime": "Sexual offences",
+        "charges": "51,608",
+        "detection": "63.90% (62.27%)",
+        "saps_conviction": "78.44%",
+        "npa_conviction": "74% (3,794 of 5,141), NPA Annual Report Table 22."
+      },
+      {
+        "id": "outcomes-contact-crime",
+        "crime": "Contact crime",
+        "charges": "630,259",
+        "detection": "49.25% (47.55%)",
+        "saps_conviction": "83.97%",
+        "npa_conviction": "No single NPA contact-crime rate."
+      }
+    ],
+    "sources": [
+      {
+        "id": "saps_ar_brief"
+      },
+      {
+        "id": "saps_ar"
+      },
+      {
+        "id": "npa_ar"
+      },
+      {
+        "id": "nw6904"
+      }
+    ]
+  }
+}

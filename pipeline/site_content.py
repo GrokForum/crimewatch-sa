@@ -4,10 +4,19 @@ Every figure row carries a fact label from the MediaWatch SA methodology and at
 least one source id from SOURCES. The site builder refuses to build if a label
 is not one of the five, a source id is unknown, or a row has no source.
 
-Content rules: aggregates only. Private victims and suspects are not named.
-No incident-level farm rows, no incident article links, no date-and-town
-combinations for private incidents. No organised-crime figures are named.
-Public officials appear only in their public role.
+Content rules (owner rule of 30 November and 2 December 2026): the site reports
+on reporting already in the public domain. Names and general locations already
+published by a cited outlet may be used, including people accused, arrested or
+granted bail, with the source link and a fact label. Children, home addresses
+and family members stay redacted. Organised-crime figures are not named.
+Public officials appear in their public role and public record. No
+incident-level farm-attack lists. Maps and tables go no finer than a police
+station.
+
+The /method/ page carries METHOD_LAST_REVIEWED. METHOD_FINGERPRINT is the
+sha256 that pipeline/fresh_pages.py computes over that date, the labels, the
+method text and SOURCES; any change to them without a new date and
+fingerprint fails the build and the site gate (RFC-012).
 """
 
 LABELS = ("Proven", "Established", "Alleged", "Disputed", "Not established")
@@ -92,130 +101,9 @@ HEADLINES = [
      "Proven", ["saps_ar", "saps_ar_brief"]),
 ]
 
-# ---- High-profile list: (type, official, civil society or survey, [ (label, text, [sources]) ]) ----
-HIGH_PROFILE = [
-    {
-        "type": "Murder",
-        "rows": [
-            ("Proven", "5,590 murders recorded by SAPS in Jul–Sep 2026 (−3.5% from 5,794). Previous quarter 5,427 (Apr–Jun 2026).", ["saps_q2", "saps_q1_xlsm"]),
-            ("Proven", "23,171 recorded in 2025/26; 25,573 in 2024/25; 27,590 in 2023/24 (SAPS briefing).", ["saps_ar_brief"]),
-            ("Disputed", "For 2023/24 a ministerial reply gives 27,621 murders instead of 27,590. Both official figures are shown.", ["nw2957", "saps_ar_brief"]),
-            ("Proven", "Per-day arithmetic: 60.8 (Q2 2026/27), 59.6 (Q1 2026/27), 63.5 (2025/26), 70.1 (2024/25). The often-quoted “about 85 a day” is above every recent official recorded daily equivalent.", ["saps_q2", "saps_ar_brief"]),
-        ],
-    },
-    {
-        "type": "Rape and sexual offences",
-        "rows": [
-            ("Proven", "9,908 rapes and 12,444 sexual offences recorded by SAPS in Jul–Sep 2026 (−2.4% and −2.7%). 51,608 sexual offences recorded in 2025/26.", ["saps_q2", "saps_ar_brief"]),
-            ("Disputed", "“Only 1 in 9 rapes are reported” is not established as a current national rate. The primary paper usually cited (Jewkes & Abrahams 2002) is paywalled, so its exact wording and study area are unconfirmed; ISS Policy Brief 72 is only a secondary pointer to it.", ["jewkes2002", "iss_pb72"]),
-            ("Established", "SADHS 1998 (women aged 15–49, Table 5.12): 15.2% of women ever forced to have sex sought help from the police, about 1 in 7. Established for 1998 only.", ["sadhs1998"]),
-            ("Established", "The War at Home (Gauteng, fieldwork 2010): 1 in 25 of all rapes, and 1 in 13 of non-partner rapes, were reported to the police. Established for that Gauteng study only, not a current national rate.", ["war_at_home"]),
-            ("Alleged", "Rape Crisis estimate: 645,580 sexual offences a year with 7.7% reported, built from older research and 2017 recorded-crime figures. Not a current official total.", ["rape_crisis"]),
-            ("Established", "GPSJS 2025/26 cannot support a national unreported-rape total: Stats SA says sexual offences are undercounted in the survey, and its 22,000 individual incidences sit below the 51,608 already recorded by SAPS.", ["gpsjs"]),
-        ],
-    },
-    {
-        "type": "Gender-based violence",
-        "rows": [
-            ("Proven", "Domestic-violence-related crimes flagged by SAPS, Apr–Jun 2026: 193 murders, 425 attempted murders, 871 rapes, 125 sexual assaults, 7,134 assault GBH and 14,392 common assaults. A flagged subset, not all GBV.", ["saps_q1"]),
-            ("Proven", "2025/26 contact crime against women (18+): 199,145 (−2.2%); against children: 47,581 (+1.1%).", ["saps_ar_brief"]),
-            ("Established", "GPSJS 2025/26: 408,000 individuals aged 16+ experienced assault; 70.3% of female victims said the perpetrator was known to them.", ["gpsjs_media"]),
-            ("Proven", "186 FCS units with a 27% vehicle shortage, described by SAPS as limiting their capacity to serve all stations.", ["saps_ar_brief"]),
-        ],
-    },
-    {
-        "type": "Kidnapping",
-        "rows": [
-            ("Proven", "4,934 kidnappings recorded by SAPS in Jul–Sep 2026 (+3.4%); Gauteng 2,600. Ransom demanded in 199 of a 4,637-count circumstances sample; 33 extortion-related; 15 human trafficking.", ["saps_q2"]),
-            ("Proven", "7,508 arrests for kidnapping in 2025/26 (7,543 in 2024/25). No standalone detection or conviction rate for kidnapping is published.", ["saps_ar"]),
-        ],
-    },
-    {
-        "type": "Gang violence (Western Cape)",
-        "rows": [
-            ("Proven", "In the SAPS Q2 murder causative-factor sample (5,396 of 5,590), 261 murders were classified as gang-related, 208 of them in the Western Cape (79.7%, arithmetic).", ["saps_q2"]),
-            ("Proven", "Gang-related attempted murders in the sample: 232 of 271 nationally in the Western Cape (85.6%, arithmetic). Firearm murders in the instrument sample: Western Cape 732 of 2,552.", ["saps_q2"]),
-            ("Disputed", "Western Cape murder total, Jul–Sep 2026: 1,109 (provincial summary), 1,110 (age-and-sex table) or 1,113 (sum of station rows). The release does not reconcile them.", ["saps_q2", "saps_q2_xlsx"]),
-            ("Not established", "SAPS publishes no station table of gang-related murders, so no station-level gang layer is shown on the heat map.", ["saps_q2"]),
-        ],
-    },
-    {
-        "type": "Farm and rural violence",
-        "rows": [
-            ("Proven", "SAPS Q2 2026/27: 8 attacks on rural communities (12 a year earlier) and 8 murders of the farming community (Eastern Cape 2, Free State 1, Gauteng 2, Mpumalanga 1, North West 2). Financial year to date (Apr–Sep 2026): 9 attacks and 9 murders (arithmetic from the two official packs).", ["saps_q2", "saps_q1"]),
-            ("Proven", "SAPS Q2 2025/26: 12 attacks (p28) and 12 murders of the farming community (p29) of 5,794 national murders.", ["saps_q2_2025"]),
-            ("Proven", "Rural-community murders in ministerial replies: 69, 50, 51, 55 and 44 for 2020/21 to 2024/25.", ["nw2957", "nw1027"]),
-            ("Alleged", "TLU SA’s own register (unaudited, own definition): 27 farm murders from 1 January to 7 October 2026; 32 in 2024 and 23 in 2025.", ["tlu_oct"]),
-            ("Alleged", "AfriForum’s own register, calendar 2025: 184 farm attacks and 29 farm murders.", ["afriforum_2025"]),
-            ("Alleged", "TLU SA cumulative register, 1990–2025 (2025 partial): 6,600 attacks and 2,309 murders.", ["tlu_cum"]),
-            ("Established", "SAPS has no standalone ‘farm attack’ crime category; qualifying incidents are flagged under the Rural Safety Strategy. Official and civil-society counts use different definitions and periods and are not added together. Where independent counts exceed the official figure for the same period, the official figure appears lower, given those definitional differences.", ["africacheck_farm", "saps_q2"]),
-        ],
-    },
-    {
-        "type": "Political killings",
-        "rows": [
-            ("Not established", "No official national count. SAPS said in a written reply that compiling political-killing cases since 2020 would need manual verification of individual case records.", ["nw4155"]),
-            ("Alleged", "GI-TOC’s open-source database: 45 political attacks and at least 43 people killed, 1 January to 30 September 2026. Reported incidents, not adjudicated killings.", ["gitoc"]),
-            ("Alleged", "At the Q2 release the National Commissioner said the KwaZulu-Natal Political Killings Task Team has made 604 arrests since it was set up, with 151 accused sentenced; Gauteng’s team made 39 arrests in eight months and the Western Cape team 6 in three months. Official statements as reported; arrest totals, not counts of killings.", ["enca_pktt"]),
-        ],
-    },
-    {
-        "type": "Rhino and other wildlife crime",
-        "rows": [
-            ("Proven", "352 rhinos poached in calendar 2025, down 16% from 420 in 2024; 230 in January–August 2026 against 248 in the same months of 2025.", ["dffe_2025", "dffe_wrd"]),
-            ("Proven", "NPA conviction rate for environmental crime as a whole, 2025/26: 90% (483 of 537). Not a rhino-only rate; no rhino-only conviction rate is published.", ["npa_ar"]),
-            ("Alleged", "SANParks data released under PAIA and reported second-hand: 951 elephant deaths in Kruger 2020–2025, 179 of them from illegal causes.", ["dm_elephant"]),
-            ("Not established", "No official national totals for abalone, pangolin, lion, elephant or cycad crime were found.", ["dffe_wrd"]),
-        ],
-    },
-]
-
-# ---- Where reported cases end up (aggregate attrition) ----
-OUTCOMES = [
-    ("Murder", "23,171", "9.50% (10.13%)", "81.89%", "71% (2,431 of 3,436), NPA Annual Report Table 17. An earlier reply gave 75.3%: Disputed between the two official sources."),
-    ("Sexual offences", "51,608", "63.90% (62.27%)", "78.44%", "74% (3,794 of 5,141), NPA Annual Report Table 22."),
-    ("Contact crime", "630,259", "49.25% (47.55%)", "83.97%", "No single NPA contact-crime rate."),
-]
-OUTCOMES_SOURCES = ["saps_ar_brief", "saps_ar", "npa_ar", "nw6904"]
-
-# ---- Media vs official gap (indicative sample, not scored findings) ----
-GAP_ROWS = [
-    ("Common assault and assault GBH",
-     "45,861 common assault and 41,919 assault GBH in Q2: 87,780 together, 57.6% of contact crime (152,281).",
-     "Almost no national stories in the sampled window were about a typical assault.",
-     "omission", ["saps_q2"]),
-    ("Rape and sexual offences",
-     "9,908 rapes and 12,444 sexual offences in Q2.",
-     "No new national rape-incident story in the sampled window; GBV appeared mainly as official totals.",
-     "omission", ["saps_q2"]),
-    ("Murder",
-     "5,590 in Q2, mostly single incidents spread across many stations.",
-     "A handful of mass-casualty or unusual cases led crime news; most recorded murders are not individually reported.",
-     "framing", ["saps_q2"]),
-    ("Kidnapping",
-     "4,934 in Q2, up 3.4%, Gauteng 52.7%.",
-     "Kidnapping did get incident coverage in the window.",
-     "none fired", ["saps_q2"]),
-    ("Cash-in-transit robbery",
-     "36 incidents in the whole quarter.",
-     "One heist and its arrests dominated crime posts and several national titles.",
-     "framing", ["saps_q2"]),
-    ("Farm and rural murders",
-     "8 official farming-community murders in Q2 (0.14% of 5,590, arithmetic).",
-     "Political and advocacy coverage far heavier than the official quarterly count. This does not settle whether official definitions under-count (Disputed).",
-     "framing", ["saps_q2"]),
-    ("Attempted murder",
-     "7,470 in Q2, up 3.0% while murder fell.",
-     "Not a theme in sampled stories except as charges alongside murders.",
-     "omission", ["saps_q2"]),
-]
-
-FACTUAL_ERRORS = [
-    ("IOL headline and body: “1,600 fewer murders” year on year.", ["iol_q2"]),
-    ("EWN standfirst and body: “more than 1,600 fewer murders”.", ["ewn_q2"]),
-    ("Acting Minister’s Q2 speech: “over 1 600 fewer murders than the same period last year”.", ["speech_q2"]),
-]
-FACTUAL_ERROR_OFFICIAL = ("Proven", "Official SAPS table: 5,590 recorded against 5,794, a decline of 204 (−3.5%). The 5,590 count is right; the 1,600 decline is not supported by the official table.", ["saps_q2"])
+# High-profile entries, case outcomes and the media-vs-official rows live in
+# data/high_profile.json and data/media_gap.json (RFC-012), with their own
+# last_checked and last_updated dates, validated by pipeline/fresh_pages.py.
 
 METHOD_RULES = [
     "No invented numbers. Every figure links to its source. Where a figure could not be checked against a fetched source it is marked Not established.",
@@ -228,16 +116,18 @@ METHOD_RULES = [
 ]
 
 METHOD_POPIA = [
-    "Private victims and suspects appear only as totals. No names, addresses, phone numbers or photographs of private people.",
-    "On our own pages, private people are masked or described anonymously, for example “a farmer and his wife”.",
-    "We may link to an external site that itself exposes personal information. The exposure is theirs, and we only report, mask and reference.",
+    "This site reports on reporting already in the public domain. Names and general locations already published by a cited outlet may be used, including people accused, arrested or granted bail, always with the source link and one of the five fact labels. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt.",
+    "Incidental private people stay redacted: children, home addresses and family members, including where a cited outlet named them. Where it helps, a private person is described without a name, for example “a farmer and his wife”.",
+    "No identity numbers, phone numbers, email addresses or photographs of private people.",
+    "We may link to an external site that itself exposes personal information. The exposure is theirs; we report, redact where this rule requires, and reference.",
     "Every fact has a reference.",
     "We are not responsible for anything published by anyone else, including personal information.",
     "Public figures, officials, police and media accounts can be named.",
     "Maps and tables go no finer than a police station: province, police district and station only, never a street, farm or victim location.",
     "Incident-level farm-attack lists are not published here; the site uses official counts and civil-society register totals only.",
-    "Public officials appear only in their public role.",
-    "The focus is on victims and reducing their number, not on naming organised-crime figures.",
+    "Public officials appear in their public role and public record.",
+    "The focus is on victims and reducing their number. Organised-crime figures are not named.",
+    "This rule applies the same way on the daily sweeps, high-profile and media-vs-official pages. A change that names a private person is not merged without independent privacy review.",
     "A privacy request can be sent to privacy@grokforum.site.",
 ]
 
@@ -255,3 +145,9 @@ GAPS_OPEN = [
     "The Western Cape and Eastern Cape murder totals, and the City of Cape Town and Amathole district totals, are not reconciled in the official release.",
     "SAPS publishes no station-level series for gang-related, political or farm crime, and no official police-district boundary map was verified, so districts and stations are shown as ranked tables inside each province rather than as map shapes.",
 ]
+
+# /method/ freshness (RFC-012). Update both in the same reviewed change as any
+# edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
+# set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
+METHOD_LAST_REVIEWED = "2026-12-03"
+METHOD_FINGERPRINT = "463166e25fb267247b3ae7586bc1d323712d07e9b80ba43044a8e114831b3157"

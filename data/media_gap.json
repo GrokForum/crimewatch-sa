@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "last_checked": "2026-12-03",
+  "last_updated": "2026-12-03",
+  "observations": [
+    {
+      "id": "window-2026-11-17-to-20",
+      "period_start": "2026-11-17",
+      "period_end": "2026-11-20",
+      "period_label": "17–20 November 2026",
+      "intro": "An indicative sample of national crime coverage and public posts, 17–20 November 2026, set against the official Q2 tables. It is not a census and not a scored finding: rows name a MediaWatch driver only as a coverage-pattern observation. Quiet days in the press are not the same as zero crime.",
+      "rows": [
+        {
+          "id": "nov-sample-assault",
+          "crime_type": "Common assault and assault GBH",
+          "label": "Proven",
+          "official": "45,861 common assault and 41,919 assault GBH in Q2: 87,780 together, 57.6% of contact crime (152,281).",
+          "emphasis": "Almost no national stories in the sampled window were about a typical assault.",
+          "driver": "omission",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-rape-sexual-offences",
+          "crime_type": "Rape and sexual offences",
+          "label": "Proven",
+          "official": "9,908 rapes and 12,444 sexual offences in Q2.",
+          "emphasis": "No new national rape-incident story in the sampled window; GBV appeared mainly as official totals.",
+          "driver": "omission",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-murder",
+          "crime_type": "Murder",
+          "label": "Proven",
+          "official": "5,590 in Q2, mostly single incidents spread across many stations.",
+          "emphasis": "A handful of mass-casualty or unusual cases led crime news; most recorded murders are not individually reported.",
+          "driver": "framing",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-kidnapping",
+          "crime_type": "Kidnapping",
+          "label": "Proven",
+          "official": "4,934 in Q2, up 3.4%, Gauteng 52.7%.",
+          "emphasis": "Kidnapping did get incident coverage in the window.",
+          "driver": "none fired",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-cash-in-transit",
+          "crime_type": "Cash-in-transit robbery",
+          "label": "Proven",
+          "official": "36 incidents in the whole quarter.",
+          "emphasis": "One heist and its arrests dominated crime posts and several national titles.",
+          "driver": "framing",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-farm-rural-murders",
+          "crime_type": "Farm and rural murders",
+          "label": "Proven",
+          "official": "8 official farming-community murders in Q2 (0.14% of 5,590, arithmetic).",
+          "emphasis": "Political and advocacy coverage far heavier than the official quarterly count. This does not settle whether official definitions under-count (Disputed).",
+          "driver": "framing",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        },
+        {
+          "id": "nov-sample-attempted-murder",
+          "crime_type": "Attempted murder",
+          "label": "Proven",
+          "official": "7,470 in Q2, up 3.0% while murder fell.",
+          "emphasis": "Not a theme in sampled stories except as charges alongside murders.",
+          "driver": "omission",
+          "sources": [
+            {
+              "id": "saps_q2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window-2026-11-30-to-12-03",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-03",
+      "period_label": "30 November – 3 December 2026",
+      "intro": "A dated observation from the daily-sweep editions of 30 November to 3 December 2026, set against the official tables. It is not a census and not a scored finding, and no MediaWatch driver has been assessed for these rows. Quiet days in the press are not the same as zero crime.",
+      "rows": [
+        {
+          "id": "dec-window-kidnapping",
+          "crime_type": "Kidnapping",
+          "label": "Proven",
+          "official": "4,934 kidnappings recorded by SAPS in Jul–Sep 2026 (+3.4%); Gauteng 2,600.",
+          "emphasis": "Initiation-school cases led: SABC News reported 51 missing persons cases opened in Orange Farm between 14 and 30 November (cases opened, not confirmed abductions), and a North West committee said 21 children had been rescued from illegal initiation schools and seven people arrested.",
+          "driver": "not assessed",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "title": "SABC News on X",
+              "url": "https://x.com/SABCNews/status/2127739487392526364"
+            },
+            {
+              "title": "South African Government, North West Traditional Affairs statement, 1 Dec 2026",
+              "url": "https://www.gov.za/news/media-statements/north-west-traditional-affairs-condemns-abduction-minors-initiation-schools"
+            }
+          ]
+        },
+        {
+          "id": "dec-window-farm",
+          "crime_type": "Farm and rural murders",
+          "label": "Proven",
+          "official": "8 farming-community murders recorded by SAPS in Jul–Sep 2026.",
+          "emphasis": "The editions carried AfriForum’s 30 November submission to the UN Special Rapporteur on torture, which examines 47 selected violent farm attacks from 2019 to 2025. It describes violence in selected cases and is not a count comparable with the official quarter.",
+          "driver": "not assessed",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "title": "AfriForum, submission to the UN Special Rapporteur on torture, 30 Nov 2026",
+              "url": "https://www.artikels.afriforum.co.za/en/afriforum-submits-report-on-the-brutality-of-farm-attacks-to-the-un-requests-an-investigation/"
+            }
+          ]
+        },
+        {
+          "id": "dec-window-western-cape-murder",
+          "crime_type": "Murder (Western Cape)",
+          "label": "Disputed",
+          "official": "Western Cape murders, Jul–Sep 2026: 1,109 (provincial summary), 1,110 (age-and-sex table) or 1,113 (sum of station rows); the release does not reconcile them.",
+          "emphasis": "The Acting Minister’s Operation Prosper figures were reported: murders in Cape Flats precincts down 15.4% from 1 April to 30 September 2026, a different area and period from the quarterly table.",
+          "driver": "not assessed",
+          "sources": [
+            {
+              "id": "saps_q2"
+            },
+            {
+              "id": "saps_q2_xlsx"
+            },
+            {
+              "title": "SAnews, ‘Operation Prosper makes progress’, 1 Dec 2026",
+              "url": "https://www.sanews.gov.za/south-africa/operation-prosper-makes-progress"
+            }
+          ]
+        },
+        {
+          "id": "dec-window-murder-detection",
+          "crime_type": "Murder detection",
+          "label": "Proven",
+          "official": "SAPS murder detection rate 9.50% in 2025/26 (10.13% in 2024/25): detection on reported charges, not a share of every murder that occurred.",
+          "emphasis": "SAnews reported on 1 December 2026 that the Acting Minister said the murder detection target of 62.5% had not been reached in the first two quarters of the financial year, with 20 812 detectives as at 31 October 2026.",
+          "driver": "not assessed",
+          "sources": [
+            {
+              "id": "saps_ar"
+            },
+            {
+              "id": "saps_ar_brief"
+            },
+            {
+              "title": "SAnews, ‘Move to strengthen detective services’, 1 Dec 2026",
+              "url": "https://www.sanews.gov.za/south-africa/move-strengthen-detective-services"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factual_errors": {
+    "official": {
+      "id": "official-murder-decline",
+      "label": "Proven",
+      "text": "Official SAPS table: 5,590 recorded against 5,794, a decline of 204 (−3.5%). The 5,590 count is right; the 1,600 decline is not supported by the official table.",
+      "sources": [
+        {
+          "id": "saps_q2"
+        }
+      ]
+    },
+    "items": [
+      {
+        "id": "iol-1600",
+        "text": "IOL headline and body: “1,600 fewer murders” year on year.",
+        "sources": [
+          {
+            "id": "iol_q2"
+          }
+        ]
+      },
+      {
+        "id": "ewn-1600",
+        "text": "EWN standfirst and body: “more than 1,600 fewer murders”.",
+        "sources": [
+          {
+            "id": "ewn_q2"
+          }
+        ]
+      },
+      {
+        "id": "speech-1600",
+        "text": "Acting Minister’s Q2 speech: “over 1 600 fewer murders than the same period last year”.",
+        "sources": [
+          {
+            "id": "speech_q2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -12,7 +12,10 @@ CW_BUILD_DATE wins if both are set. By default every page carries a robots
 noindex meta, a visible DRAFT banner, and robots.txt Disallow: /. Indexing is a deploy-time opt-in only:
 CW_INDEXABLE=1 and CW_SITE_HOST=crimewatch.grokforum.site must both be set;
 any other host is refused. The opt-in is never set in CI. Nothing here deploys
-or publishes. The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
+or publishes. Non-daily pages carry page-level freshness stamps from
+data/high_profile.json, data/media_gap.json, the method record in
+site_content.py and the quarterly SAPS check in data/manifest.json (RFC-012;
+see fresh_pages.py). The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
 """
 import csv
 import hashlib
@@ -30,6 +33,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 import daily_release as dr
+import fresh_pages as F
 import site_content as C
 import sweeps
 
@@ -202,6 +206,26 @@ def src_links(ids) -> str:
     return '<span class="src">Source: ' + "; ".join(parts) + "</span>"
 
 
+def entry_src_links(sources) -> str:
+    """Source links for a data-file entry: register ids or reviewed title/url pairs."""
+    if not sources:
+        raise ContentError("figure without a source")
+    parts = []
+    for src in sources:
+        if "id" in src and src["id"] not in C.SOURCES:
+            raise ContentError(f"unknown source id {src['id']!r}")
+        title, url = F.resolve_source(src)
+        if not url.startswith("https://"):
+            raise ContentError(f"source URL must be https: {url!r}")
+        parts.append(f'<a href="{e(url)}" rel="noopener noreferrer">{e(title)}</a>')
+    return '<span class="src">Source: ' + "; ".join(parts) + "</span>"
+
+
+def freshness_tag(text: str) -> str:
+    """Page-level freshness stamp (RFC-012); separate from the site-wide banner."""
+    return f'<p class="freshness">{e(text)}</p>'
+
+
 def label_tag(label: str) -> str:
     if label not in C.LABELS:
         raise ContentError(f"fact label {label!r} is not one of {C.LABELS}")
@@ -231,7 +255,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Figures as of {e(figures_as_of)}. Last updated {e(last_updated)}. Official and civil-society figures are shown side by side and are never added together. Private victims and suspects appear only as totals.</p></div>
+<div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Figures as of {e(figures_as_of)}. Last updated {e(last_updated)}. Official and civil-society figures are shown side by side and are never added together. Names and general locations already published by a cited outlet may appear with the source link and a fact label; children, home addresses and family members stay redacted, and organised-crime figures are not named.</p></div>
 <header><p class="brand"><a href="/">CrimeWatch SA</a></p>
 <nav aria-label="Site"><ul>{nav}</ul></nav></header>
 <main id="main">
@@ -329,7 +353,7 @@ def project_paths(geo):
 
 
 # ---------------------------------------------------------------- pages
-def home_page(indexable=False):
+def home_page(quarterly, indexable=False):
     cards = []
     for value, lab, detail, flabel, srcs in C.HEADLINES:
         cards.append(f'<div class="metric"><p class="value">{e(value)}</p><p class="mlabel">{e(lab)}</p>'
@@ -337,6 +361,7 @@ def home_page(indexable=False):
     body = f"""<h1>CrimeWatch SA</h1>
 <p class="lede">South African crime figures, official and civil-society counts side by side, with victims first. Every figure links to its source and carries a fact label.</p>
 <h2>Latest official quarter (Jul–Sep 2026)</h2>
+{freshness_tag(F.stamp_quarterly(quarterly))}
 <p>Counts below are what SAPS recorded or counted. They are not a census of every crime that occurred.</p>
 <div class="metrics">{''.join(cards)}</div>
 <h2>On this site</h2>
@@ -350,7 +375,7 @@ def home_page(indexable=False):
     return page("/", "Official SAPS Q2 2026/27 figures", body, indexable=indexable)
 
 
-def heat_map_page(payload, paths, viewbox, indexable=False):
+def heat_map_page(payload, paths, viewbox, quarterly, indexable=False):
     options = "".join(
         f'<option value="{e(k)}"{" selected" if k == "murder" else ""}>{e(lab)}{"" if ok else " (no station-level SAPS data)"}</option>'
         for k, lab, ok in LAYERS)
@@ -363,6 +388,7 @@ def heat_map_page(payload, paths, viewbox, indexable=False):
         rows.append(f"<tr><td>{e(name)}</td><td>{fmt(m[0])}</td><td>{fmt(m[1])}</td><td>{m[2]}</td></tr>")
     no_data = ", ".join(lab for _, lab, ok in LAYERS if not ok)
     body = f"""<h1>Heat map: recorded crime by province, police district and station</h1>
+{freshness_tag(F.stamp_quarterly(quarterly))}
 <p>Official SAPS counts for Jul–Sep 2026 against Jul–Sep 2025, from the RAW Data sheet of the official Q2 2026/27 workbook. Choose a crime type, then click a province to zoom in to its police districts and stations. Province shading is a rate per 100,000 people, calculated from SAPS counts and the SAPS population series printed in the same pack (arithmetic; the murder and rape rates match the official ratios). {label_tag('Proven')} {src_links(['saps_q2_xlsx', 'saps_q2'])}</p>
 <p>Levels: province, police district and police station only. No street, farm or victim location is mapped. {e(no_data)}: no station-level SAPS data in this release, so those layers are shown empty, not as zeros. Province figures for those crimes are on the <a href="/high-profile/">high-profile page</a>.</p>
 <div class="map-tools" hidden>
@@ -385,36 +411,52 @@ def heat_map_page(payload, paths, viewbox, indexable=False):
     return page("/heat-map/", "Heat map", body, scripts=("/assets/map-data.js", "/assets/map.js"), indexable=indexable)
 
 
-def high_profile_page(indexable=False):
+def high_profile_page(hp, indexable=False):
     sections = []
-    for item in C.HIGH_PROFILE:
-        lis = "".join(f"<li>{label_tag(lab)} {e(text)} {src_links(srcs)}</li>" for lab, text, srcs in item["rows"])
-        sections.append(f'<section><h2>{e(item["type"])}</h2><ul class="facts">{lis}</ul></section>')
+    for item in hp["sections"]:
+        lis = "".join(
+            f'<li data-id="{e(ent["id"])}">{label_tag(ent["label"])} {e(ent["text"])} {entry_src_links(ent["sources"])}</li>'
+            for ent in item["entries"])
+        sections.append(f'<section data-id="{e(item["id"])}"><h2>{e(item["type"])}</h2><ul class="facts">{lis}</ul></section>')
+    out = hp["outcomes"]
     out_rows = "".join(
-        f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{e(d)}</td><td>{e(f)}</td></tr>"
-        for a, b, c, d, f in C.OUTCOMES)
+        f'<tr data-id="{e(r["id"])}"><td>{e(r["crime"])}</td><td>{e(r["charges"])}</td><td>{e(r["detection"])}</td>'
+        f'<td>{e(r["saps_conviction"])}</td><td>{e(r["npa_conviction"])}</td></tr>'
+        for r in out["rows"])
     body = f"""<h1>High-profile crimes</h1>
+{freshness_tag(F.stamp_checked_updated(hp))}
 <p>One entry per high-profile crime type. Official counts and civil-society or survey figures sit side by side with their own labels and are never added together. Per-day figures are arithmetic from official counts (92 days in Jul–Sep 2026, 365 in 2025/26).</p>
 {''.join(sections)}
-<section><h2>Where reported cases end up (2025/26)</h2>
-<p>Detection is SAPS's measure on reported charges; conviction rates are a share of finalised court cases, not of all reported crime. The two conviction series are shown side by side and not averaged. {label_tag('Proven')}</p>
+<section data-id="{e(out["id"])}"><h2>{e(out["title"])}</h2>
+<p>{e(out["intro"])} {label_tag(out["label"])}</p>
 <table><thead><tr><th>Crime</th><th>Charges reported</th><th>SAPS detection rate (2024/25)</th><th>SAPS-reported conviction rate</th><th>NPA conviction rate</th></tr></thead><tbody>{out_rows}</tbody></table>
-<p>{src_links(C.OUTCOMES_SOURCES)}</p></section>"""
+<p>{entry_src_links(out["sources"])}</p></section>"""
     return page("/high-profile/", "High-profile crimes", body, indexable=indexable)
 
 
-def media_gap_page(indexable=False):
-    rows = "".join(
-        f"<tr><td>{e(t)}</td><td>{e(o)}</td><td>{e(m)}</td><td>{e(d)}</td><td>{src_links(s)}</td></tr>"
-        for t, o, m, d, s in C.GAP_ROWS)
-    fe = "".join(f"<li>{e(t)} {src_links(s)}</li>" for t, s in C.FACTUAL_ERRORS)
-    lab, text, srcs = C.FACTUAL_ERROR_OFFICIAL
+def media_gap_page(mg, indexable=False):
+    windows = []
+    for i, obs in enumerate(mg["observations"]):
+        rows = "".join(
+            f'<tr data-id="{e(r["id"])}"><td>{e(r["crime_type"])}</td><td>{e(r["official"])} {label_tag(r["label"])}</td>'
+            f'<td>{e(r["emphasis"])}</td><td>{e(r["driver"])}</td><td>{entry_src_links(r["sources"])}</td></tr>'
+            for r in obs["rows"])
+        status = "most recent window" if i == 0 else "closed window, kept as a dated record"
+        windows.append(
+            f'<section data-id="{e(obs["id"])}"><h2>Observation window: {e(obs["period_label"])} ({status})</h2>'
+            f'<p>{e(obs["intro"])}</p>'
+            f'<table><thead><tr><th>Crime type</th><th>Official count (recorded by SAPS)</th><th>What the coverage emphasised</th>'
+            f'<th>Driver (observation)</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></section>')
+    fe = mg["factual_errors"]
+    off = fe["official"]
+    items = "".join(f'<li data-id="{e(it["id"])}">{e(it["text"])} {entry_src_links(it["sources"])}</li>' for it in fe["items"])
     body = f"""<h1>Media vs official</h1>
-<p>An indicative sample of national crime coverage and public posts, 17–20 November 2026, set against the official Q2 tables. It is not a census and not a scored finding: rows name a MediaWatch driver only as a coverage-pattern observation. Quiet days in the press are not the same as zero crime.</p>
-<table><thead><tr><th>Crime type</th><th>Official count (recorded by SAPS)</th><th>What the sample emphasised</th><th>Driver (observation)</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table>
+{freshness_tag(F.stamp_checked_updated(mg))}
+<p>Dated observation windows, newest first, each set against the official tables. A closed window is kept as a record of that period and is not the live picture. The label on each row applies to the official figure; coverage notes are observations, not scored findings.</p>
+{''.join(windows)}
 <h2>Misreported statistic (factual_error)</h2>
-<p>{label_tag(lab)} {e(text)} {src_links(srcs)}</p>
-<ul>{fe}</ul>"""
+<p data-id="{e(off["id"])}">{label_tag(off["label"])} {e(off["text"])} {entry_src_links(off["sources"])}</p>
+<ul>{items}</ul>"""
     return page("/media-gap/", "Media vs official", body, indexable=indexable)
 
 
@@ -427,7 +469,9 @@ def method_page(indexable=False):
     reg = "".join(
         f'<tr><td>{e(t)}</td><td>{e(k)}</td><td><a href="{e(u)}" rel="noopener noreferrer">{e(u)}</a></td></tr>'
         for sid, (t, u, k) in C.SOURCES.items())
+    F.assert_method_fresh()
     body = f"""<h1>Method and sources</h1>
+{freshness_tag(F.stamp_reviewed(C.METHOD_LAST_REVIEWED))}
 <h2>Rules</h2><ol>{rules}</ol>
 <h2>Fact labels</h2><ul class="labels">{labels}</ul>
 <h2>Privacy</h2><ul>{popia}</ul>
@@ -477,7 +521,7 @@ def daily_sweeps_page(catalog, indexable=False):
     body = f"""<h1>Daily sweeps</h1>
 <p class="lede">Official, media and civil-society items from each CrimeWatch daily sweep, with a fetched source on every fact. Pick a day, or search by a public official, police or media handle.</p>
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
-<p>On this page, private people are masked or described anonymously, for example “a farmer and his wife”. Public figures, officials, police and media accounts can be named. We may link to an external page that itself names someone; that exposure is the publisher’s. We only report, mask and reference.</p>
+<p>On this page, names and general locations already published by a cited outlet may be used, including people accused, arrested or granted bail, with the source link and a fact label. Children, home addresses and family members stay redacted, and organised-crime figures are not named; a private person may also be described without a name, for example “a farmer and his wife”. Public figures, officials, police and media accounts can be named. We may link to an external page that itself names someone; that exposure is the publisher’s. We report, redact where the rule requires, and reference.</p>
 <div class="sweep-tools">
 <div class="field"><label for="sweep-day">Day</label>
 <select id="sweep-day"></select></div>
@@ -516,12 +560,16 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
     long_df, stations, districts, pop, geo = load_frames()
     payload = map_payload(long_df, stations, districts, pop)
     paths, viewbox = project_paths(geo)
+    F.assert_method_fresh()
+    hp = F.load_high_profile()
+    mg = F.load_media_gap()
+    quarterly = F.load_quarterly_check(figures_as_of_text())
     robots = "User-agent: *\nAllow: /\n" if live else "User-agent: *\nDisallow: /\n"
     files = {
-        "index.html": home_page(indexable=live),
-        "heat-map/index.html": heat_map_page(payload, paths, viewbox, indexable=live),
-        "high-profile/index.html": high_profile_page(indexable=live),
-        "media-gap/index.html": media_gap_page(indexable=live),
+        "index.html": home_page(quarterly, indexable=live),
+        "heat-map/index.html": heat_map_page(payload, paths, viewbox, quarterly, indexable=live),
+        "high-profile/index.html": high_profile_page(hp, indexable=live),
+        "media-gap/index.html": media_gap_page(mg, indexable=live),
         "method/index.html": method_page(indexable=live),
         "daily-sweeps/index.html": daily_sweeps_page(catalog, indexable=live),
         "404.html": not_found_page(indexable=live),
@@ -554,7 +602,7 @@ def main(argv):
     out = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
     try:
         build(out)
-    except (ContentError, FileNotFoundError, KeyError, ValueError, dr.DailyReleaseError) as exc:
+    except (ContentError, F.FreshError, FileNotFoundError, KeyError, ValueError, dr.DailyReleaseError) as exc:
         print(f"FAIL site build: {exc}", file=sys.stderr)
         return 1
     print(f"site built -> {out}")

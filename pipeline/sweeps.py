@@ -1,8 +1,9 @@
 """Load and validate the publishable daily-sweep catalog (data/sweeps.json).
 
 Fail closed: a missing file, a schema error, a fact without a reference, a
-private or unpublished handle named on our page, or a disclaimer typo stops
-the site build.
+private or unpublished handle named on our page, wording that names a child,
+a home address, a family member or an organised-crime figure (RFC-012), or a
+disclaimer typo stops the site build.
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ from urllib.parse import urlparse
 import site_content as C
 from popia_gate import EMAIL_RE, ID_RE, PHONE_RE
 import minor_guard
+import redaction_guard
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG = ROOT / "data" / "sweeps.json"
@@ -140,8 +142,11 @@ def _scan_text(label: str, text: str) -> list[str]:
 
 
 def _scan_our_wording(label: str, *parts: str) -> list[str]:
-    """Age, grade and process checks on text we wrote, not on external source URLs."""
+    """Age, grade, redaction and process checks on text we wrote, not on external source URLs."""
     fails = list(scan_our_wording(label, *parts))
+    # RFC-012 privacy rule: children, home addresses, family members and
+    # organised-crime figures stay unnamed on /daily-sweeps/ as on the other pages.
+    fails.extend(redaction_guard.scan_redactions(label, *parts))
     joined = " ".join(p for p in parts if p)
     fails.extend(_scan_text(label, joined))
     return fails
