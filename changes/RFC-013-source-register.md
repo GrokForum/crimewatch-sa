@@ -1,0 +1,149 @@
+# RFC-013 — Complete source register
+
+Companion to `changes/RFC-013.md` (draft; record only). This register lists every source CrimeWatch SA uses or plans to use for six growth tracks. It adds no host, dataset or pin to the build: `pipeline/site_content.py` `SOURCES` and `pipeline/sweeps.py` `EXTRA_SWEEP_HOSTS` remain the build-time authority, and changing either needs a dedicated reviewed change and a named owner GO.
+
+**Position:** statuses are as recorded up to 3 Dec 2026 (Africa/Johannesburg), at pre-change SHA `81a6d350bf6cee98a39e86a0e23699ba88c88345`. Fetch results quoted below were recorded on 19 and 20 Nov 2026 by the research pass, not re-run for this RFC.
+
+## How to read this register
+
+**Status** (exactly three values):
+
+- `Active & reviewed` — approved by the source reviewers, with the label stated in the row.
+- `Blocked / needs access fix` — approved or official, but not currently fetchable cleanly (HTTP 403, or the TLS chain could not be validated). Verified TLS is never relaxed; use a primary copy elsewhere or a dedicated reviewed access fix.
+- `Pending source-reviewer approval` — every non-major source, and every source with no recorded canonical URL, until the source reviewers approve it with a label. Pending sources stay off the build host list and off every public page.
+
+**Wired** — a row says “wired” when its host is already on the build host list (so a link to it passes the site gate), with the `SOURCES` id where one exists. “Not wired” means the host is not yet on that list; wiring it is a dedicated reviewed change.
+
+**Licence or terms notes** (abbreviations):
+
+- **T-OFF** — official source: the publisher’s terms apply; figures, extracts and derived aggregates are not relicensed by this repository (`LICENSE-DATA`).
+- **T-3P** — civil-society, research or commercial material: terms not verified; link, cite and quote minimally; not relicensed.
+- **T-NEWS** — news: publisher’s copyright; outlet, date, headline and link only; no bulk copy.
+- **T-PD** — public domain (stated by the publisher).
+
+**Fact labels** (Proven, Established, Alleged, Disputed, Not established) apply by reference to the published methodology (source id `methodology`). SAPS, NPA and parliamentary wording records what was counted or charged, not what happened.
+
+## Track 1 — Heat maps (province, district and station level only)
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| HM-01 | SAPS, Q2 2026/27 workbook (RAW Data sheet) | https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.xlsx | Quarterly counts: 1,174 stations, 55 districts, 44 categories. Wired (`saps_q2_xlsx`). | Active & reviewed | T-OFF | Pinned in `data/manifest.json`: size 11,594,577 bytes, SHA-256 `a1c7a3ae60fd09d59bd6b298a3a6e8237b001f9feadd9fb2815cef763bb0e061`. A mismatch fails closed. Verified TLS with the CA bundle in `ci/certs`. A new quarter or pin bump is a dedicated change plus owner GO. |
+| HM-02 | SAPS, Q2 2026/27 pack (PDF) | https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf | Quarterly pack; slide 21 prints the provincial populations (2021 mid-year series) and the official ratios. Wired (`saps_q2`). | Active & reviewed | T-OFF | The 48 national and provincial checks typed from this PDF in `pipeline/expected_pdf_q2_2026_27.json` are compared with the workbook by `pipeline/dq_check.py`. Population file `data/province_population_saps_2021series.csv` pinned in the manifest (SHA-256 `180467c329de10f4734ee52f31e22c705c2a310c035d81c1281faa103175d7e6`). |
+| HM-03 | SAPS, Q1 2026/27 workbook and pack | https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.xlsm ; https://www.saps.gov.za/services/downloads/2026/2026-2027_-_1st_Quarter_WEB.pptx | Previous quarter, cited for comparison. Wired (`saps_q1_xlsm`, `saps_q1`). | Active & reviewed | T-OFF | Cited link, not a build input. If it becomes a build input it needs its own manifest pin. |
+| HM-04 | SAPS, Q2 2025/26 pack (PDF) | https://www.saps.gov.za/services/downloads/2025/2025-2026_-_2nd_Quarter_WEB.pdf | Year-earlier quarter for the like-for-like comparison. Wired (`saps_q2_2025`). | Active & reviewed | T-OFF | Cited link; the comparison values come from the pinned Q2 2026/27 workbook. |
+| HM-05 | SAPS, crime-statistics landing page | https://www.saps.gov.za/services/crimestats.php | Release check: is a later quarterly pack published? Host wired; this page is not currently cited. | Active & reviewed | T-OFF | Checked on weekdays for `last_checked` only (RFC-012). A new quarter is a dedicated pin-bump change, never a silent overwrite. |
+| HM-06 | Stats SA, mid-year population estimates (for rates per 100,000) | Host `www.statssa.gov.za` (wired); publications index https://www.statssa.gov.za/?page_id=1866. No exact release URL is recorded. | Annual release. The repository today uses the same series as printed in HM-02. | Pending source-reviewer approval | T-OFF | The source reviewers must approve and record the exact release URL. Then pin the file by SHA-256. Province rates only, unless an official district or station denominator is published. No denominator is estimated or invented. |
+| HM-07 | Natural Earth, admin-1 boundaries v5.1.2 | https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson ; terms https://www.naturalearthdata.com/about/terms-of-use/ | Static province shapes (9 provinces, mainland, coordinates rounded to 3 decimals). | Active & reviewed | T-PD (Natural Earth terms of use) | Pinned: size 40,726,851 bytes, SHA-256 `22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5`. Derived `data/geo/za_provinces.geojson` pinned (SHA-256 `3347dd2d8c6ccd81e2ccfbbeb27420d283a342bb1c4a6c98feb4bc4e13e588fc`). |
+| HM-08 | Municipal Demarcation Board, municipal and ward boundary crosswalk | No URL recorded; host not on the register | Static boundary file, changes at redemarcation. Needed only to map stations or districts to municipalities. | Pending source-reviewer approval | Not verified | Approve the host and exact file first; pin by SHA-256; log every station that does not match. No official police-district boundary map has been verified, so districts and stations stay ranked tables. Never finer than a station; no street, farm, home or victim coordinate. |
+
+## Track 2 — Media-versus-official statistics gap
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| MG-01 | SAPS recorded-crime counts | See HM-01 and HM-02 | Official side of every comparison. | Active & reviewed | T-OFF | Same pins as HM-01 and HM-02. |
+| MG-02 | Stats SA, GPSJS 2025/26 Victims of Crime (P0341) | https://www.statssa.gov.za/publications/P0341/P03412026.pdf | Annual household survey (Apr 2025–Mar 2026). Wired (`gpsjs`). | Active & reviewed | T-OFF | Survey estimates are not comparable to recorded counts; the row says so. Cited by page and table. |
+| MG-03 | Stats SA, GPSJS 2025/26 media release | https://www.statssa.gov.za/publications/P0341/Media%20release%20_GPSJS%202025_26_29082026%20.pdf | Official summary of MG-02. Wired (`gpsjs_media`). | Active & reviewed | T-OFF | Cross-checked against MG-02. |
+| MG-04 | Stats SA, earlier victimisation-survey releases (the VOCS series) | Host `www.statssa.gov.za` (wired); no exact release URLs recorded | Earlier annual releases for trend context. | Pending source-reviewer approval | T-OFF | Record each exact release URL and publication period before use; one dedicated change per addition. |
+| MG-05 | SAMRC, South Africa Demographic and Health Survey 1998 | https://www.samrc.ac.za/sites/default/files/attachments/2022-08/SADHS1998FullReport.pdf | One-off survey (1998). Wired (`sadhs1998`). | Active & reviewed | T-OFF | Established for 1998 only; period always shown. |
+| MG-06 | Jewkes and Abrahams (2002), Social Science and Medicine 55(7) | https://doi.org/10.1016/s0277-9536(01)00242-8 | Primary paper behind the “1 in 9” figure. Wired (`jewkes2002`). | Active & reviewed | T-3P | Paywalled, so wording and study area are unconfirmed. “1 in 9” stays Disputed or Not established as a current national rate. |
+| MG-07 | SAMRC, other primary studies on unreported offences | Host `www.samrc.ac.za` (wired); no exact paper URLs recorded | Research, irregular. The primary paper for the cited estimate is an open item. | Pending source-reviewer approval | T-3P | Each paper approved and recorded with period, area and definition; no extrapolation to a current rate. |
+| MG-08 | Wits CALS and MRC, *Tracking Justice* (2008) | https://www.wits.ac.za/cals/our-programmes/gender/rape-attrition-study/ | 2003 Gauteng rape-docket sample, published 2008. Wired (`tracking_justice`). | Active & reviewed | T-3P | Labelled “2003 Gauteng dockets, published 2008”; no extrapolation. |
+| MG-09 | Gender Links and MRC, *The War at Home* (Gauteng, 2010/11) | https://www.genderlinks.org.za/uploads/files/Publications/CompleteBookWarAtHomegaurteng.pdf | One-off study. Wired (`war_at_home`). | Active & reviewed | T-3P | Established for that Gauteng study only, not a current national rate. |
+| MG-10 | Rape Crisis Cape Town Trust, “The real numbers on sexual offences” | https://rapecrisis.org.za/the-real-numbers-on-sexual-offence/ | Civil-society estimate built from older research and 2017 figures. Wired (`rape_crisis`). | Active & reviewed | T-3P | Claim only, labelled Alleged; date and method shown; not used to invent a current total. |
+| MG-11 | ISS, Policy Brief 72 (Nov 2014) | https://www.files.ethz.ch/isn/185885/PolBrief72.pdf | Secondary pointer only. Wired (`iss_pb72`). | Active & reviewed | T-3P | Pointer to the primary paper; never the figure itself. |
+| MG-12 | ISS Crime Hub and ISS Today | https://crimehub.org/ ; https://issafrica.org/iss-today | Analysis and commentary on SAPS figures. Not wired. | Active & reviewed | T-3P | Used on the private Hub for analysis only; no independent headline count is taken from it. Wiring the host is a dedicated change. |
+| MG-13 | Africa Check, factsheet on farm-attack statistics (2017) | https://www.africacheck.org/fact-checks/factsheets/factsheet-statistics-farm-attacks-and-murders-south-africa | Method note: there is no official farm-attack series. Wired (`africacheck_farm`). | Active & reviewed | T-3P | Method only; never a current figure. |
+| MG-14 | Africa Check, main site | https://africacheck.org/ | Fact-checks of crime statistics and viral claims. | Pending source-reviewer approval | T-3P | Non-major. HTTP 403 to automated fetch on 20 Nov 2026; checked by hand or through primary links. |
+| MG-15 | PMG, written replies NW4573 (10111 call centres) and NW6024 (police-station condition) | https://pmg.org.za/committee-question/41697/ ; https://pmg.org.za/committee-question/34030/ | Parliamentary replies on under-reporting conditions. Wired (`nw4573`, `nw6024`). | Active & reviewed | T-OFF | Wording records what the reply states, not what happened. |
+| MG-16 | Reviewed major news hosts | `iol.co.za`, `www.ewn.co.za`, `www.enca.com`, `www.dailymaverick.co.za` (in `SOURCES`); `news24.com`, `timeslive.co.za`, `sabcnews.com`, `citizen.co.za`, `mg.co.za`, `sanews.gov.za`, `parliament.gov.za`, and `x.com` (in `EXTRA_SWEEP_HOSTS`; handles must be declared with a publishable role) | Coverage and claims sampled for comparison with official figures. All wired. | Active & reviewed | T-NEWS | Each observation records outlet, date, the figure claimed, the matching official figure and a label. A misreported statistic is a factual error under the methodology. |
+| MG-17 | Other major outlets on the media register, not on the host list | e.g. Netwerk24, Beeld, Rapport, Sowetan, Business Day, GroundUp, Maroela Media, The South African, Newzroom Afrika, Daily Sun | Major national, regional, specialist and radio titles. 87 major rows exist on the media register (including 26 official or media X accounts). Not wired. | Active & reviewed | T-NEWS | Reviewed at register level only. Each host is added by a dedicated change before any link to it is published. |
+| MG-18 | BusinessTech | https://businesstech.co.za/ | Major outlet; business and crime write-ups. Not wired. | Blocked / needs access fix | T-NEWS | HTTP 500 from the research network on 20 Nov 2026; kept flagged, not treated as dead. Re-check before any use. |
+| MG-19 | Non-major outlets, as a class (local, specialist, radio, regional, national and X accounts) | See the media register: 202 non-major rows at 20 Nov 2026 (111 local, 37 specialist, 31 X accounts, 15 radio, 5 national, 3 regional) | Community and niche coverage. Quality and independence vary. | Pending source-reviewer approval | T-NEWS | Those individually approved elsewhere in this register keep their own rows; every other non-major row stays pending, unused and unlinked. Proposed on 20 Nov 2026: 179 new non-major sources. |
+
+## Track 3 — Case outcomes (docket to conviction)
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| CO-01 | SAPS, Annual Report 2025/26 (parliamentary-monitoring copy) | https://static.pmg.org.za/29_Sept_Full_Annual_Report_2025_26_compressed.pdf | Annual: detection rates, arrests, performance against targets. Wired (`saps_ar`). | Active & reviewed | T-OFF | Cited by page. Detection is on reported charges, not a share of every crime. |
+| CO-02 | SAPS, 2025/26 annual-report briefing to the Select Committee, 22 Oct 2026 | https://static.pmg.org.za/261022SAPS_PRESENTATION_FOR_THE_SELECT_COMMIITTEE.pdf | Audited 2025/26 headline performance. Wired (`saps_ar_brief`). | Active & reviewed | T-OFF | Cited by slide. |
+| CO-03 | NPA, Annual Report 2025/26 (parliamentary-monitoring copy) | https://pmg.org.za/files/NPA-Annual_Report_2026.pdf | Annual: prosecution and conviction rates, including environmental crime as a whole. Wired (`npa_ar`). | Active & reviewed | T-OFF | The copy is used because CO-04 is blocked. No NPA headline rate is taken from a news summary. |
+| CO-04 | NPA, Annual Report 2025/26 (NPA’s own PDF) | https://www.npa.gov.za/sites/default/files/uploads/NPA-Annual%20Report%202025-26.pdf | Primary publisher file. Not wired (host `npa.gov.za` is not on the host list). | Blocked / needs access fix | T-OFF | HTTP 403 on 19 and 20 Nov 2026. Re-check; when it serves, compare with CO-03 byte for byte before swapping the citation. |
+| CO-05 | NPA, main site | https://www.npa.gov.za/ | Prosecutions, annual reports, media statements. Not wired. | Active & reviewed | T-OFF | Official and major; fetched 200 on 20 Nov 2026. Wiring is a dedicated change. |
+| CO-06 | PMG, written reply NW6904 (NPA conviction rates, 5 Jan 2026) | https://pmg.org.za/committee-question/35378/ | Parliamentary reply. Wired (`nw6904`). | Active & reviewed | T-OFF | Wording records what the reply states. |
+| CO-07 | PMG, committee meetings, briefings and written replies | https://pmg.org.za/ | Regular; police, justice and oversight committees. Wired. | Active & reviewed | T-OFF | Primary for replies; cite the document, not a news summary of it. |
+| CO-08 | Parliament of South Africa | https://www.parliament.gov.za/ | Committee statements and oversight releases. Wired (in `EXTRA_SWEEP_HOSTS`). | Active & reviewed | T-OFF | Cite the statement; label what it records. |
+| CO-09 | IPID (Independent Police Investigative Directorate) | https://www.ipid.gov.za/ | Annual and quarterly reports; deaths in custody, misconduct. Not wired; no report URLs recorded. | Blocked / needs access fix | T-OFF | The TLS chain could not be validated from the research network on 20 Nov 2026. Do not relax verification. Use a parliamentary-monitoring copy of a report, or a reviewed access fix. |
+| CO-10 | Civilian Secretariat for Police Service | https://www.policesecretariat.gov.za/ | Policy and oversight documents. Not wired. | Blocked / needs access fix | T-OFF | Same TLS note as CO-09. |
+| CO-11 | Department of Justice and Constitutional Development | https://www.justice.gov.za/ | Courts and case-flow announcements. Not wired. | Active & reviewed | T-OFF | Official and major; fetched 200 on 20 Nov 2026. Wiring is a dedicated change. |
+| CO-12 | DoJ&CD / NPA court-ready rates and case-flow documents | No canonical document URL recorded | Court-ready rates and case-flow figures, where published. | Pending source-reviewer approval | T-OFF | Record the exact publication first. Today the Method page lists court-ready rates as not published. |
+| CO-13 | Wits CALS and MRC, *Tracking Justice* | See MG-08 | End-to-end attrition funnel, 2003 dockets. | Active & reviewed | T-3P | As MG-08; historical only. |
+
+## Track 4 — High-profile tracker
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| HP-01 | SAPS official X account | https://x.com/SAPoliceService | Official operational updates and arrests. `x.com` is wired; an X link passes only when the item declares the handle with a publishable role (official, police, media or public-figure). | Active & reviewed | T-OFF | Records what police state they did or charged. Cite the post URL. Hawks statements reach the public through SAPS and gov.za channels; no standalone Hawks URL is recorded. |
+| HP-02 | NPA official X account | https://x.com/NPA_Prosecutes | Prosecutions and court outcomes. Wired host; the handle must be declared with a publishable role. | Active & reviewed | T-OFF | Handle verified on 20 Nov 2026. Records what was charged or decided. |
+| HP-03 | South African Government News Agency and gov.za | `sanews.gov.za` (wired); https://www.gov.za/ (wired) | Ministerial statements and speeches. Example cited: the Q2 crime-statistics release speech (`speech_q2`). | Active & reviewed | T-OFF | The gov.za home page was flagged for TLS on the research network on 20 Nov 2026; cited statement URLs remain usable. |
+| HP-04 | PMG, written reply NW4155 (political-killing cases) | https://pmg.org.za/committee-question/39957/ | Parliamentary reply. Wired (`nw4155`). | Active & reviewed | T-OFF | Records what the reply states. |
+| HP-05 | eNCA, political-killings task teams (20 Nov 2026) | https://www.enca.com/news-top-stories/three-provinces-three-teams-pktt-step-fight-against-political-killings | News report. Wired (`enca_pktt`). | Active & reviewed | T-NEWS | Cite the report; label what it states. |
+| HP-06 | GI-TOC, “Ballots and bullets” (Oct 2026) | https://globalinitiative.net/wp-content/uploads/2026/10/Julian-Rademeyer-Ballots-and-bullets-Targeted-killings-and-South-Africas-2026-local-government-elections-GI-TOC-October-2026.pdf | Research on targeted killings. Wired (`gitoc`). | Active & reviewed | T-3P | Claims source: Alleged unless an official record backs the item, then Established. Counts are reported incidents, not adjudicated killings. |
+| HP-07 | Western Cape Department of Police Oversight and Community Safety | https://www.westerncape.gov.za/community-safety | Provincial oversight reports. Wired (`wc_community_safety`). | Active & reviewed | T-OFF | Cite SAPS first for counts and show both where they differ. Commentary is labelled as the provincial government’s position. |
+| HP-08 | Reviewed major news hosts | See MG-16 | Daily reporting on high-profile crime. | Active & reviewed | T-NEWS | Under the owner’s 30 Nov and 2 Dec 2026 journalism and privacy rule: names and general locations already published by a cited outlet may be used with the source link and a fact label, including for accused or bailed people. Children, home addresses and family are redacted. Organised-crime figures are not named. Independent privacy review is a fail-closed merge condition whenever a private person is named. |
+| HP-09 | Cape Times and The Witness | `capetimes.co.za`; `witness.co.za` | Regional dailies used in operational notes. | Pending source-reviewer approval | T-NEWS | Off the host list (RFC-007). The same facts are cited from reviewed hosts meanwhile. |
+| HP-10 | Non-major local and community titles; non-major journalist and commentator X accounts | See MG-19 | Local crime and court reports; leads. | Pending source-reviewer approval | T-NEWS | Leads only until approved. Never linked on the public site while pending. |
+
+## Track 5 — Wildlife-crime track
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| WL-01 | DFFE, World Rhino Day statement, 22 Sep 2026 | https://www.gov.za/news/media-statements/forestry-fisheries-and-environment-world-rhino-day-22-sep-2026 | Official poaching counts. Wired (`dffe_wrd`). | Active & reviewed | T-OFF | Cite the statement; the period and counting basis are shown. |
+| WL-02 | DFFE, ministerial statement on 2025 rhino poaching | https://www.dffe.gov.za/mediarelease/aucamp_16%25decline_antipoaching | Official calendar-year figures. Wired (`dffe_2025`). | Active & reviewed | T-OFF | URL kept exactly as in the build host list. |
+| WL-03 | DFFE, main site | https://www.dffe.gov.za/ | Rhino and environmental-enforcement releases. Host wired. | Blocked / needs access fix | T-OFF | TLS chain could not be validated from the research network on 20 Nov 2026. Do not relax verification. Existing cited statements stay usable. |
+| WL-04 | SANParks, main site | https://www.sanparks.org/ | Reserve poaching updates. Not wired. | Blocked / needs access fix | T-OFF | HTTP 403 on 20 Nov 2026. Official and major. Use the official X account (WL-05) or a cited statement. |
+| WL-05 | SANParks official X account | https://x.com/SANParks | Rhino and reserve poaching updates. Wired host; the handle must be declared with a publishable role. | Active & reviewed | T-OFF | Handle verified on 20 Nov 2026. Cite the post URL. |
+| WL-06 | NPA environmental-crime conviction figures | See CO-03 and CO-06 | Annual: 90% (483 of 537) for environmental crime as a whole in 2025/26, as already published on the site. | Active & reviewed | T-OFF | Not a rhino-only rate. No rhino-only rate is shown unless a source publishes one. |
+| WL-07 | TRAFFIC | https://www.traffic.org/ | Wildlife-trade monitoring and trafficking reports. | Pending source-reviewer approval | T-3P | Non-major. HTTP 403 to automated fetch on 20 Nov 2026. Label by source and method when approved. |
+| WL-08 | IUCN | No URL recorded | Species and trade assessments. | Pending source-reviewer approval | T-3P | Record the exact publication and method first. |
+| WL-09 | Oxpeckers | https://oxpeckers.org/ | Investigative wildlife and environmental-crime reporting. Wired (`oxpeckers`). | Active & reviewed | T-3P | Claims only, labelled Alleged, wildlife only. Where a story publishes a primary document (court record, permit, charge sheet), cite that document; the claim it supports may then be Established. HTTP 406 to automated fetch: check by hand or through primary links. |
+| WL-10 | Endangered Wildlife Trust | https://www.ewt.org.za/ | Snaring and species-conservation reports. | Pending source-reviewer approval | T-3P | Non-major; approve before use. |
+| WL-11 | Daily Maverick, op-ed on Kruger elephant mortality, 8 Jul 2026 | https://www.dailymaverick.co.za/article/2026-07-08-the-951-dead-elephants-in-the-kruger-park-and-a-question-everyone-should-be-asking/ | Opinion. Wired (`dm_elephant`). | Active & reviewed | T-NEWS | Opinion piece; claims labelled Alleged unless an official record backs them. |
+| WL-12 | Kruger2Canyon News | https://kruger2canyon.co.za/ | Lowveld community news; wildlife and rural crime. | Pending source-reviewer approval | T-NEWS | Non-major; leads only until approved. |
+
+## Track 6 — Farm-murder feed
+
+| ID | Source / institution | Canonical URL / host | Data type and cadence | Status | Licence | Verification / pin rule |
+|---|---|---|---|---|---|---|
+| FM-01 | SAPS, Rural Safety Strategy flag counts | See HM-02 (Q2 2026/27) and HM-04 (Q2 2025/26) | Quarterly: attacks on rural communities and murders of the farming community. | Active & reviewed | T-OFF | There is no standalone SAPS “farm attack” category. Counts are the official flag, shown with period and definition. |
+| FM-02 | PMG, written replies NW2957 and NW1027 | https://pmg.org.za/committee-question/32650/ ; https://pmg.org.za/committee-question/36460/ | Parliamentary replies on rural-community murders. Wired (`nw2957`, `nw1027`). | Active & reviewed | T-OFF | Where a reply and the SAPS pack differ, both are shown and the row is Disputed. |
+| FM-03 | TLU SA, statement of 7 Oct 2026 | https://www.tlu.co.za/plaasmoord-beklemtoon-dringende-behoefte-aan-politieke-erns-oor-landelike-veiligheid/ | Own register: unaudited, own definition. Wired (`tlu_oct`). | Active & reviewed | T-3P | Claim, labelled Alleged. Prefer TLU SA’s own release. |
+| FM-04 | TLU SA, cumulative register PDF (Aug 2025) | https://www.tlu.co.za/wp-content/uploads/2025/08/SHORT-MURDERS-ATTACKS-STATS1990-2025-xlsx_compressed.pdf | 1990–2025 cumulative totals; 2025 partial; no denominator. Wired (`tlu_cum`). | Active & reviewed | T-3P | Own definition and period shown beside the SAPS rural figures. |
+| FM-05 | TLU SA, main site | https://www.tlu.co.za/ | Releases and register. Host wired. | Active & reviewed | T-3P | Claims only. |
+| FM-06 | AfriForum, Plaasmoordeverslag 2025 (21 Apr 2026) | https://www.artikels.afriforum.co.za/wp-content/uploads/2026/04/Plaasmoordeverslag-2025-aanvalle_21-April-2026_FINAAL.pdf | Own register: calendar-2025 attacks and murders. Wired (`afriforum_2025`). | Active & reviewed | T-3P | Claim, labelled Alleged; own definition. Not added to SAPS counts. |
+| FM-07 | AfriForum, English releases and main site | https://www.artikels.afriforum.co.za/en/ ; https://www.afriforum.co.za/ | Releases and reports; own register. Release host wired. | Active & reviewed | T-3P | Claims only. Each new report is cited by its own URL, and a dedicated change is needed if its host is not wired. |
+| FM-08 | OFM, 8 Oct 2026 regional report | https://www.ofm.co.za/article/news/343518/plaasmoord-verskerp-oproepe-vir-finale-landelikeveiligheidsplan | Regional report of a TLU SA year-to-date count. Not wired. | Active & reviewed | T-NEWS | Approved as a claim: the figure is attributed to TLU SA, not to the outlet. Swap in TLU SA’s own release when found. |
+| FM-09 | Agri SA, mirror of the SAPS Q2 2025/26 pack | https://www.agrisa.org.za/wp-content/uploads/2026/05/saps-crime-stats-2025-2026-2nd-quarter.pdf | Third-party mirror of an official file. Not wired. | Active & reviewed | T-OFF (publisher is SAPS) | Approved as an official-data mirror, with SAPS named as publisher. Replace with the SAPS original (HM-04) when it is reachable. |
+| FM-10 | Independently verified farm-murder feed | No public URL yet (produced outside this repository on weekdays) | Verified incident and count feed. | Pending source-reviewer approval | Not applicable until published | Verified only where at least one independent outlet on the reviewed host list, a SAPS statement or a court record confirms it; one advocacy source alone stays Alleged. Where SAPS classifies a verified farm attack as a robbery or similar, both descriptions are shown. Counts and general locations only; no farm names or addresses; no private victim named without the independent privacy review. |
+| FM-11 | Court records used as verification evidence | No host or URL recorded | Case records for verification. | Pending source-reviewer approval | Not verified | Cited only where a reviewed outlet or an official statement links or describes the record; no direct court-record host is added without approval. |
+| FM-12 | Public posts of an advocacy organisation’s spokesperson, used as leads | X posts (the declared-handle rule applies) | Incident leads. | Pending source-reviewer approval | T-3P | Leads only. Never cited as a source on the public site, and counts from leads are not published. |
+| FM-13 | Africa Check, factsheet on farm-attack statistics | See MG-13 | Method note. | Active & reviewed | T-3P | Method only. |
+
+## Known gaps (no source exists or is verified; recorded so they are not filled by estimate)
+
+- Court-ready rates for murder, rape, kidnapping and rhino poaching are not published by SAPS or the NPA.
+- No standalone kidnapping or rhino-only conviction rate is published.
+- No official national total for wildlife crime other than rhino.
+- No station-level series for gang, political or farm crime.
+- No verified official police-district boundary map; no district or station population denominator.
+- No official farm-attack series; the SAPS flag, TLU SA and AfriForum use different definitions and periods.
+- The NPA’s own Annual Report PDF is blocked (CO-04); IPID, the Civilian Secretariat, DFFE and SANParks main sites are blocked from the research network (CO-09, CO-10, WL-03, WL-04).
+
+## Declined or not used (not sources)
+
+- AI-built news sites; viral per-100,000 “farmer murder rate” figures with no official farmer denominator; AI-report links that do not load; republisher sites where the official DFFE or gov.za release was available.
+- A political-statistics aggregator where the parliamentary reply is the primary record (declined).
+- A news item on a TLU SA figure where TLU SA’s own release was used (declined).
+
+## Changing this register
+
+Adding a row is free. Moving a row to `Active & reviewed`, wiring a host into `SOURCES` or `EXTRA_SWEEP_HOSTS`, adding a dataset, or bumping any pin each need the source reviewers’ approval recorded, a dedicated reviewed change, and a named owner GO. None of these is done on a `sweep-feed-*` branch.
