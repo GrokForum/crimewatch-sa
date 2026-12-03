@@ -3,6 +3,62 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-03",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Western Cape police said 122 bodies are linked to an investigation into alleged fraud by funeral parlours in Cape Town, with four fraud cases registered. SAnews reported the Acting Minister of Police as saying that SAPS has 20 812 detectives and that the murder detection target of 62.5% had not been reached in the first two quarters of the financial year. A court report from the last 24 hours on the Riebeek West murder case is listed below. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-03-cape-town-funeral-fraud",
+          "kind": "official",
+          "title": "Police link 122 bodies to alleged funeral-parlour fraud in Cape Town",
+          "place": "Cape Town, Western Cape",
+          "summary": "The Western Cape Government said on 2 December 2026 that SAPS had that day confirmed that at least 122 bodies had to date been connected to the alleged fraudulent activities by funeral homes, and that one person had thus far been charged and appeared in court. The Citizen reported that, at the province's briefing on July to September crime statistics, the deputy provincial commissioner said the first bodies were recovered on 20 November at Welmoed Cemetery in Kuils River, six more were found in Maitland on 26 November, and 112 were found at a storage facility in the city. He said 30 bodies had been positively identified, a further 30 remained unknown because they were untagged and badly decomposed, four cases of fraud had been registered, and an operational task team had been set up; the cause of death is not the primary focus of the investigation. The counts are the police's own account; the fraud is what is alleged, not what has been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "Western Cape Government",
+              "url": "https://www.westerncape.gov.za/community-safety/article/minister-marais-condemns-shocking-and-criminal-exploitation-deceased-persons-and-grieving"
+            },
+            {
+              "title": "The Citizen",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/police-investigate-122-bodies-and-funeral-parlour-fraud-in-western-cape/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-03-detective-capacity",
+          "kind": "official",
+          "title": "Acting Police Minister: murder detection target not reached in the first two quarters",
+          "place": "National",
+          "summary": "SAnews reported on 1 December 2026 that, in a recent oral reply in the National Assembly, Acting Police Minister Firoz Cachalia said SAPS has 20 812 detectives (as at 31 October 2026), including 4 901 in specialised units, and that the number of priority police stations had been increased from 35 to 140. He acknowledged that the murder detection target of 62.5% had not been reached in the first two quarters of the financial year. Between March 2025 and March 2026, detective services recorded a net gain of 1 301 members. These are the Minister's figures; detection rates count cases detected by police, not convictions.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "SAnews",
+              "url": "https://www.sanews.gov.za/south-africa/move-strengthen-detective-services"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-03-riebeek-west-bail",
+          "kind": "news",
+          "title": "Accused in Riebeek West artist's murder abandon bail bid",
+          "place": "Riebeek West and Malmesbury, Western Cape",
+          "summary": "IOL reported on 2 December 2026 that the two men accused of murdering Riebeek West artist Tamlin Blake appeared in the Malmesbury Magistrate's Court on Tuesday, 1 December 2026, and chose not to proceed with their bail bid. They face Schedule 6 charges of murder and possession of stolen property, and the matter was postponed to 9 February 2027 for further investigation. The report says she was found dead at her home on Sunday, 22 November, and was allegedly attacked with an axe during a house robbery. The accused are not named here. The charges are what was alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/capetimes/news/2026-12-02-tamlin-blake-murder-accused-abandon-bail-bid-remain-in-custody-until-february/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "compiled_sast": "about 06:00 SAST",
       "summary": "The North West Provincial Initiation Coordinating Committee said 21 children had been rescued from illegal initiation schools and seven people arrested. SABC News reported that Orange Farm police had opened 51 missing persons cases between 14 and 30 November and set up a task team on incidents linked to initiation schools. Police said three people were shot dead in Khayelitsha and that a police officer was a possible suspect. Court reports from the last 24 hours on the Lavender Hill mass-shooting case and the Phala Phala farm theft sentences are listed below. No headline quarterly figure changed.",
