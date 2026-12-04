@@ -3,6 +3,58 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-04",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "SAnews reported that SAPS had sent extra investigative and forensic resources from its National Office to the Western Cape investigation after more than 120 bodies were found, and gave the province's July to September figures as a 4.4% drop in murder (51 fewer) and a 0.9% drop in contact crime. Court reports from the last 24 hours on a bail appeal in Johannesburg and on a former police officer's fraud sentence in Upington are listed below. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-04-saps-national-resources-bodies",
+          "kind": "official",
+          "title": "SAPS sends national forensic and detective support to the Western Cape bodies investigation",
+          "place": "Western Cape",
+          "summary": "SAnews reported on 3 December 2026 that SAPS had on Wednesday mobilised additional investigative and forensic resources from National Office to reinforce the investigation following the discovery of more than 120 bodies in the Western Cape, including specialised detective capacity and support to expedite DNA analysis to help identify the deceased. The Acting National Commissioner, Lieutenant General Tebello Mosikili, referred to the arrest of a person of interest in connection with the alleged crimes. The same report said that the second-quarter crime statistics for July to September 2026 reflect a 4.4% reduction in murder in the province, representing 51 fewer murders, while overall contact crime declined by 0.9%, and that increases in rape, attempted murder and other violent crime categories remain a serious concern. These are police counts of reported crime, not of what happened; the crimes linked to the discovery are what is alleged, not what has been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "SAnews",
+              "url": "https://www.sanews.gov.za/south-africa/saps-mobilises-additional-resources-following-discovery-120-bodies"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-johannesburg-bail-appeal",
+          "kind": "news",
+          "title": "High court dismisses a second bail appeal in the alleged Vosloorus staged-shooting case",
+          "place": "Johannesburg, Gauteng",
+          "summary": "TimesLIVE reported on 3 December 2026 that the Johannesburg high court had on Thursday dismissed a businessman's second attempt to be released on bail. The National Prosecuting Authority said the court found that the appeal amounted to a reshuffling of evidence already considered by the magistrate, and that the court would give further reasons later. He faces charges of unlawful possession of a firearm and ammunition, discharging a firearm, defeating or obstructing the administration of justice, and perjury, arising from an alleged staged shooting incident in Vosloorus. The case was postponed until 9 December in the Johannesburg magistrate's court for further disclosure. The charges are what the State alleges, not what has been proven.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "TimesLIVE",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-03-high-court-dismisses-brown-mogotsis-second-bail-appeal/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-04-upington-police-fraud-sentence",
+          "kind": "news",
+          "title": "Former police finance head sentenced for fraud and money laundering",
+          "place": "Upington, Northern Cape",
+          "summary": "IOL reported on 3 December 2026 that a former lieutenant-colonel who headed financial services at the SAPS ZF Mgcawu District was convicted by the Upington Serious Commercial Crimes Court after pleading guilty to 80 counts of fraud and 80 counts of money laundering, and was sentenced to an effective seven years' imprisonment. The report says that between 2022 and 2024 he created and authorised fraudulent payments for his own benefit; the Hawks said the false payments were estimated to be over R1.2 million, and SAPS recovered the funds from his pension. The conviction is a court outcome on a guilty plea.",
+          "label": "Proven",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-03-former-senior-cop-jailed-for-seven-years-after-stealing-over-r12-million-from-saps/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Western Cape police said 122 bodies are linked to an investigation into alleged fraud by funeral parlours in Cape Town, with four fraud cases registered. SAnews reported the Acting Minister of Police as saying that SAPS has 20 812 detectives and that the murder detection target of 62.5% had not been reached in the first two quarters of the financial year. A court report from the last 24 hours on the Riebeek West murder case is listed below. No headline quarterly figure changed.",
