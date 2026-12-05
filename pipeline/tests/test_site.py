@@ -40,7 +40,7 @@ def map_data(site):
 
 
 def test_pages_exist(site):
-    for rel in PAGES + ["404.html", "robots.txt", "_config.yml", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "manifest.json"]:
+    for rel in PAGES + ["404.html", "robots.txt", "_config.yml", "assets/site.css", "assets/map.js", "assets/map-data.js", "assets/sweeps.js", "assets/sweeps-data.js", "assets/health-line.js", "manifest.json"]:
         assert (site / rel).is_file(), rel
     cfg = (site / "_config.yml").read_text(encoding="utf-8")
     assert "README.md" in cfg and "changes/" in cfg and "STATUS.md" in cfg

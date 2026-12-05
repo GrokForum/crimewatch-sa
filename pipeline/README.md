@@ -31,3 +31,10 @@ Weekday cadence, on `sweep-feed-YYYY-MM-DD` cut from `origin/main`:
 3. Do not change method text, `SOURCES` or the reviewed host list, pipeline, schema or config on a sweep branch. Those, and any `METHOD_LAST_REVIEWED` or fingerprint update, belong in a dedicated reviewed change with a named owner GO.
 4. A pull request that changes `data/high_profile.json` or `data/media_gap.json` does not inherit the daily-sweep auto-merge or auto-deploy unless the owner records a named GO extending it, and does not merge without independent privacy review when it names a private person. `CW_INDEXABLE` is never set.
 
+## Site-wide data-refresh health line (RFC-016)
+
+Every built HTML page shows a health line under the DRAFT banner: the time of the latest daily-sweep compilation in `data/sweeps.json` (the edition date plus the parsed `compiled_sast` clock, in Africa/Johannesburg), not the site-build date and not the deploy clock. The expected cadence is every weekday. A self-hosted script, `assets/health-line.js`, marks the line amber when that window is missed; it makes no network calls and sets no cookies. The line and the date remain visible if the script does not run. The existing page-level RFC-012 freshness stamps are unchanged. Indexing stays off unless the existing deploy-time opt-in is set; this work does not set it.
+
+A later publish into `GrokForum/crimewatch-site` must leave the site repository's `changes/` folder in place. The generator still writes `_config.yml` excluding `README.md`, `changes/` and `STATUS.md` so those paths are not served as pages. A deploy rsync that uses `--delete` must also `--exclude changes/` (and must not pass `--delete-excluded`). Licence files, `CNAME`, `README.md` and `STATUS.md` are likewise not to be removed by a publish step.
+
+

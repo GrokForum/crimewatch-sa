@@ -28,6 +28,8 @@ Fails closed (exit 1) if any generated file:
     quarterly SAPS check that would retarget the workbook pin, a non-daily
     page without its Last checked / Last updated / Last reviewed stamp, or a
     page-data entry missing from the built page (RFC-012);
+  - an HTML page without the site-wide data-refresh health line, or a health
+    line that is not the latest daily-sweep compilation time (RFC-016);
   - turns the daily register flag on, or ships a /daily/ tree, unless
     answers (a) and (b) and a public-page GO are all recorded
     (pipeline/daily_preconditions.json).
@@ -46,6 +48,7 @@ from urllib.parse import unquote
 import build_site as bs
 import daily_release as dr
 import fresh_pages as F
+import health_line as H
 import site_content as C
 import sweeps as sw
 from popia_gate import ID_RE, PHONE_RE
@@ -56,7 +59,8 @@ BANNED_HASHES_FILE = Path(__file__).resolve().parent / "banned_terms.sha256"
 
 REQUIRED_PAGES = ["index.html", "heat-map/index.html", "high-profile/index.html",
                   "media-gap/index.html", "daily-sweeps/index.html",
-                  "method/index.html", "robots.txt", "_config.yml"]
+                  "method/index.html", "robots.txt", "_config.yml",
+                  "assets/health-line.js"]
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml"}
 GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
 GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
@@ -406,6 +410,38 @@ def check_freshness(site: Path) -> tuple:
     return fails, extra_urls
 
 
+
+def check_health_line(site: Path) -> list:
+    """RFC-016: every HTML page carries the site-wide data-refresh health line."""
+    fails = []
+    css_path = site / "assets" / "site.css"
+    css = css_path.read_text(encoding="utf-8") if css_path.is_file() else ""
+    if ".health-line--stale" not in css:
+        fails.append("assets/site.css is missing the stale health-line style")
+    try:
+        refreshed = H.latest_sweep_refresh(sw.load())
+        expected = H.markup(refreshed)
+        iso = H.iso_sast(refreshed)
+    except H.HealthLineError as exc:
+        fails.append(f"health line: {exc}")
+        return fails
+    script = H.script_tag()
+    html_pages = sorted(p for p in site.rglob("*.html") if p.is_file())
+    if not html_pages:
+        fails.append("no HTML pages to check for the health line")
+        return fails
+    for path in html_pages:
+        rel = path.relative_to(site).as_posix()
+        text = path.read_text(encoding="utf-8")
+        if expected not in text:
+            fails.append(f"{rel}: missing or incorrect site-wide health line")
+        if script not in text:
+            fails.append(f"{rel}: missing the health-line script")
+        if f'data-refreshed="{iso}"' not in text:
+            fails.append(f"{rel}: health line is not the latest sweep compilation time")
+    return fails
+
+
 def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, host=None) -> list:
     site = Path(site)
     if not site.is_dir():
@@ -418,6 +454,7 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
     fails = []
     fresh_fails, fresh_urls = check_freshness(site)
     fails.extend(fresh_fails)
+    fails.extend(check_health_line(site))
     allowed_urls |= fresh_urls
     fails.extend(dr.gate_fails_for_site(site))
     for req in REQUIRED_PAGES:
