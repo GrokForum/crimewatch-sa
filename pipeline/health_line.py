@@ -49,11 +49,20 @@ def parse_compiled_sast(day_date: str, compiled_sast: str) -> datetime:
     return datetime(day.year, day.month, day.day, hour, minute, tzinfo=SAST)
 
 
-def latest_sweep_refresh(catalog: dict) -> datetime:
+def latest_sweep_refresh(catalog: dict, now: datetime | None = None) -> datetime:
     days = catalog.get("days") if isinstance(catalog, dict) else None
     if not days:
         raise HealthLineError("sweeps catalog has no days")
-    return max(parse_compiled_sast(day.get("date"), day.get("compiled_sast")) for day in days)
+    now = now or datetime.now(SAST)
+    stamps = []
+    for day in days:
+        when = parse_compiled_sast(day.get("date"), day.get("compiled_sast"))
+        if when > now:
+            raise HealthLineError(
+                f"{when.date().isoformat()}: sweep compilation is in the future"
+            )
+        stamps.append(when)
+    return max(stamps)
 
 
 def iso_sast(when: datetime) -> str:

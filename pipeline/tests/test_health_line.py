@@ -1,6 +1,8 @@
 """RFC-016: site-wide data-refresh health line."""
 from __future__ import annotations
 
+from datetime import datetime
+
 import json
 import shutil
 import subprocess
@@ -56,7 +58,8 @@ def test_latest_sweep_is_the_newest_catalog_day_not_list_order():
             {"date": "2026-11-20", "compiled_sast": "about 17:25 SAST"},
         ]
     }
-    got = H.latest_sweep_refresh(catalog)
+    now = datetime(2026, 12, 5, 12, 0, tzinfo=H.SAST)
+    got = H.latest_sweep_refresh(catalog, now=now)
     assert H.iso_sast(got) == "2026-12-05T05:56:00+02:00"
 
 
@@ -120,6 +123,38 @@ def test_gate_fails_if_health_line_missing_or_wrong_time(site, tmp_path):
     (dst / "index.html").write_text(html.replace(iso, "2026-01-15T00:00:00+02:00"), encoding="utf-8")
     fails = sg.check_health_line(dst)
     assert any("latest sweep compilation time" in f for f in fails), fails
+
+
+def test_latest_sweep_rejects_a_future_dated_entry():
+    now = datetime(2026, 12, 5, 22, 0, tzinfo=H.SAST)
+    catalog = {
+        "days": [
+            {"date": "2026-12-04", "compiled_sast": "about 06:00 SAST"},
+            {"date": "2026-12-06", "compiled_sast": "about 06:00 SAST"},
+        ]
+    }
+    with pytest.raises(H.HealthLineError, match="future"):
+        H.latest_sweep_refresh(catalog, now=now)
+    later_today = {
+        "days": [{"date": "2026-12-05", "compiled_sast": "about 22:01 SAST"}]
+    }
+    with pytest.raises(H.HealthLineError, match="future"):
+        H.latest_sweep_refresh(later_today, now=now)
+
+
+def test_check_site_runs_check_health_line(tmp_path, monkeypatch):
+    """Removing the check_health_line call from check_site must fail this test."""
+    sentinel = "SENTINEL-HEALTH-LINE-MISSING"
+    seen = {}
+
+    def fake(site):
+        seen["site"] = Path(site)
+        return [sentinel]
+
+    monkeypatch.setattr(sg, "check_health_line", fake)
+    fails = sg.check_site(tmp_path, private_names=[])
+    assert seen.get("site") == tmp_path
+    assert sentinel in fails
 
 
 def test_jekyll_config_still_excludes_changes(site):
