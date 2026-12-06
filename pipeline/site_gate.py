@@ -69,7 +69,7 @@ GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
 EXPECTED_CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
                 "img-src 'self' https://grokforum.goatcounter.com; "
                 "base-uri 'none'; form-action 'none'")
-JEKYLL_EXCLUDES = ("README.md", "changes/", "STATUS.md")
+JEKYLL_EXCLUDES = ("README.md", "changes/", "STATUS.md", "tests/")
 
 HIDDEN_TAGS = ("template", "textarea", "noscript", "script", "style")
 HIDDEN_META = re.compile(r"(?is)<meta\b[^>]*\bnoindex\b")

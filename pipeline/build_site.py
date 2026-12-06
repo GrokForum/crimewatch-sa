@@ -2,7 +2,7 @@
 
 Usage: python pipeline/build_site.py [outdir]     (default: build/site)
 
-Output has no secrets, no third-party scripts, and no cookies. The home page
+Output has no secrets, no third-party scripts, and no cookies. It uses one self-hosted health-line script. The home page
 loads only the cookieless GoatCounter pixel and official SVG badge. The DRAFT
 banner and the file manifest carry a figures date taken from the official
 layer CSVs and a last-updated date in Africa/Johannesburg (SAST). For a
@@ -88,6 +88,7 @@ JEKYLL_CONFIG = (
     "  - README.md\n"
     "  - changes/\n"
     "  - STATUS.md\n"
+    "  - tests/\n"
 )
 
 APPROVED_SITE_HOST = "crimewatch.grokforum.site"
@@ -481,6 +482,7 @@ def method_page(indexable=False):
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
 <h2>How this site treats visitors</h2>
+<p>The site uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it.</p>
 <p>The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. The privacy contact is already in the footer.</p>
 <h2>Source register</h2>
 <table><thead><tr><th>Source</th><th>Type</th><th>Link</th></tr></thead><tbody>{reg}</tbody></table>"""

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from datetime import datetime
 
+import html
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -160,6 +162,7 @@ def test_check_site_runs_check_health_line(tmp_path, monkeypatch):
 def test_jekyll_config_still_excludes_changes(site):
     cfg = (site / "_config.yml").read_text(encoding="utf-8")
     assert "changes/" in cfg
+    assert "tests/" in cfg
 
 
 def test_health_line_js_cadence(tmp_path):
@@ -206,3 +209,66 @@ console.log("ok");
     )
     assert result.returncode == 0, result.stderr or result.stdout
     assert "ok" in result.stdout
+
+
+LIMITED_JS_BAN = (
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket",
+    "sendBeacon",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "document.cookie",
+    "cookieStore",
+    "import(",
+)
+ALLOWED_JS = {
+    "assets/health-line.js",
+    "assets/map.js",
+    "assets/map-data.js",
+    "assets/sweeps.js",
+    "assets/sweeps-data.js",
+}
+
+
+def _visible(markup: str) -> str:
+    text = re.sub(r"<script\b[^>]*>.*?</script>", " ", markup, flags=re.I | re.S)
+    text = re.sub(r"<style\b[^>]*>.*?</style>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return html.unescape(re.sub(r"\s+", " ", text)).strip()
+
+
+def test_health_line_js_is_limited(site):
+    """Health-line JS stays limited: one self-hosted file, no network/cookies/storage, date visible with JS off.
+
+    CrimeWatch already ships map and daily-sweep scripts; those stay on their
+    allowlist. This test fails if a further JS file is added or if health-line.js
+    gains network, cookie or storage use.
+    """
+    js_files = {p.relative_to(site).as_posix() for p in site.rglob("*.js") if p.is_file()}
+    assert js_files == ALLOWED_JS
+    js = (site / "assets" / "health-line.js").read_text(encoding="utf-8")
+    for token in LIMITED_JS_BAN:
+        assert token not in js, token
+    assert "https://" not in js
+    for rel in PAGES:
+        page = (site / rel).read_text(encoding="utf-8")
+        assert H.script_tag() in page
+        assert page.lower().count("<script") >= 1
+        for m in re.finditer(r"<script\b[^>]*>", page, flags=re.I):
+            tag = m.group(0)
+            assert "src=" in tag.lower()
+            assert "http://" not in tag and "https://" not in tag
+        vis = _visible(page)
+        assert "Data last refreshed" in vis, rel
+        times = re.findall(r"<time\b[^>]*>(.*?)</time>", page, flags=re.I | re.S)
+        assert times, rel
+        for stamp in times:
+            stamp = html.unescape(re.sub(r"<[^>]+>", "", stamp)).strip()
+            if "SAST" in stamp:
+                assert stamp in vis, (rel, stamp)
+    method = (site / "method" / "index.html").read_text(encoding="utf-8")
+    assert "one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it." in _visible(method)
+    css = (site / "assets" / "site.css").read_text(encoding="utf-8")
+    assert re.search(r"\.health-line\s*\{[^}]*display\s*:\s*none", css) is None
