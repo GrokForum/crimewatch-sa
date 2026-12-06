@@ -3,6 +3,55 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-06",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "SAPS said the Pietermaritzburg High Court on 4 December sentenced three men to life imprisonment for the 2017 and 2018 murders of a former Umzimkhulu Local Municipality Speaker and a former ANC Rietvlei branch chairperson. Limpopo police said two men were arrested in the Villa Nora area on 4 December for possession of an unlicensed firearm and conspiracy to commit rhino poaching. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-06-umzimkhulu-political-killings-sentence",
+          "kind": "official",
+          "title": "Three men sentenced to life for the murders of a former Umzimkhulu Speaker and an ANC branch chairperson",
+          "place": "Pietermaritzburg High Court, KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 5 December 2026, said that on Friday, 4 December 2026, the Pietermaritzburg High Court sentenced three convicted men to life imprisonment and an additional 21 years' imprisonment each for the 2017 murder of Mr Khayalethu Thobela, former Speaker of the Umzimkhulu Local Municipality, and for the unlawful possession of firearms and ammunition. Two of the three were further sentenced to life imprisonment and an additional 21 years' imprisonment for the 2018 murder of Mr Nkosikhona Maxhakane, former Chairperson of the African National Congress (ANC) Rietvlei branch, and one received a further 36 years for possession of a prohibited firearm, ammunition and drugs. SAPS said both men were ANC members when they were shot and killed in Umzimkhulu, and credited the Political Killings Task Team in KwaZulu-Natal. The convicted men are not named here. The convictions and sentences are court outcomes as reported by SAPS.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129156165636386915"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-06-villa-nora-rhino-conspiracy",
+          "kind": "official",
+          "title": "Two men arrested near Villa Nora on rhino-poaching conspiracy and unlicensed firearm charges",
+          "place": "Villa Nora, Waterberg District, Limpopo",
+          "summary": "The official SAPS account, posted on 5 December 2026, said police received information at about 17:00 on Friday, 4 December 2026, that men travelling from Phalaborwa were on their way to the Villa Nora policing area to commit rhino poaching. At about 20:15 police stopped a vehicle next to Phahladira Mall; three men ran away and one was arrested on the spot, and a second was later found and arrested. Police said a hunting rifle was found concealed under the back seat and a silencer under the passenger seat, and that a manhunt for the remaining suspects is under way. The two men, aged 35 and 44, were expected to appear before the Phalala Magistrate's Court on Monday, 7 December 2026, on charges of possession of an unlicensed firearm and conspiracy to commit a crime. The suspects are not named here. The charges are what was alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129273275934982491"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "compiled_sast": "about 18:00 SAST",
       "summary": "Western Cape police said three men were killed and a fourth wounded in a shooting in Eagle Park, Grassy Park, early on 5 December, with no arrests at the time of the reports. IOL reported that a Johannesburg Metropolitan Police Department officer was killed and a colleague wounded on patrol in Protea Glen on 3 December, and that a suspect was later arrested. No headline quarterly figure changed.",
