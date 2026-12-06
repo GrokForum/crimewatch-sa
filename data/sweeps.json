@@ -3,6 +3,53 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-05",
+      "compiled_sast": "about 18:00 SAST",
+      "summary": "Western Cape police said three men were killed and a fourth wounded in a shooting in Eagle Park, Grassy Park, early on 5 December, with no arrests at the time of the reports. IOL reported that a Johannesburg Metropolitan Police Department officer was killed and a colleague wounded on patrol in Protea Glen on 3 December, and that a suspect was later arrested. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-05-grassy-park-shooting",
+          "kind": "official",
+          "title": "Three men killed in a shooting in Eagle Park, Grassy Park",
+          "place": "Eagle Park, Grassy Park, Western Cape",
+          "summary": "The official SAPS account and eNCA reported that, in the early hours of Saturday, 5 December 2026, Western Cape police attended a shooting in Eagle Park, Grassy Park, at about midnight and found three men, aged 19, 20 and 51, with gunshot wounds; they were declared dead at the scene. A fourth man, aged 20, was taken to a medical facility for treatment. Police said the men were inside a house when two suspects, whose faces were covered, entered and opened fire before fleeing. Serious Violent Crime detectives are investigating three counts of murder and one of attempted murder. No arrests had been made at the time of the reports, and the motive is not established. These are the police's account of the scene and of the cases opened.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129094142344966376"
+            },
+            {
+              "title": "eNCA",
+              "url": "https://www.enca.com/news-top-stories/police-hunt-suspects-after-triple-murder-grassy-park"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-05-protea-glen-jmpd",
+          "kind": "news",
+          "title": "JMPD officer killed and a colleague wounded in Protea Glen; a suspect arrested",
+          "place": "Protea Glen, Soweto, Gauteng",
+          "summary": "IOL reported on 4 December 2026 that a Johannesburg Metropolitan Police Department officer, Thulani Hobiana, was killed and another officer injured after they were shot at while on patrol in Protea Glen on the evening of 3 December 2026. JMPD spokesperson Superintendent Xolani Fihla told The Star that at about 23:21 the two officers approached a white Toyota Hilux, with people gathered at the vehicle, to investigate an alleged altercation, and that two gunshots were fired at them. Officer Hobiana was declared deceased at the scene; his colleague sustained a gunshot wound to the left hand. Fihla said the primary shooter, a male suspect, was found two hours later in Lehae, where the vehicle was also recovered, and was arrested and allegedly found in possession of a firearm and ammunition. Police opened cases of murder and attempted murder. The suspect is not named here. The charges are what was alleged, not what has been proven.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "compiled_sast": "about 06:00 SAST",
       "summary": "SAnews reported that SAPS had sent extra investigative and forensic resources from its National Office to the Western Cape investigation after more than 120 bodies were found, and gave the province's July to September figures as a 4.4% drop in murder (51 fewer) and a 0.9% drop in contact crime. Court reports from the last 24 hours on a bail appeal in Johannesburg and on a former police officer's fraud sentence in Upington are listed below. No headline quarterly figure changed.",
