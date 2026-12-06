@@ -2,7 +2,7 @@
 
 Usage: python pipeline/build_site.py [outdir]     (default: build/site)
 
-Output has no secrets, no third-party scripts, and no cookies. The home page
+Output has no secrets, no third-party scripts, and no cookies. It uses one self-hosted health-line script. The home page
 loads only the cookieless GoatCounter pixel and official SVG badge. The DRAFT
 banner and the file manifest carry a figures date taken from the official
 layer CSVs and a last-updated date in Africa/Johannesburg (SAST). For a
@@ -34,6 +34,7 @@ import pandas as pd
 
 import daily_release as dr
 import fresh_pages as F
+import health_line as H
 import site_content as C
 import sweeps
 
@@ -87,6 +88,7 @@ JEKYLL_CONFIG = (
     "  - README.md\n"
     "  - changes/\n"
     "  - STATUS.md\n"
+    "  - tests/\n"
 )
 
 APPROVED_SITE_HOST = "crimewatch.grokforum.site"
@@ -238,9 +240,10 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{e(name)}</a></li>'
         for href, name in PAGES
     )
-    script_tags = "".join(f'<script src="{s}" defer></script>' for s in scripts)
+    script_tags = H.script_tag() + "".join(f'<script src="{s}" defer></script>' for s in scripts)
     robots = "index, follow" if indexable else "noindex, nofollow"
     figures_as_of, last_updated = banner_dates()
+    health = H.markup(H.latest_sweep_refresh(sweeps.load()))
     return f"""<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -256,6 +259,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Figures as of {e(figures_as_of)}. Last updated {e(last_updated)}. Official and civil-society figures are shown side by side and are never added together. Names and general locations already published by a cited outlet may appear with the source link and a fact label; children, home addresses and family members stay redacted, and organised-crime figures are not named.</p></div>
+{health}
 <header><p class="brand"><a href="/">CrimeWatch SA</a></p>
 <nav aria-label="Site"><ul>{nav}</ul></nav></header>
 <main id="main">
@@ -478,6 +482,7 @@ def method_page(indexable=False):
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
 <h2>How this site treats visitors</h2>
+<p>The site uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it.</p>
 <p>The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. The privacy contact is already in the footer.</p>
 <h2>Source register</h2>
 <table><thead><tr><th>Source</th><th>Type</th><th>Link</th></tr></thead><tbody>{reg}</tbody></table>"""
@@ -578,7 +583,7 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         "assets/map-data.js": "window.CW_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
         "assets/sweeps-data.js": "window.CW_SWEEPS = " + json.dumps(sweep_payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
     }
-    for name in ("site.css", "map.js", "sweeps.js"):
+    for name in ("site.css", "map.js", "sweeps.js", "health-line.js"):
         files[f"assets/{name}"] = (ASSETS_SRC / name).read_text()
     # Detect /daily/ in planned rels, leftover output, and ASSETS_SRC
     # separately. A source-tree daily page is not copied into `files` before
@@ -592,8 +597,15 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         p.write_text(text, encoding="utf-8")
     manifest = {rel: hashlib.sha256((out / rel).read_bytes()).hexdigest() for rel in sorted(files)}
     figures_as_of, last_updated = banner_dates()
+    refreshed = H.latest_sweep_refresh(catalog)
     (out / "manifest.json").write_text(
-        json.dumps({"figures_as_of": figures_as_of, "last_updated": last_updated, "files": manifest}, indent=2) + "\n"
+        json.dumps({
+            "figures_as_of": figures_as_of,
+            "last_updated": last_updated,
+            "data_refreshed_sast": H.iso_sast(refreshed),
+            "data_cadence": H.CADENCE,
+            "files": manifest,
+        }, indent=2) + "\n"
     )
     return out
 
@@ -602,7 +614,7 @@ def main(argv):
     out = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
     try:
         build(out)
-    except (ContentError, F.FreshError, FileNotFoundError, KeyError, ValueError, dr.DailyReleaseError) as exc:
+    except (ContentError, F.FreshError, H.HealthLineError, FileNotFoundError, KeyError, ValueError, dr.DailyReleaseError) as exc:
         print(f"FAIL site build: {exc}", file=sys.stderr)
         return 1
     print(f"site built -> {out}")

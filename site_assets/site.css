@@ -50,3 +50,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .sweep-day + .sweep-day{margin-top:2rem}
 #sweep-status{margin:.25rem 0 1rem}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+.health-line{margin:0;padding:.5rem 1rem;font-size:.95rem;line-height:1.4;background:#f3f4f6;border-bottom:1px solid #d9d9de;color:#1d1d1f}
+.health-line time{font-weight:600}
+.health-line-stale-note{display:none;font-weight:600}
+.health-line--stale{background:#f3e3c3;border-bottom-color:#c48700;color:#3a2a00}
+.health-line--stale .health-line-stale-note{display:inline}
