@@ -409,7 +409,7 @@ def check_freshness(site: Path) -> tuple:
                     fails.append(f"{rel}: page-data entry {ident} is missing from the built page")
                     break
         if rel in FRESHNESS_NOTE_PAGES and F.freshness_note_markup() not in text:
-            fails.append(f"{rel}: missing the SAPS update note with a Daily sweeps link")
+            fails.append(f"{rel}: missing the freshness note with a Daily sweeps link")
     return fails, extra_urls
 
 

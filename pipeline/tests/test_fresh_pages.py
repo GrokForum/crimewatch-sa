@@ -436,10 +436,12 @@ def test_every_non_daily_page_has_its_stamp(site):
     assert 'class="freshness"' not in (site / "daily-sweeps" / "index.html").read_text()
 
 
-def test_high_profile_and_media_gap_carry_the_saps_update_note(site):
+def test_high_profile_and_media_gap_carry_the_freshness_note(site):
     note = F.freshness_note_markup()
     assert 'href="/daily-sweeps/"' in note
     assert "Daily sweeps" in note
+    assert "SAPS figures on this page update each quarter, when SAPS publishes them." in note
+    assert "Crimes reported in the media are collected every weekday in" in note
     for rel in ("high-profile/index.html", "media-gap/index.html"):
         text = (site / rel).read_text()
         assert note in text, rel
@@ -451,11 +453,11 @@ def test_high_profile_and_media_gap_carry_the_saps_update_note(site):
         assert 'class="freshness-note"' not in (site / rel).read_text(), rel
 
 
-def test_gate_fails_when_the_saps_update_note_is_missing(site_copy):
+def test_gate_fails_when_the_freshness_note_is_missing(site_copy):
     p = site_copy / "high-profile" / "index.html"
     p.write_text(p.read_text().replace(F.freshness_note_markup(), ""))
     fails = sg.check_site(site_copy, private_names=[])
-    assert any("high-profile/index.html" in f and "SAPS update note" in f for f in fails), fails
+    assert any("high-profile/index.html" in f and "freshness note" in f for f in fails), fails
 
 
 def test_stamps_are_additional_to_the_banner(site):

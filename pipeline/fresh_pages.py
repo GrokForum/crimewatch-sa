@@ -538,8 +538,8 @@ def entry_ids(doc: dict) -> list[str]:
 
 # ---------------------------------------------------------------- stamps
 FRESHNESS_NOTE_TEXT = (
-    "This page updates when SAPS publishes new figures. "
-    "New items each weekday go to Daily sweeps."
+    "SAPS figures on this page update each quarter, when SAPS publishes them. "
+    "Crimes reported in the media are collected every weekday in Daily sweeps."
 )
 DAILY_SWEEPS_HREF = "/daily-sweeps/"
 DAILY_SWEEPS_LABEL = "Daily sweeps"
@@ -548,8 +548,9 @@ DAILY_SWEEPS_LABEL = "Daily sweeps"
 def freshness_note_markup() -> str:
     """Explanatory line under Last checked / Last updated on two pages (RFC-019)."""
     return (
-        '<p class="freshness-note">This page updates when SAPS publishes new figures. '
-        'New items each weekday go to '
+        '<p class="freshness-note">SAPS figures on this page update each quarter, '
+        'when SAPS publishes them. Crimes reported in the media are collected '
+        'every weekday in '
         f'<a href="{e(DAILY_SWEEPS_HREF)}">{e(DAILY_SWEEPS_LABEL)}</a>.</p>'
     )
 
