@@ -25,6 +25,7 @@ import hashlib
 import json
 import re
 from datetime import date, datetime
+from html import escape as e
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -536,6 +537,24 @@ def entry_ids(doc: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- stamps
+FRESHNESS_NOTE_TEXT = (
+    "SAPS figures on this page update each quarter, when SAPS publishes them. "
+    "Crimes reported in the media are collected every weekday in Daily sweeps."
+)
+DAILY_SWEEPS_HREF = "/daily-sweeps/"
+DAILY_SWEEPS_LABEL = "Daily sweeps"
+
+
+def freshness_note_markup() -> str:
+    """Explanatory line under Last checked / Last updated on two pages (RFC-019)."""
+    return (
+        '<p class="freshness-note">SAPS figures on this page update each quarter, '
+        'when SAPS publishes them. Crimes reported in the media are collected '
+        'every weekday in '
+        f'<a href="{e(DAILY_SWEEPS_HREF)}">{e(DAILY_SWEEPS_LABEL)}</a>.</p>'
+    )
+
+
 def stamp_checked_updated(doc: dict) -> str:
     return (f"Last checked {format_date(doc['last_checked'])}. "
             f"Last updated {format_date(doc['last_updated'])}.")
