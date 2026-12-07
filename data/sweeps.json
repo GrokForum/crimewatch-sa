@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-07",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Western Cape police gave an update on the 122 bodies linked to funeral undertakers in Cape Town: seven fraud cases are being probed and a multidisciplinary team has been set up. Mpumalanga police said two men were shot dead in Barberton on 5 December. Gauteng police said 1,076 suspects were arrested during a weekend operation. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-07-cape-town-bodies-briefing-update",
+          "kind": "official",
+          "title": "Police update on the 122 bodies linked to funeral undertakers in Cape Town",
+          "place": "Cape Town, Western Cape",
+          "summary": "The official SAPS account, posted on 6 December 2026, carried the speaker notes of a Western Cape media briefing. SAPS said preliminary investigations found 4 bodies at Kuilsriver and 6 at Maitland cemeteries disposed of in a way that flouts set standards for burial, and 112 bodies stored at a facility used as a parlour in Parow in circumstances that do not meet prescribed health and safety standards. SAPS said a multidisciplinary team including detectives, forensic experts, health officials, the City of Cape Town, the National Prosecuting Authority, Home Affairs and Social Development had been set up, that it is probing seven cases of fraud, and that a 68-year-old man was arrested, appeared in court on charges of fraud and is expected back in court on 28 January 2027. SAPS said further charges and arrests cannot be ruled out, that DNA identification has a projected turnaround of 21 days, and that as of 5 December contact had been made with families linked to 78 bodies, while 29 remain unknown. The accused is not named here. The fraud charges are what was alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129536147579699600"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-07-barberton-double-murder",
+          "kind": "official",
+          "title": "Two men shot dead in Barberton; no arrests",
+          "place": "Barberton, Mpumalanga",
+          "summary": "The official SAPS account, posted on 6 December 2026, said police in Barberton are investigating a double murder after a shooting on 5 December at about 21:00 at Ext 10 in Barberton. Police said a man aged 34 was found on the road with multiple gunshot wounds and was certified dead at the scene, and a second man, aged 20, was taken to hospital and later died. A case with two counts of murder was opened, no one has been arrested, and the motive is unknown. The victims are not named here.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129622516511445230"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-07-gauteng-shanela-weekend-arrests",
+          "kind": "official",
+          "title": "Gauteng police report 1,076 arrests in a weekend operation",
+          "place": "Gauteng",
+          "summary": "The official SAPS account, posted on 6 December 2026, said Gauteng police arrested 1,076 suspects during the weekend's Operation Shanela II across the province's five policing districts, including more than 150 for being in the country illegally, 30 for possession of drugs, 96 for driving under the influence of alcohol and five for possession of unlicensed firearms and ammunition. SAPS said Gauteng detectives arrested 602 suspects for various crimes, including 115 for crimes against women and children. These are arrests as counted by police, not charges proven in court.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129620949163032577"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "compiled_sast": "about 06:00 SAST",
       "summary": "SAPS said the Pietermaritzburg High Court on 4 December sentenced three men to life imprisonment for the 2017 and 2018 murders of a former Umzimkhulu Local Municipality Speaker and a former ANC Rietvlei branch chairperson. Limpopo police said two men were arrested in the Villa Nora area on 4 December for possession of an unlicensed firearm and conspiracy to commit rhino poaching. No headline quarterly figure changed.",
