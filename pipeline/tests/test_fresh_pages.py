@@ -436,6 +436,28 @@ def test_every_non_daily_page_has_its_stamp(site):
     assert 'class="freshness"' not in (site / "daily-sweeps" / "index.html").read_text()
 
 
+def test_high_profile_and_media_gap_carry_the_saps_update_note(site):
+    note = F.freshness_note_markup()
+    assert 'href="/daily-sweeps/"' in note
+    assert "Daily sweeps" in note
+    for rel in ("high-profile/index.html", "media-gap/index.html"):
+        text = (site / rel).read_text()
+        assert note in text, rel
+        # The note sits under the date stamp, not inside it.
+        stamp_at = text.index('<p class="freshness">')
+        note_at = text.index(note)
+        assert stamp_at < note_at
+    for rel in ("index.html", "heat-map/index.html", "method/index.html", "daily-sweeps/index.html"):
+        assert 'class="freshness-note"' not in (site / rel).read_text(), rel
+
+
+def test_gate_fails_when_the_saps_update_note_is_missing(site_copy):
+    p = site_copy / "high-profile" / "index.html"
+    p.write_text(p.read_text().replace(F.freshness_note_markup(), ""))
+    fails = sg.check_site(site_copy, private_names=[])
+    assert any("high-profile/index.html" in f and "SAPS update note" in f for f in fails), fails
+
+
 def test_stamps_are_additional_to_the_banner(site):
     for rel in NON_DAILY:
         text = (site / rel).read_text()

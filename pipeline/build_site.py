@@ -429,6 +429,7 @@ def high_profile_page(hp, indexable=False):
         for r in out["rows"])
     body = f"""<h1>High-profile crimes</h1>
 {freshness_tag(F.stamp_checked_updated(hp))}
+{F.freshness_note_markup()}
 <p>One entry per high-profile crime type. Official counts and civil-society or survey figures sit side by side with their own labels and are never added together. Per-day figures are arithmetic from official counts (92 days in Jul–Sep 2026, 365 in 2025/26).</p>
 {''.join(sections)}
 <section data-id="{e(out["id"])}"><h2>{e(out["title"])}</h2>
@@ -456,6 +457,7 @@ def media_gap_page(mg, indexable=False):
     items = "".join(f'<li data-id="{e(it["id"])}">{e(it["text"])} {entry_src_links(it["sources"])}</li>' for it in fe["items"])
     body = f"""<h1>Media vs official</h1>
 {freshness_tag(F.stamp_checked_updated(mg))}
+{F.freshness_note_markup()}
 <p>Dated observation windows, newest first, each set against the official tables. A closed window is kept as a record of that period and is not the live picture. The label on each row applies to the official figure; coverage notes are observations, not scored findings.</p>
 {''.join(windows)}
 <h2>Misreported statistic (factual_error)</h2>

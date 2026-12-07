@@ -356,6 +356,7 @@ FRESH_PAGES = {
 }
 QUARTERLY_PAGES = ("index.html", "heat-map/index.html")
 FRESHNESS_RE = re.compile(r'<p class="freshness">([^<]*)</p>')
+FRESHNESS_NOTE_PAGES = ("high-profile/index.html", "media-gap/index.html")
 
 
 def _stamps(text: str) -> list:
@@ -407,6 +408,8 @@ def check_freshness(site: Path) -> tuple:
                 if f'data-id="{ident}"' not in text:
                     fails.append(f"{rel}: page-data entry {ident} is missing from the built page")
                     break
+        if rel in FRESHNESS_NOTE_PAGES and F.freshness_note_markup() not in text:
+            fails.append(f"{rel}: missing the SAPS update note with a Daily sweeps link")
     return fails, extra_urls
 
 
