@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-08",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Police said 225 blocks of suspected cocaine with an estimated street value of more than R94 million were seized at an OR Tambo International Airport warehouse. SAPS said its nationwide Safer Festive Season operations led to 15,156 arrests in the past week. Western Cape police said a former Khayelitsha constable was convicted and sentenced for corruption and dealing in drugs. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-08-or-tambo-cocaine-seizure",
+          "kind": "official",
+          "title": "Suspected cocaine worth more than R94 million seized at OR Tambo warehouse",
+          "place": "OR Tambo International Airport, Gauteng",
+          "summary": "The official SAPS account, posted on 7 December 2026, said SAPS members stationed at the airport, with Customs officials, conducted an operation at a warehouse on Monday, 7 December 2026, and found suspicious cargo that had arrived from Brazil, containing 225 blocks suspected to contain cocaine with an estimated street value of more than R94 million. SAPS said investigations are ongoing to establish the origin and intended destination of the drugs and to identify and apprehend those involved. The post reports no arrests. The substance and value are SAPS's own preliminary description and estimate.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129982352474419294"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-08-national-festive-weekly-arrests",
+          "kind": "official",
+          "title": "SAPS reports 15,156 arrests in a week of festive-season operations",
+          "place": "South Africa",
+          "summary": "The official SAPS account, posted on 7 December 2026, said nationwide Safer Festive Season operations resulted in the arrest of 15,156 suspects for various offences in the past week, and that between 30 November and 6 December 2026 detectives traced and apprehended 1,701 wanted suspects linked to serious and violent crimes. SAPS also said a suspected drug lab valued at approximately R10 million was found on 4 December at a plot in Bokfontein, North West, after a tip-off, and that police arrested 674 suspects for illegal dealing in liquor, confiscated more than 200,000 litres of alcohol and closed 532 unlicensed liquor outlets. These are counted arrests and seizures, not charges or convictions.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129901318667964546"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-08-khayelitsha-constable-corruption-sentence",
+          "kind": "official",
+          "title": "Former Khayelitsha constable sentenced for corruption and dealing in drugs",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "The official SAPS account, posted on 7 December 2026, said a former Khayelitsha SAPS constable was found guilty of corruption and dealing in drugs, and that the court sentenced him to a fine of R100,000 or 15 years' imprisonment, of which R50,000 or seven years and six months' imprisonment was suspended for five years. The post does not name the court or give the sentencing date. The Western Cape Provincial Commissioner warned that corruption will not be tolerated within the ranks.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2129898674121560261"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Western Cape police gave an update on the 122 bodies linked to funeral undertakers in Cape Town: seven fraud cases are being probed and a multidisciplinary team has been set up. Mpumalanga police said two men were shot dead in Barberton on 5 December. Gauteng police said 1,076 suspects were arrested during a weekend operation. No headline quarterly figure changed.",
