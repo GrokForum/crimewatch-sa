@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "Reviewed clearances for the sub-town place-name check (RFC-020, pipeline/place_guard.py). Each entry clears one exact phrase in one item and needs a reason. Not published on the site. Entries marked 'legacy, reviewers to confirm' were already live before the check existed and are listed for an explicit keep-or-redact decision.",
+  "entries": [
+    {
+      "item": "2026-12-02-orange-farm-missing",
+      "phrase": "Orange Farm",
+      "reason": "Orange Farm is a Johannesburg township and a SAPS station area (\"Orange Farm police\"), used at town level with its province, not a farm and not a private person's home."
+    },
+    {
+      "item": "2026-12-03-cape-town-funeral-fraud",
+      "phrase": "Kuils River",
+      "reason": "Kuils River is a Cape Town suburb named at town level in the cited briefing; the item concerns bodies recovered in a funeral-home fraud case, and no private person's home is given."
+    },
+    {
+      "item": "2026-12-02-phala-phala-sentences",
+      "phrase": "Phala Phala farm",
+      "reason": "Public-figure case: the farm of the President is the publicly reported location of a theft that went to court, named by the cited outlets; no private victim home is involved."
+    },
+    {
+      "item": "2026-12-07-barberton-double-murder",
+      "phrase": "Ext 10",
+      "reason": "Legacy, reviewers to confirm: crime-scene area as published in the cited SAPS statement, not described as a victim's home and no victim is named; redact if reviewers prefer."
+    },
+    {
+      "item": "2026-12-02-nw-initiation-rescues",
+      "phrase": "Majemantsho, Sannieshof, Mareetsane and Dithakong villages",
+      "reason": "Legacy, reviewers to confirm: villages where the cited official statement said initiates were rescued; no child is named and no home is given; redact if reviewers prefer."
+    },
+    {
+      "item": "2026-12-01-high-court-bail",
+      "phrase": "Spaarwater Dam",
+      "reason": "Legacy, reviewers to confirm: place where the cited court report said a body was dumped; the victim's home is not given and no family is named; redact if reviewers prefer."
+    }
+  ]
+}
