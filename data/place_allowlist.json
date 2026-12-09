@@ -66,114 +66,40 @@
       "reason": "Day summary restating the border post named in the cited official statement about arrests of officials; a public place at town level with its province, and no private home is given."
     },
     {
-      "item": "2026-12-08-national-festive-weekly-arrests",
-      "phrase": "Bokfontein",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://x.com/SAPoliceService/status/2129901318667964546",
-      "reason": "Legacy, reviewer decision: a plot in a North West settlement named in the cited SAPS statement about a drug lab; sub-town place in an arrests item, no home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
-      "item": "2026-12-05-grassy-park-shooting",
-      "phrase": "Eagle Park",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://x.com/SAPoliceService/status/2129094142344966376",
-      "reason": "Legacy, reviewer decision: a Cape Town suburb named in the cited official statement as the shooting scene area; sub-town place, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
-      "item": "day:2026-12-05",
-      "phrase": "Eagle Park",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://x.com/SAPoliceService/status/2129094142344966376",
-      "reason": "Legacy, reviewer decision: day summary restating the suburb named in the cited official statement as a shooting scene area; sub-town place, no home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
       "item": "2026-12-05-protea-glen-jmpd",
       "phrase": "Protea Glen",
-      "decision": "redact-pending",
+      "decision": "keep",
       "reviewer": "privacy reviewers",
       "date": "2026-12-09",
       "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
-      "reason": "Legacy, reviewer decision: a Soweto suburb named in the cited official statement as the incident area; sub-town place, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
+      "reason": "Keep, decided by the privacy reviewers: a Soweto suburb named at suburb level in the cited official statement as the incident area; a public area, no victim home or family named."
     },
     {
       "item": "day:2026-12-05",
       "phrase": "Protea Glen",
-      "decision": "redact-pending",
+      "decision": "keep",
       "reviewer": "privacy reviewers",
       "date": "2026-12-09",
       "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
-      "reason": "Legacy, reviewer decision: day summary restating the Soweto suburb named in the cited official statement as the incident area; sub-town place, no home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
+      "reason": "Keep, decided by the privacy reviewers: day summary restating the Soweto suburb named at suburb level in the cited official statement as the incident area; a public area, no home or family named."
     },
     {
       "item": "2026-12-05-protea-glen-jmpd",
       "phrase": "Lehae",
-      "decision": "redact-pending",
+      "decision": "keep",
       "reviewer": "privacy reviewers",
       "date": "2026-12-09",
       "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
-      "reason": "Legacy, reviewer decision: a township named in the cited official statement as where a suspect was found and arrested; sub-town place, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
-      "item": "2026-12-03-cape-town-funeral-fraud",
-      "phrase": "at Welmoed Cemetery",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://www.westerncape.gov.za/community-safety/article/minister-marais-condemns-shocking-and-criminal-exploitation-deceased-persons-and-grieving",
-      "reason": "Legacy, reviewer decision: a cemetery named in the cited provincial briefing as where bodies were first recovered; a public place and no private person's home, family or victim named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
+      "reason": "Keep, decided by the privacy reviewers: a township named in the cited official statement as where a suspect was found and arrested; a public area, no victim home or family named."
     },
     {
       "item": "2026-12-02-lavender-hill-bail",
       "phrase": "Lavender Hill",
-      "decision": "redact-pending",
+      "decision": "keep",
       "reviewer": "privacy reviewers",
       "date": "2026-12-09",
       "source_url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/",
-      "reason": "Legacy, reviewer decision: a Cape Town township named in the cited court report as the area of a mass shooting; sub-town place, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
-      "item": "2026-12-02-lavender-hill-bail",
-      "phrase": "Blode Street",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/",
-      "reason": "Legacy, reviewer decision: a street named in the cited court report as the mass-shooting scene; a crime-scene street with no house number, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
-    },
-    {
-      "item": "2026-11-26-amaoti",
-      "phrase": "Amaoti",
-      "decision": "redact-pending",
-      "reviewer": "privacy reviewers",
-      "date": "2026-12-09",
-      "source_url": "https://www.timeslive.co.za/news/south-africa/2026-11-25-police-kill-three-suspects-in-shootout-in-inanda/",
-      "reason": "Legacy, reviewer decision: a KwaZulu-Natal township named in the cited official statement as the incident area; sub-town place, no victim home or family named; redact if reviewers prefer.",
-      "legacy": true,
-      "expires": "2026-12-23"
+      "reason": "Keep, decided by the privacy reviewers: a Cape Town township named in the cited court report as the area of a mass shooting; a public area, no victim home or family named."
     }
   ]
 }
