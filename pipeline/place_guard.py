@@ -69,7 +69,7 @@ PERSON_RE = re.compile(
     r"wom[ae]n|girl|boy|child|kid|toddler|bab(?:y|ies)|infant|initiate|learner|"
     r"pupil|student|teen|youth|pensioner|elderly|mother|father|parent|sister|"
     r"brother|daughter|grand(?:mother|father|parent|son|daughter|child)|"
-    r"neighbour|relative|family|families)\w*"
+    r"neighbour|relative|family|families|villagers?)\w*"
     r"|(?i:\b(?:man|men|son|sons|late|minor|minors|last\s+seen|found\s+dead)\b)"
 )
 

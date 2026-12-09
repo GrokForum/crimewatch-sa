@@ -855,3 +855,31 @@ def test_headline_subject_villager_suspect_family_in_id_slug_fails(slug):
 
 def test_family_of_the_late_still_counts_as_person_wording():
     assert pg.is_person_item("Police spoke to the family of the late Mr X")
+
+
+# --- villager wording (round 6) -------------------------------------------------
+
+def test_villager_only_item_with_a_sub_town_place_is_flagged():
+    item = {"id": "2026-12-09-sampleville-rescue", "kind": "news",
+            "title": "Villagers rescued from a school",
+            "place": "Sampleville, Qwaqwa",
+            "summary": "Villagers said the school was closed.",
+            "sources": []}
+    assert pg.item_involves_private_person(item)
+    assert any("Sampleville" in f for f in _fails(item))
+
+
+def test_villager_wording_does_not_flag_a_town_level_place():
+    item = {"id": "2026-12-09-qwaqwa-rescue", "kind": "news",
+            "title": "Villagers rescued from a school",
+            "place": "Qwaqwa, Free State",
+            "summary": "Villagers said the school in Qwaqwa was closed.",
+            "sources": []}
+    assert pg.item_involves_private_person(item)
+    assert _fails(item) == []
+
+
+def test_villager_word_is_matched_as_a_whole_word():
+    assert pg.is_person_item("villagers said")
+    assert pg.is_person_item("a villager said")
+    assert not pg.is_person_item("village life")
