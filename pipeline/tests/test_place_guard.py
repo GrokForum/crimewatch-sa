@@ -817,3 +817,13 @@ def test_headline_subject_in_the_id_slug_passes_for_a_town():
 def test_committed_town_list_has_only_the_documented_keys():
     doc = json.loads((pg.ROOT / "data" / "place_towns.json").read_text(encoding="utf-8"))
     assert set(doc) <= {"version", "note", "sources", "places", "manual"}
+
+
+def test_town_list_station_count_is_one_short_of_the_station_csv():
+    import pandas as pd
+    doc = json.loads((pg.ROOT / "data" / "place_towns.json").read_text(encoding="utf-8"))
+    listed = {pg.squash(str(n)) for n in doc["places"]["saps_stations"]}
+    csv_names = {pg.squash(str(n)) for n in
+                 pd.read_csv(pg.ROOT / "data" / "stations_q2_2026_27_layers.csv")["station"].astype(str).unique()}
+    assert len(csv_names - listed) == 1, "the station CSV has one more distinct name than the town list"
+    assert len(listed - csv_names) == 0, "the town list has a station-derived name that is not in the station CSV"
