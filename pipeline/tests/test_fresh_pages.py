@@ -553,7 +553,7 @@ ALLOWED = [
     "The family of a victim attended court.",
     "Incidental private people stay redacted: children, home addresses and family members.",
     "21 children taken to illegal initiation schools had been rescued.",
-    "Police reported a mass shooting in Blode Street, Lavender Hill.",
+    "Police reported a mass shooting in Example Street, Sampleville.",
     "186 FCS units with a 27% vehicle shortage.",
     "Contact crime against children rose.",
     "A boy died in hospital.",
