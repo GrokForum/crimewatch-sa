@@ -8,6 +8,12 @@ Fails closed (exit 1) if:
   - a pinned-constant column has a value other than the reviewed constant;
   - any cell matches an identity-number, phone or email pattern.
 
+For the daily-sweep catalog (data/sweeps.json) it also fails on sub-town place
+names (a village, reservoir, farm name, house-numbered street, ...) in an item
+about a private person, in any text field or the item id (RFC-020, see
+place_guard.py). A reasoned entry in data/place_allowlist.json clears a
+legitimate public place; an entry that clears nothing fails too.
+
 Official police-station, district and province names, crime-category labels
 and integer counts are allowed. Unpublished station layers stay explicit nulls.
 """
@@ -195,9 +201,26 @@ def check_tree(data_dir: Path = DATA_DIR) -> list:
     return failures
 
 
+def check_sweep_places(data_dir: Path = DATA_DIR) -> list:
+    """Sub-town place-name check on data/sweeps.json (RFC-020); empty if there is no catalog."""
+    import place_guard
+
+    catalog_path = Path(data_dir) / "sweeps.json"
+    if not catalog_path.exists():
+        return []
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"sweeps.json: unreadable ({exc})"]
+    allow, errors = place_guard.load_allowlist(Path(data_dir) / "place_allowlist.json")
+    return errors + place_guard.check_catalog(catalog, allow, report_unused=True)
+
+
 def main(argv):
     target = Path(argv[1]) if len(argv) > 1 else DATA_DIR
     failures = check_tree(target) if target.is_dir() else check_file(target)
+    if target.is_dir():
+        failures = failures + check_sweep_places(target)
     if failures:
         for item in failures:
             print("FAIL", item)

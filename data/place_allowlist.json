@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "note": "Reviewed clearances for the sub-town place check (RFC-020, pipeline/place_guard.py). Each entry clears one exact phrase in one item (or in one day summary, item day:YYYY-MM-DD) and needs a decision, a reviewer role, a date, a cited source link and a reason. reviewer names the role responsible for the clearance; it is confirmed only by a plain PASS from that role on the pull request head. Legacy and redact-pending entries expire and then fail the gate until redacted or renewed. Not published on the site.",
+  "entries": [
+    {
+      "item": "2026-12-02-orange-farm-missing",
+      "phrase": "Orange Farm",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://x.com/SABCNews/status/2127739487392526364",
+      "reason": "Orange Farm is a Johannesburg township and a SAPS station area (\"Orange Farm police\"), named at town level with its province, not a farm and not a private person's home."
+    },
+    {
+      "item": "2026-12-03-cape-town-funeral-fraud",
+      "phrase": "Kuils River",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://www.westerncape.gov.za/community-safety/article/minister-marais-condemns-shocking-and-criminal-exploitation-deceased-persons-and-grieving",
+      "reason": "Kuils River is a Cape Town suburb named at town level in the cited provincial briefing; the item concerns bodies recovered in a funeral-home fraud case and no private person's home is given."
+    },
+    {
+      "item": "2026-12-02-phala-phala-sentences",
+      "phrase": "Phala Phala farm",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://mg.co.za/news/south-africa/2026-12-01-10-years-in-jail-for-phala-phala-farm-theft-mastermind/",
+      "reason": "Public-figure case: the farm of the President is the publicly reported location of a theft that went to court, named by the cited outlets; no private victim home is involved."
+    },
+    {
+      "item": "day:2026-12-02",
+      "phrase": "Phala Phala farm",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://mg.co.za/news/south-africa/2026-12-01-10-years-in-jail-for-phala-phala-farm-theft-mastermind/",
+      "reason": "Day summary restating the public-figure court case already cleared on its own item: the publicly reported farm of the President, named by the cited outlets, with no private victim home involved."
+    },
+    {
+      "item": "2026-12-07-barberton-double-murder",
+      "phrase": "Ext 10",
+      "decision": "keep",
+      "reviewer": "privacy reviewers",
+      "date": "2026-12-09",
+      "source_url": "https://x.com/SAPoliceService/status/2129622516511445230",
+      "reason": "Reviewers decided to keep: the crime-scene area as published in the cited SAPS statement, not described as a victim's home, and no victim or family is named in the item."
+    },
+    {
+      "item": "2026-11-21-van-rooyens-gate",
+      "phrase": "Van Rooyen’s Gate",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://www.sanews.gov.za/south-africa/authorities-arrest-11-facilitating-illegal-movement-lesotho-nationals",
+      "reason": "Van Rooyen’s Gate is the named border post in the cited official statement about arrests of officials; a public place at town level with its province, and no private person's home is given."
+    },
+    {
+      "item": "day:2026-11-21",
+      "phrase": "Van Rooyen’s Gate",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-09",
+      "source_url": "https://www.sanews.gov.za/south-africa/authorities-arrest-11-facilitating-illegal-movement-lesotho-nationals",
+      "reason": "Day summary restating the border post named in the cited official statement about arrests of officials; a public place at town level with its province, and no private home is given."
+    },
+    {
+      "item": "2026-12-05-protea-glen-jmpd",
+      "phrase": "Protea Glen",
+      "decision": "keep",
+      "reviewer": "privacy reviewers",
+      "date": "2026-12-09",
+      "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
+      "reason": "Keep, decided by the privacy reviewers: a Soweto suburb named at suburb level in the cited official statement as the incident area; a public area, no victim home or family named."
+    },
+    {
+      "item": "day:2026-12-05",
+      "phrase": "Protea Glen",
+      "decision": "keep",
+      "reviewer": "privacy reviewers",
+      "date": "2026-12-09",
+      "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
+      "reason": "Keep, decided by the privacy reviewers: day summary restating the Soweto suburb named at suburb level in the cited official statement as the incident area; a public area, no home or family named."
+    },
+    {
+      "item": "2026-12-05-protea-glen-jmpd",
+      "phrase": "Lehae",
+      "decision": "keep",
+      "reviewer": "privacy reviewers",
+      "date": "2026-12-09",
+      "source_url": "https://iol.co.za/the-star/news/2026-12-04-jmpd-officer-killed-and-colleague-injured-in-protea-glen-shooting/",
+      "reason": "Keep, decided by the privacy reviewers: a township named in the cited official statement as where a suspect was found and arrested; a public area, no victim home or family named."
+    },
+    {
+      "item": "2026-12-02-lavender-hill-bail",
+      "phrase": "Lavender Hill",
+      "decision": "keep",
+      "reviewer": "privacy reviewers",
+      "date": "2026-12-09",
+      "source_url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/",
+      "reason": "Keep, decided by the privacy reviewers: a Cape Town township named in the cited court report as the area of a mass shooting; a public area, no victim home or family named."
+    }
+  ]
+}
