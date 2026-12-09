@@ -103,7 +103,7 @@
           "kind": "official",
           "title": "SAPS reports 15,156 arrests in a week of festive-season operations",
           "place": "South Africa",
-          "summary": "The official SAPS account, posted on 7 December 2026, said nationwide Safer Festive Season operations resulted in the arrest of 15,156 suspects for various offences in the past week, and that between 30 November and 6 December 2026 detectives traced and apprehended 1,701 wanted suspects linked to serious and violent crimes. SAPS also said a suspected drug lab valued at approximately R10 million was found on 4 December at a plot in Bokfontein, North West, after a tip-off, and that police arrested 674 suspects for illegal dealing in liquor, confiscated more than 200,000 litres of alcohol and closed 532 unlicensed liquor outlets. These are counted arrests and seizures, not charges or convictions.",
+          "summary": "The official SAPS account, posted on 7 December 2026, said nationwide Safer Festive Season operations resulted in the arrest of 15,156 suspects for various offences in the past week, and that between 30 November and 6 December 2026 detectives traced and apprehended 1,701 wanted suspects linked to serious and violent crimes. SAPS also said a suspected drug lab valued at approximately R10 million was found on 4 December at a plot in the Brits area, North West, after a tip-off, and that police arrested 674 suspects for illegal dealing in liquor, confiscated more than 200,000 litres of alcohol and closed 532 unlicensed liquor outlets. These are counted arrests and seizures, not charges or convictions.",
           "label": "Established",
           "handles": [
             {
@@ -116,6 +116,10 @@
             {
               "title": "SAPS official post",
               "url": "https://x.com/SAPoliceService/status/2129901318667964546"
+            },
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-05-pics-foul-smell-leads-police-to-massive-r10m-drug-lab-in-north-west/"
             }
           ]
         },
@@ -370,7 +374,7 @@
           "kind": "official",
           "title": "Police link 122 bodies to alleged funeral-parlour fraud in Cape Town",
           "place": "Cape Town, Western Cape",
-          "summary": "The Western Cape Government said on 2 December 2026 that SAPS had that day confirmed that at least 122 bodies had to date been connected to the alleged fraudulent activities by funeral homes, and that one person had thus far been charged and appeared in court. The Citizen reported that, at the province's briefing on July to September crime statistics, the deputy provincial commissioner said the first bodies were recovered on 20 November at Welmoed Cemetery in Kuils River, six more were found in Maitland on 26 November, and 112 were found at a storage facility in the city. He said 30 bodies had been positively identified, a further 30 remained unknown because they were untagged and badly decomposed, four cases of fraud had been registered, and an operational task team had been set up; the cause of death is not the primary focus of the investigation. The counts are the police's own account; the fraud is what is alleged, not what has been proven.",
+          "summary": "The Western Cape Government said on 2 December 2026 that SAPS had that day confirmed that at least 122 bodies had to date been connected to the alleged fraudulent activities by funeral homes, and that one person had thus far been charged and appeared in court. The Citizen reported that, at the province's briefing on July to September crime statistics, the deputy provincial commissioner said the first bodies were recovered on 20 November in Kuils River, six more were found in Maitland on 26 November, and 112 were found at a storage facility in the city. He said 30 bodies had been positively identified, a further 30 remained unknown because they were untagged and badly decomposed, four cases of fraud had been registered, and an operational task team had been set up; the cause of death is not the primary focus of the investigation. The counts are the police's own account; the fraud is what is alleged, not what has been proven.",
           "label": "Established",
           "handles": [],
           "sources": [
@@ -742,11 +746,11 @@
           ]
         },
         {
-          "id": "2026-11-26-amaoti",
+          "id": "2026-11-26-inanda-shootout",
           "kind": "news",
           "title": "Police account of a shooting in Inanda",
-          "place": "Amaoti, Inanda, KwaZulu-Natal",
-          "summary": "KwaZulu-Natal police said that on 25 November 2026, three people they described as wanted suspects were shot dead in a confrontation with police in Amaoti, Inanda. Police said officers were not injured and two firearms were recovered. The deceased were not named. This is the police account.",
+          "place": "Inanda, KwaZulu-Natal",
+          "summary": "KwaZulu-Natal police said that on 25 November 2026, three people they described as wanted suspects were shot dead in a confrontation with police in Inanda. Police said officers were not injured and two firearms were recovered. The deceased were not named. This is the police account.",
           "label": "Established",
           "handles": [
             {

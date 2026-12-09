@@ -554,7 +554,7 @@ def test_backfilled_sweep_days_have_cited_items():
         },
         "2026-11-26": {
             "2026-11-26-mkhwanazi-hawks": "Established",
-            "2026-11-26-amaoti": "Established",
+            "2026-11-26-inanda-shootout": "Established",
         },
         "2026-11-27": {"2026-11-27-detectives-committee": "Established"},
         "2026-11-28": {
