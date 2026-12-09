@@ -196,7 +196,8 @@ def _check_source_url(
     return fails
 
 
-def _check_item(day: str, item: dict, hosts: set[str], place_allow: list | None = None) -> list[str]:
+def _check_item(day: str, item: dict, hosts: set[str], place_allow: list | None = None,
+                place_vocab: set | None = None) -> list[str]:
     fails = []
     ident = item.get("id") or "?"
     label = f"{day}/{ident}"
@@ -278,7 +279,7 @@ def _check_item(day: str, item: dict, hosts: set[str], place_allow: list | None 
     fails.extend(_scan_text(label, json.dumps(item, ensure_ascii=False)))
     # RFC-020: sub-town place names (village, reservoir, farm name, ...) in an
     # item about a private person, including the item id.
-    fails.extend(place_guard.check_item(day, item, _place_allow(place_allow)))
+    fails.extend(place_guard.check_item(day, item, _place_allow(place_allow), vocab=place_vocab))
     return fails
 
 
@@ -342,6 +343,8 @@ def validate(catalog: dict) -> list[str]:
     hosts = _source_hosts()
     place_allow, place_errors = place_guard.load_allowlist()
     fails.extend(place_errors)
+    fails.extend(place_guard.default_towns().errors)
+    place_vocab = place_guard.catalog_vocab(catalog)
     seen = set()
     for day in days:
         if not isinstance(day, dict):
@@ -372,7 +375,7 @@ def validate(catalog: dict) -> list[str]:
             if ident in ids:
                 fails.append(f"{date}: duplicate item id {ident}")
             ids.add(ident)
-            fails.extend(_check_item(date, item, hosts, place_allow))
+            fails.extend(_check_item(date, item, hosts, place_allow, place_vocab))
         fails.extend(_scan_text(date, json.dumps(day, ensure_ascii=False)))
     return fails
 
