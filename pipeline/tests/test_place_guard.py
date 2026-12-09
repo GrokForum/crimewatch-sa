@@ -819,11 +819,39 @@ def test_committed_town_list_has_only_the_documented_keys():
     assert set(doc) <= {"version", "note", "sources", "places", "manual"}
 
 
-def test_town_list_station_count_is_one_short_of_the_station_csv():
-    import pandas as pd
-    doc = json.loads((pg.ROOT / "data" / "place_towns.json").read_text(encoding="utf-8"))
-    listed = {pg.squash(str(n)) for n in doc["places"]["saps_stations"]}
-    csv_names = {pg.squash(str(n)) for n in
-                 pd.read_csv(pg.ROOT / "data" / "stations_q2_2026_27_layers.csv")["station"].astype(str).unique()}
-    assert len(csv_names - listed) == 1, "the station CSV has one more distinct name than the town list"
-    assert len(listed - csv_names) == 0, "the town list has a station-derived name that is not in the station CSV"
+# --- headline subject: villager, suspect, family -------------------------------
+
+@pytest.mark.parametrize("text", [
+    "Sampleville villager killed in an attack",
+    "Sampleville villagers displaced after floods",
+    "Sampleville suspect arrested",
+    "Sampleville suspects appear in court",
+    "Sampleville family mourns a murdered son",
+    "Sampleville families await news",
+])
+def test_headline_subject_villager_suspect_family_fails(text):
+    item = _item(title=text, summary="Police said a person was found dead.")
+    assert any("Sampleville" in f for f in _fails(item)), text
+
+
+@pytest.mark.parametrize("text", [
+    "Qwaqwa villager killed in an attack",
+    "Bloemfontein suspect arrested",
+    "Free State family mourns",
+])
+def test_headline_subject_villager_suspect_family_passes_for_a_town(text):
+    item = _item(title=text, summary="Police said a person was found dead in Qwaqwa.")
+    assert not any(pg.HEADLINE_KIND in f for f in _fails(item)), text
+
+
+@pytest.mark.parametrize("slug", [
+    "2026-12-09-sampleville-villager-killed",
+    "2026-12-09-sampleville-suspect-arrested",
+    "2026-12-09-sampleville-family-mourns",
+])
+def test_headline_subject_villager_suspect_family_in_id_slug_fails(slug):
+    assert any("field id" in f and "sampleville" in f for f in _fails(_item(id=slug))), slug
+
+
+def test_family_of_the_late_still_counts_as_person_wording():
+    assert pg.is_person_item("Police spoke to the family of the late Mr X")

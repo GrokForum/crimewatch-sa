@@ -645,7 +645,7 @@ def _bare_slug_hits(slug: str, towns: Towns, text: str, flagged_keys: set,
 HEADLINE_KIND = "place name before a person word in a headline subject"
 _SUBJECT_WORDS = frozenset("""
 woman women man men child children boy boys girl girls teen teens toddler toddlers learner learners
-pensioner pensioners mother mothers father fathers
+pensioner pensioners mother mothers father fathers villager villagers suspect suspects family families
 """.split())
 
 
