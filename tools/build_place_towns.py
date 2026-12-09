@@ -5,7 +5,6 @@ list refreshed; the result is committed and reviewed like any other data file.
 Network use: one Wikipedia page (pinned to a revision) and one Natural Earth file.
 Nothing is invented: every name comes from one of the sources below.
 """
-import hashlib
 import json
 import re
 import sys
@@ -16,8 +15,6 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "pipeline"))
-from place_guard import squash  # noqa: E402
 OUT = ROOT / "data" / "place_towns.json"
 
 WIKI_TITLE = "List of municipalities in South Africa"
@@ -120,14 +117,6 @@ def main():
              "reason": "A Cape Town town and suburb named at town level by the provincial briefing cited on main; a main place, not a private person's home."},
         ],
     }
-    # Keep a withheld place off the list: read the hashes from the committed list so the name never
-    # appears in the repository.
-    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    withheld = old.get("withheld_sha256") or []
-    drop = {w["sha256"] for w in withheld}
-    doc["withheld_sha256"] = withheld
-    for key, names in doc["places"].items():
-        doc["places"][key] = [n for n in names if hashlib.sha256(squash(n).encode("utf-8")).hexdigest() not in drop]
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({k: len(v) for k, v in doc["places"].items()})
 

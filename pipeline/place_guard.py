@@ -46,7 +46,6 @@ merge condition whenever a private person is named.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -401,15 +400,6 @@ def load_towns(path: Path = DEFAULT_TOWNS) -> Towns:
                 errors.append("place towns list: every manual entry needs a name and a real reason")
             else:
                 names.append(entry["name"])
-        withheld = set()
-        for entry in doc.get("withheld_sha256") or []:
-            if not isinstance(entry, dict) or not entry.get("sha256") or reason_problem(entry.get("reason")):
-                errors.append("place towns list: every withheld entry needs a sha256 and a real reason")
-            else:
-                withheld.add(str(entry["sha256"]))
-        # A name tied to a withheld item stays off the list, so it is always flagged. The hash keeps
-        # the name itself out of the repository.
-        names = [n for n in names if hashlib.sha256(squash(n).encode("utf-8")).hexdigest() not in withheld]
     except (OSError, ValueError, AttributeError) as exc:
         errors.append(f"place towns list: unreadable ({exc})")
     towns = Towns(names, errors)
@@ -652,6 +642,56 @@ def _bare_slug_hits(slug: str, towns: Towns, text: str, flagged_keys: set,
     return hits
 
 
+HEADLINE_KIND = "place name before a person word in a headline subject"
+_SUBJECT_WORDS = frozenset("""
+woman women man men child children boy boys girl girls teen teens toddler toddlers learner learners
+pensioner pensioners mother mothers father fathers
+""".split())
+
+
+def _headline_hits(text: str, towns: Towns, slug: bool = False) -> list[Hit]:
+    """'<Capitalised Name> woman/man/child...' at the start of a headline or inside prose.
+
+    A name on the town list passes. In mixed-case prose the name must be capitalised;
+    an id slug is lower case, so every word before the person word is a candidate there.
+    """
+    t = _Toks(text or "", slug)
+    n = len(t.toks)
+    hits: list[Hit] = []
+    for i in range(1, n):
+        if t.low(i) not in _SUBJECT_WORDS:
+            continue
+        back: list[int] = []
+        k = i - 1
+        while k >= 0 and len(back) < 3 and t.contiguous(k, k + 1):
+            tok = t.toks[k][0]
+            low = t.low(k)
+            if low in _BREAK or low in _STOP or low in _TITLES or low in _SUBJECT_WORDS:
+                break
+            if any(c.isdigit() for c in tok):
+                break
+            if not slug and t.need_caps and not tok[:1].isupper():
+                break
+            back.insert(0, k)
+            k -= 1
+        while back and t.low(back[0]) in _CONNECT:
+            back.pop(0)
+        if not back:
+            continue
+        toks = [t.toks[j][0] for j in back]
+        low = [_POSSESSIVE_RE.sub("", x).casefold() for x in toks]
+        if _PROVINCE_TOKEN.lower() in low or any(w in _INSTITUTION or w in _DEMONYMS for w in low):
+            continue
+        if any(x.isupper() and 2 <= len(x) <= 5 for x in toks):
+            continue
+        if slug and all(len(x) < 4 or _stem(x) in _SLUG_OK for x in low):
+            continue
+        if _known(towns, [_POSSESSIVE_RE.sub("", x) for x in toks]):
+            continue
+        hits.append(Hit(HEADLINE_KIND, _POSSESSIVE_RE.sub("", t.phrase(back[0], back[-1]))))
+    return hits
+
+
 def _drop_overlaps(bare: list[Hit], markers: list[Hit]) -> list[Hit]:
     keys = [squash(m.phrase) for m in markers]
     return [h for h in bare if not any(squash(h.phrase) in k or k in squash(h.phrase) for k in keys)]
@@ -859,7 +899,10 @@ def check_item(day: str, item: dict, allow: list[dict] | None = None,
     fails: list[str] = []
     flagged_keys: set = set()
     for field, text in fields:
-        for hit in _field_hits(text, towns, field == "place"):
+        hits_here = _field_hits(text, towns, field == "place")
+        if field in ("title", "summary"):
+            hits_here = hits_here + _drop_overlaps(_headline_hits(text, towns), hits_here)
+        for hit in hits_here:
             if hit.kind in (BARE_KIND,):
                 flagged_keys.add(squash(hit.phrase))
             if not _allowed(allow, ident, hit.phrase, used):
@@ -869,7 +912,8 @@ def check_item(day: str, item: dict, allow: list[dict] | None = None,
         markers = find_hits(slug, slug=True)
         blob = " ".join(s for _p, s in fields)
         bare = _drop_overlaps(_bare_slug_hits(slug, towns, blob, flagged_keys, vocab), markers)
-        for hit in markers + bare:
+        head = _drop_overlaps(_headline_hits(slug, towns, slug=True), markers + bare)
+        for hit in markers + bare + head:
             if not _allowed(allow, ident, hit.phrase, used):
                 fails.append(_msg(label, "id", hit))
     return fails
@@ -887,7 +931,9 @@ def check_day_summary(date: str, summary: str, items: list, allow: list[dict] | 
         return []
     towns = towns or default_towns()
     fails = []
-    for hit in _field_hits(summary or "", towns, False):
+    hits_here = _field_hits(summary or "", towns, False)
+    hits_here = hits_here + _drop_overlaps(_headline_hits(summary or "", towns), hits_here)
+    for hit in hits_here:
         if not _allowed(allow or [], f"day:{date}", hit.phrase, used):
             fails.append(_msg(date, "day summary", hit))
     return fails

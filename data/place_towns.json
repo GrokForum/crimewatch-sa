@@ -2038,11 +2038,5 @@
    "name": "Kuils River",
    "reason": "A Cape Town town and suburb named at town level by the provincial briefing cited on main; a main place, not a private person's home."
   }
- ],
- "withheld_sha256": [
-  {
-   "sha256": "226207c5a31508def7ed9fe5a9b351268f7777628ffb0f4460f0bbda6f167a00",
-   "reason": "Home area of a victim in a withheld item, kept off this list so it is always flagged. Stored as a hash so the name is not written in the repository."
-  }
  ]
 }

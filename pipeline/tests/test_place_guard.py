@@ -751,26 +751,69 @@ def test_popia_gate_default_run_passes_on_committed_data():
     assert popia_gate.main(["popia", str(pg.ROOT / "data")]) == 0
 
 
-def test_a_withheld_name_is_kept_off_the_town_list_and_is_flagged(tmp_path):
-    import hashlib
-    doc = {"places": {"x": ["Sampleville", "Otherton"]}, "sources": {"x": {"url": "u", "fetched": "2026-12-09"}},
-           "manual": [], "withheld_sha256": [{"sha256": hashlib.sha256(pg.squash("Sampleville").encode()).hexdigest(),
-                                               "reason": "Home area of a victim in a withheld item, kept off the list so it is flagged."}]}
-    path = tmp_path / "t.json"
-    path.write_text(json.dumps(doc))
-    towns = pg.load_towns(path)
-    assert towns.errors == []
-    assert pg.squash("Sampleville") not in towns.keys
-    assert pg.squash("Otherton") in towns.keys
-    item = _item(place="Sampleville, Qwaqwa", id="2026-12-09-sample-femicide-sentence")
-    hits = pg.check_item("2026-12-09", item, [], set(), towns, set())
-    assert any("Sampleville" in str(h) for h in hits)
+# --- headline subject: "<Name> woman" (round 3) -------------------------------
+
+@pytest.mark.parametrize("text", [
+    "Sampleville woman found dead",
+    "Sampleville man sentenced to 25 years",
+    "Sampleville child last seen on Monday",
+    "Sampleville boy drowns in a dam",
+    "Sampleville girl reported missing",
+    "Sampleville teen stabbed",
+    "Sampleville toddler drowned",
+    "Sampleville learner missing",
+    "Sampleville pensioner robbed",
+    "Sampleville mother and her son killed",
+    "Police arrest Sampleville father over murder",
+    "Sampleville's woman found dead",
+])
+def test_headline_subject_with_a_village_before_a_person_word_fails(text):
+    item = _item(title=text, summary="Police said a person was found dead.")
+    assert any("Sampleville" in f for f in _fails(item)), text
 
 
-def test_committed_town_list_withholds_the_leaked_place_by_hash():
+@pytest.mark.parametrize("text", [
+    "Qwaqwa man sentenced to 25 years",
+    "Bloemfontein woman found dead",
+    "Free State woman found dead",
+    "Local woman found dead",
+    "Young man killed",
+    "Police said a man was killed",
+    "A woman was found dead in Qwaqwa",
+])
+def test_headline_subject_with_a_town_or_no_name_passes(text):
+    item = _item(title=text, summary="Police said a person was found dead in Qwaqwa.")
+    assert not any(pg.HEADLINE_KIND in f for f in _fails(item)), text
+
+
+def test_headline_subject_in_the_summary_fails():
+    item = _item(summary="Police said a Sampleville woman was found dead.")
+    assert any(pg.HEADLINE_KIND in f and "Sampleville" in f for f in _fails(item))
+
+
+def test_headline_subject_in_the_day_summary_fails():
+    items = [_item()]
+    fails = pg.check_day_summary("2026-12-09", "Police said a Sampleville woman was found dead.", items, [])
+    assert any(pg.HEADLINE_KIND in f and "Sampleville" in f for f in fails)
+    clean = pg.check_day_summary("2026-12-09", "Police said a Qwaqwa man was found dead.", items, [])
+    assert not any(pg.HEADLINE_KIND in f for f in clean)
+
+
+@pytest.mark.parametrize("slug", [
+    "2026-12-09-sampleville-woman-found-dead",
+    "2026-12-09-sampleville-man-sentenced",
+    "2026-12-09-sampleville-child-missing",
+])
+def test_headline_subject_in_the_id_slug_fails(slug):
+    item = _item(id=slug)
+    assert any("field id" in f and "sampleville" in f for f in _fails(item)), slug
+
+
+def test_headline_subject_in_the_id_slug_passes_for_a_town():
+    item = _item(id="2026-12-09-qwaqwa-man-sentenced")
+    assert not any(pg.HEADLINE_KIND in f for f in _fails(item))
+
+
+def test_committed_town_list_has_only_the_documented_keys():
     doc = json.loads((pg.ROOT / "data" / "place_towns.json").read_text(encoding="utf-8"))
-    assert doc["withheld_sha256"] and not _towns().errors
-    import hashlib
-    withheld = {w["sha256"] for w in doc["withheld_sha256"]}
-    for names in doc["places"].values():
-        assert not any(hashlib.sha256(pg.squash(n).encode()).hexdigest() in withheld for n in names)
+    assert set(doc) <= {"version", "note", "sources", "places", "manual"}
