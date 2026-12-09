@@ -5,7 +5,7 @@
     {
       "date": "2026-12-09",
       "compiled_sast": "about 06:00 SAST",
-      "summary": "Gauteng police said six suspects were arrested and explosives recovered in an intelligence-led operation to foil a planned ATM bombing in Soshanguve. Free State police said a man was sentenced to 25 years' direct imprisonment for the murder of his girlfriend in Makwane, Qwaqwa. SAPS said six suspects arrested in connection with the kidnapping of three victims would appear in the Lenasia and Evaton magistrates' courts this week. No headline quarterly figure changed.",
+      "summary": "Gauteng police said six suspects were arrested and explosives recovered in an intelligence-led operation to foil a planned ATM bombing in Soshanguve. Free State police said a man was sentenced to 25 years' direct imprisonment for the murder of his girlfriend in Qwaqwa. SAPS said six suspects arrested in connection with the kidnapping of three victims would appear in the Lenasia and Evaton magistrates' courts this week. No headline quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-09-soshanguve-planned-atm-bombing-arrests",
@@ -29,11 +29,11 @@
           ]
         },
         {
-          "id": "2026-12-09-makwane-femicide-25-year-sentence",
+          "id": "2026-12-09-qwaqwa-femicide-25-year-sentence",
           "kind": "official",
-          "title": "Man sentenced to 25 years for the murder of his girlfriend in Makwane, Qwaqwa",
-          "place": "Makwane, Qwaqwa, Free State",
-          "summary": "The official SAPS account, posted on 8 December 2026, said a 42-year-old man was found guilty and sentenced to 25 years' direct imprisonment for the murder of his girlfriend (35). SAPS said the matter was heard on Friday, 4 December 2026 before the Bloemfontein High Court, sitting at Harrismith Magistrate's Court. SAPS said her body was found near Thabong Reservoir in Makwane Village on 20 January 2025. The Free State Provincial Commissioner welcomed the sentence.",
+          "title": "Man sentenced to 25 years for the murder of his girlfriend in Qwaqwa",
+          "place": "Qwaqwa, Free State",
+          "summary": "The official SAPS account, posted on 8 December 2026, said a 42-year-old man was found guilty and sentenced to 25 years' direct imprisonment for the murder of his girlfriend (35). SAPS said the matter was heard on Friday, 4 December 2026 before the Bloemfontein High Court, sitting at Harrismith Magistrate's Court. The Free State Provincial Commissioner welcomed the sentence.",
           "label": "Proven",
           "handles": [
             {
