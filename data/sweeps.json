@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-09",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Gauteng police said six suspects were arrested and explosives recovered in an intelligence-led operation to foil a planned ATM bombing in Soshanguve. Free State police said a man was sentenced to 25 years' direct imprisonment for the murder of his girlfriend in Makwane, Qwaqwa. SAPS said six suspects arrested in connection with the kidnapping of three victims would appear in the Lenasia and Evaton magistrates' courts this week. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-09-soshanguve-planned-atm-bombing-arrests",
+          "kind": "official",
+          "title": "Six arrested and explosives seized in operation against a planned ATM bombing in Soshanguve",
+          "place": "Soshanguve, Gauteng",
+          "summary": "The official SAPS account, posted on 8 December 2026, said SAPS in Gauteng arrested six suspects following an intelligence-led operation that foiled a planned automated teller machine (ATM) bombing in Soshanguve. SAPS said information was received on Sunday, 6 December 2026 about a group of suspects allegedly involved in ATM bombings in Gauteng and other provinces, and that on Monday, 7 December 2026 the suspects' vehicle was intercepted and searched on the M39 Road near Loate, resulting in the recovery of explosives. The suspects were expected to appear before the Soshanguve Magistrate's Court on 9 December 2026. The planned bombing is the police's allegation; no charge or conviction is reported.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130380282972848278"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-makwane-femicide-25-year-sentence",
+          "kind": "official",
+          "title": "Man sentenced to 25 years for the murder of his girlfriend in Makwane, Qwaqwa",
+          "place": "Makwane, Qwaqwa, Free State",
+          "summary": "The official SAPS account, posted on 8 December 2026, said a 42-year-old man was found guilty and sentenced to 25 years' direct imprisonment for the murder of his girlfriend (35). SAPS said the matter was heard on Friday, 4 December 2026 before the Bloemfontein High Court, sitting at Harrismith Magistrate's Court. SAPS said her body was found near Thabong Reservoir in Makwane Village on 20 January 2025. The Free State Provincial Commissioner welcomed the sentence.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130382882766229838"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-09-kidnapping-six-suspects-court-appearances",
+          "kind": "official",
+          "title": "Six suspects in a kidnapping case of three victims to appear in Lenasia and Evaton courts",
+          "place": "Lenasia and Evaton, Gauteng",
+          "summary": "The official SAPS account, posted on 8 December 2026, said the six suspects arrested in connection with the kidnapping of three victims would make separate court appearances this week: on Wednesday before the Lenasia Magistrate's Court in connection with the kidnapping of two adult men, and on Thursday before the Evaton Magistrate's Court in connection with the kidnapping of a child. The suspects are not named in the post. Kidnapping is what police say the suspects were arrested for; no conviction is reported.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130383948790280257"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Police said 225 blocks of suspected cocaine with an estimated street value of more than R94 million were seized at an OR Tambo International Airport warehouse. SAPS said its nationwide Safer Festive Season operations led to 15,156 arrests in the past week. Western Cape police said a former Khayelitsha constable was convicted and sentenced for corruption and dealing in drugs. No headline quarterly figure changed.",
