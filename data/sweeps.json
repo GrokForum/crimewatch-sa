@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-10",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Gauteng police said three suspects were fatally wounded and two arrested after a shootout with police during a reported business robbery in Soshanguve. The Hawks said two accused in the Kriel cash-in-transit robbery were remanded in custody while two police sergeants charged with possession of suspected stolen property were granted bail. Free State police said a man was sentenced after 31 illegal firearms were intercepted in July 2025. No headline quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-10-soshanguve-business-robbery-shootout",
+          "kind": "official",
+          "title": "Three suspects fatally wounded and two arrested after a shootout with police in Soshanguve",
+          "place": "Soshanguve, Gauteng",
+          "summary": "The official SAPS account, posted on 9 December 2026, said that on Wednesday, 9 December 2026 at approximately 12:10, SAPS members together with Tracker responded to a reported business robbery at a mall in Soshanguve. SAPS said the suspects allegedly opened fire on the members, who retaliated; three suspects were fatally wounded and two others were arrested at the scene. SAPS said the two arrested suspects are expected to face charges of business robbery, attempted murder, and possession of unlicensed firearms and ammunition, and to appear before the Soshanguve Magistrates' Court on Friday, 11 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130703159207071943"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-10-kriel-cash-in-transit-robbery-court",
+          "kind": "official",
+          "title": "Kriel cash-in-transit robbery: two accused remanded in custody, two police sergeants granted bail",
+          "place": "Kriel, Mpumalanga",
+          "summary": "The official SAPS account, posting for the Hawks on 9 December 2026, said four accused appeared on Wednesday before two magistrate's courts in connection with the cash-in-transit robbery in Kriel. Two alleged robbery suspects appeared in the Ga-Nala Magistrate's Court in Kriel and remained in custody, with the matter postponed to 14 December 2026 for a formal bail application. Two SAPS sergeants attached to the Secunda Flying Squad appeared in the Evander Magistrate's Court on charges of possession of suspected stolen property, after allegedly being found with substantial amounts of cash believed to be linked to the robbery, and were each granted bail of R5 000; their matter was transferred to Ga-Nala to join their co-accused on 14 December 2026. SAPS said the robbery took place on Monday morning shortly after 08:00, when an armed group targeted a cash-in-transit team delivering cash to an ATM.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (Hawks)",
+              "url": "https://x.com/SAPoliceService/status/2130749181031833864"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-10-free-state-31-illegal-firearms-sentence",
+          "kind": "official",
+          "title": "Man sentenced after 31 illegal firearms were intercepted in the Free State",
+          "place": "Bloemfontein, Free State",
+          "summary": "The official SAPS account, posted on 9 December 2026, said 31 unlicensed 9mm pistols and ammunition, transported from Johannesburg to Cape Town, were intercepted on the R30 road in the Glen policing area on 29 July 2025. SAPS said the matter was finalised in the Bloemfontein Regional Court on Monday, 7 December 2026 by a plea and sentence agreement: one man was sentenced to 15 years' imprisonment for unlawful possession of firearms, five years of which were suspended, with further wholly suspended sentences for ammunition and drug offences, while all charges against his co-accused were withdrawn. The firearms and ammunition were forfeited to the State.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130675944410997092"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Gauteng police said six suspects were arrested and explosives recovered in an intelligence-led operation to foil a planned ATM bombing in Soshanguve. Free State police said a man was sentenced to 25 years' direct imprisonment for the murder of his girlfriend in Qwaqwa. SAPS said six suspects arrested in connection with the kidnapping of three victims would appear in the Lenasia and Evaton magistrates' courts this week. No headline quarterly figure changed.",
