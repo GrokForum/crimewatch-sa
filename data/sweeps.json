@@ -5,7 +5,7 @@
     {
       "date": "2026-12-11",
       "compiled_sast": "about 06:00 SAST",
-      "summary": "KwaZulu-Natal police released the province's crime statistics for the second quarter of 2026/27: 1,090 murders, 99 fewer than a year earlier, while rape cases rose by 2.9%. Police said a suspect linked to a jewellery store robbery in uMhlanga was fatally wounded and two were arrested in a shootout after two police officers were injured. The Citizen reported that the Mthatha High Court sentenced two men to life imprisonment for the 2020 murder of a police Tactical Response Team member during a cash-in-transit robbery. No headline national quarterly figure changed.",
+      "summary": "KwaZulu-Natal police released the province's crime statistics for the second quarter of 2026/27: 1,090 murders, 99 fewer than a year earlier, while rape cases rose by 2.9%. Police said a suspect linked to a jewellery store robbery at a shopping mall in Durban was fatally wounded and two were arrested in a shootout after two police officers were injured. The Citizen reported that the Mthatha High Court sentenced two men to life imprisonment for the 2020 murder of a police Tactical Response Team member during a cash-in-transit robbery. No headline national quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-11-kzn-q2-2026-27-crime-statistics",
@@ -33,11 +33,11 @@
           ]
         },
         {
-          "id": "2026-12-11-umhlanga-jewellery-store-robbery-shootout",
+          "id": "2026-12-11-durban-jewellery-store-robbery-shootout",
           "kind": "official",
-          "title": "Suspect linked to uMhlanga jewellery store robbery fatally wounded and two arrested after shootout with police",
-          "place": "uMhlanga, KwaZulu-Natal",
-          "summary": "The official SAPS account, posted on 10 December 2026, said Durban North police opened cases of business burglary and attempted murder after an unknown number of suspects broke into a jewellery store at a shopping mall in uMhlanga on Thursday, 10 December 2026; during a chase and shootout, two police officers were injured and taken to hospital, and a manhunt was launched. In a later post that day, SAPS said the Provincial Tracking Team intercepted a vehicle on Dumisani Makhaye Drive, where a shootout ensued: one suspect was fatally wounded, two others were arrested, and a pistol was recovered. SAPS said the arrested suspects will be charged with possession of an unlicensed firearm and attempted murder, and that police are still looking for more suspects. The mall's name is not carried. The charges are what is alleged, not what has been proven.",
+          "title": "Suspect linked to a Durban jewellery store robbery fatally wounded and two arrested after shootout with police",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 10 December 2026, said Durban North police opened cases of business burglary and attempted murder after an unknown number of suspects broke into a jewellery store at a shopping mall in Durban on Thursday, 10 December 2026; during a chase and shootout, two police officers were injured and taken to hospital, and a manhunt was launched. In a later post that day, SAPS said the Provincial Tracking Team intercepted the suspects' vehicle in Durban, where a shootout ensued: one suspect was fatally wounded, two others were arrested, and a pistol was recovered. SAPS said the arrested suspects will be charged with possession of an unlicensed firearm and attempted murder, and that police are still looking for more suspects. The mall's name is not carried. The charges are what is alleged, not what has been proven.",
           "label": "Alleged",
           "handles": [
             {
