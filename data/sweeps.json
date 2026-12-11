@@ -3,6 +3,77 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-11",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "KwaZulu-Natal police released the province's crime statistics for the second quarter of 2026/27: 1,090 murders, 99 fewer than a year earlier, while rape cases rose by 2.9%. Police said a suspect linked to a jewellery store robbery at a shopping mall in Durban was fatally wounded and two were arrested in a shootout after two police officers were injured. The Citizen reported that the Mthatha High Court sentenced two men to life imprisonment for the 2020 murder of a police Tactical Response Team member during a cash-in-transit robbery. No headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-11-kzn-q2-2026-27-crime-statistics",
+          "kind": "official",
+          "title": "KwaZulu-Natal releases second-quarter crime statistics: murders down, rape cases up",
+          "place": "KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 10 December 2026, said the Acting Provincial Commissioner of KwaZulu-Natal released the province's crime statistics for the second quarter of the 2026/2027 financial year at a media briefing on Thursday, 10 December 2026, reporting a decrease in murder cases while Umlazi and Inanda remained the two leading contributors to murder in the province, and expressing concern over an increase in sexual offences, with Inanda recording the highest contribution. TimesLIVE reported on 10 December 2026 that KwaZulu-Natal recorded 1,090 murders, 99 fewer than in the same period last year (down 8.3%), that rape cases rose by 2.9% with 58 more cases, and that sexual offences overall rose by 3.2%, while nationally reported sexual offences fell 2.7% and rapes fell 2.4% in the same quarter. These are counted reported crimes, not all crimes that occurred.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130989261071471032"
+            },
+            {
+              "title": "TimesLIVE",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-10-crime-stats-murder-rate-drops-but-sexual-violence-rises-in-kzn/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-durban-jewellery-store-robbery-shootout",
+          "kind": "official",
+          "title": "Suspect linked to a Durban jewellery store robbery fatally wounded and two arrested after shootout with police",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 10 December 2026, said Durban North police opened cases of business burglary and attempted murder after an unknown number of suspects broke into a jewellery store at a shopping mall in Durban on Thursday, 10 December 2026; during a chase and shootout, two police officers were injured and taken to hospital, and a manhunt was launched. In a later post that day, SAPS said the Provincial Tracking Team intercepted the suspects' vehicle in Durban, where a shootout ensued: one suspect was fatally wounded, two others were arrested, and a pistol was recovered. SAPS said the arrested suspects will be charged with possession of an unlicensed firearm and attempted murder, and that police are still looking for more suspects. The mall's name is not carried. The charges are what is alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2130929770628076010"
+            },
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131089431448756326"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-mthatha-cit-robbery-trt-murder-life-sentences",
+          "kind": "news",
+          "title": "Two men sentenced to life for the murder of a police Tactical Response Team member during a cash-in-transit robbery",
+          "place": "Mthatha High Court, Eastern Cape",
+          "summary": "The Citizen reported on 11 December 2026 that two men appeared in the Mthatha High Court on Thursday, 10 December 2026, where they were sentenced to life imprisonment for murder, with additional terms for robbery with aggravating circumstances, attempted murder, possession of explosives, firearms and ammunition, and malicious damage to property, all running concurrently with the life sentence. The case stemmed from a cash-in-transit robbery on 19 October 2020 along the R61 between Mthatha and Port St Johns, where about 14 armed suspects ambushed a G4S cash vehicle; a South African Police Service Tactical Response Team member was fatally wounded in a shootout near the Tsolo junction, according to the Hawks spokesperson quoted. The Citizen says both men were convicted by the Mthatha High Court on 10 December 2026. The convicted men are not named here.",
+          "label": "Proven",
+          "sources": [
+            {
+              "title": "The Citizen",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/foreign-nationals-sentenced-life-for-murder-trt-officer-during-deadly-cit-heist/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Gauteng police said three suspects were fatally wounded and two arrested after a shootout with police during a reported business robbery in Soshanguve. The Hawks said two accused in the Kriel cash-in-transit robbery were remanded in custody while two police sergeants charged with possession of suspected stolen property were granted bail. Free State police said a man was sentenced after 31 illegal firearms were intercepted in July 2025. No headline quarterly figure changed.",
