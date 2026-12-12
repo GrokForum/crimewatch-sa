@@ -100,6 +100,15 @@
       "date": "2026-12-09",
       "source_url": "https://iol.co.za/news/crime-and-courts/2026-12-01-lavender-hill-mass-shooting-accused-to-spend-christmas-behind-bars/",
       "reason": "Keep, decided by the privacy reviewers: a Cape Town township named in the cited court report as the area of a mass shooting; a public area, no victim home or family named."
+    },
+    {
+      "item": "2026-12-12-hawks-seize-162-firearms-at-denel",
+      "phrase": "Denel",
+      "decision": "keep",
+      "reviewer": "source reviewer",
+      "date": "2026-12-12",
+      "source_url": "https://x.com/SAPoliceService/status/2131339633371820038",
+      "reason": "Denel is the state-owned defence company named in the official SAPS post as the subject of the Hawks investigation; it is an organisation, not a place or a private person, and no person is named in the item."
     }
   ]
 }

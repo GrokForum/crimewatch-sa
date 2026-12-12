@@ -3,6 +3,73 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-12",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Gauteng police presented the province's crime statistics for the second quarter of 2026/27 to the provincial legislature: 1,418 murders, 1.7% fewer than a year earlier, and sexual offences down 13.8%, while attempted murder rose 3.7% and kidnapping 2.3%. The Hawks said they seized 162 firearms in an investigation into alleged unlicensed firearm manufacturing. TimesLIVE reported that a regional court in KwaZulu-Natal sentenced a man to an effective 55 years' imprisonment for killing a white rhino. No headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-12-gauteng-q2-2026-27-crime-statistics",
+          "kind": "official",
+          "title": "Gauteng presents second-quarter crime statistics: murders and sexual offences down, attempted murder and kidnapping up",
+          "place": "Gauteng",
+          "summary": "The official SAPS account, posted on 11 December 2026, said the Gauteng Provincial Head for Crime Registrar presented an overview of the province's crime climate for the second quarter of the 2026/2027 financial year. The Citizen reported on 11 December 2026 that the Gauteng police commissioner presented the statistics, covering July to September 2026, to the Gauteng legislature's Portfolio Committee on Community Safety: 94 496 serious crimes were reported, compared with 96 477 in the same period in 2025 (a 2.1% decrease in 17 serious crime categories); 1 418 murders, compared with 1 443 (down 1.7%); attempted murders up from 1 876 to 1 945 (up 3.7%); kidnapping up 2.3%; sexual offences down 13.8%, from 2 594 to 2 235; and rape down 14.3%, from 2 062 to 1 767. These are crimes reported to and counted by police, not all crime that happened.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131311458495443356"
+            },
+            {
+              "title": "The Citizen",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/gauteng-crime-drops-but-kidnappings-and-attempted-murders-rise/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-hawks-seize-162-firearms-at-denel",
+          "kind": "official",
+          "title": "Hawks seize 162 firearms at Denel in investigation into alleged unlicensed manufacturing",
+          "place": "Gauteng",
+          "summary": "The official SAPS account, posted on 11 December 2026, said a multidisciplinary team led by the Hawks' National Priority Violent Crime team confiscated 162 firearms during a two-day operation at Denel on 09 and 10 December 2026. SAPS said the operation stems from an ongoing investigation into allegations that Denel Land Systems and Denel (Pty) Ltd have been manufacturing firearms without a valid licence since 2023, that the firearms were seized for contraventions of the Firearms Control Act and sent for ballistic analysis, and that no arrests have been made yet. The allegations are what is alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131339633371820038"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-12-kzn-rhino-poacher-sentenced-55-years",
+          "kind": "news",
+          "title": "Man sentenced to an effective 55 years for killing a white rhino on a KwaZulu-Natal farm",
+          "place": "Vryheid, KwaZulu-Natal",
+          "summary": "TimesLIVE reported on 11 December 2026 that the Vryheid regional court sentenced a 27-year-old man to an effective 55 years' imprisonment after he pleaded guilty to charges relating to the killing of a white rhino, the removal and possession of its horn, and firearm-related offences. According to the NPA spokesperson quoted by TimesLIVE, he and his co-accused went to a farm in northern KwaZulu-Natal in the early hours of 25 July 2025, held two guards at gunpoint, shot a rhino cow and cut off the main horn; they were arrested later that day, with the rifle and horn found in their vehicle. He was also declared unfit to possess a firearm. The convicted man is named by the outlet; he is not named here.",
+          "label": "Proven",
+          "sources": [
+            {
+              "title": "TimesLIVE",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-11-poacher-jailed-for-55-years-for-killing-rhino-on-kzn-farm/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "compiled_sast": "about 06:00 SAST",
       "summary": "KwaZulu-Natal police released the province's crime statistics for the second quarter of 2026/27: 1,090 murders, 99 fewer than a year earlier, while rape cases rose by 2.9%. Police said a suspect linked to a jewellery store robbery at a shopping mall in Durban was fatally wounded and two were arrested in a shootout after two police officers were injured. The Citizen reported that the Mthatha High Court sentenced two men to life imprisonment for the 2020 murder of a police Tactical Response Team member during a cash-in-transit robbery. No headline national quarterly figure changed.",
