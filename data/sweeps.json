@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-13",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "KwaZulu-Natal police said courts handed down a life sentence and two 15-year sentences in two separate murder cases investigated by provincial taxi-violence and murder-and-robbery detectives. Police said 36 firearms were seized from a security company in a compliance investigation that followed the arrest of the company's owner for allegedly offering money to the investigating officer. Limpopo police said three suspects arrested for illegal hunting and possession of game meat were remanded in custody. No headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-13-kzn-two-murder-cases-sentenced",
+          "kind": "official",
+          "title": "Life sentence and two 15-year sentences in two separate KwaZulu-Natal murder cases",
+          "place": "KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 12 December 2026, said two separate murder cases resulted in lengthy prison sentences on Friday, 11 December 2026, following investigations by the KwaZulu-Natal Provincial Taxi Violence Unit and the Provincial Murder and Robbery Unit. In the first case, SAPS said a taxi driver was shot and killed in April 2023, allegedly by a man hired by one faction of a family feuding over a fleet of taxis; the man was convicted of murder in the Esikhaleni Regional Court and sentenced to life imprisonment. In the second case, SAPS said a Passenger Rail Agency of South Africa (PRASA) employee was shot and killed in January 2025 while driving his vehicle; two brothers who, SAPS said, had allegedly received payment for the killing confessed to murder and money laundering and were each sentenced to 15 years' imprisonment for murder and an additional five years for money laundering. Two other suspects are still at large. The people named in the post are not named here, and the suburbs are not carried.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131698772514054475"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-13-36-firearms-seized-from-security-company",
+          "kind": "official",
+          "title": "36 firearms seized from a security company in a compliance investigation",
+          "place": "KwaZulu-Natal",
+          "summary": "The official SAPS account, posted on 12 December 2026, said police obtained cyber search and seizure warrants against two security companies at the Durban and Pinetown Magistrate's Courts, and that executing the warrants resulted in the seizure of 36 firearms from one of the companies. SAPS said the operation follows the court appearance of a security company owner who was arrested on Wednesday, 10 December 2026, for allegedly offering money to the investigating officer in an attempt to persuade the officer to discontinue investigations into his company. The firearms will form part of compliance investigations by the National Organised Crime Task Team into the two companies' operations in KwaZulu-Natal and the Western Cape. The allegations are what is alleged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131682186050838974"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-13-limpopo-illegal-hunting-case-remand",
+          "kind": "official",
+          "title": "Three suspects arrested for illegal hunting and possession of game meat remanded in custody",
+          "place": "Musina, Limpopo",
+          "summary": "The official SAPS account, posted on 12 December 2026, said three suspects arrested for illegal hunting and possession of game meat in the Vhembe District appeared before the Musina Magistrate's Court on Thursday, 10 December 2026, and were remanded in custody until 21 December 2026 for further investigation. SAPS said the suspects were arrested on Tuesday, 08 December 2026, during an intelligence-driven joint operation, and that game meat with a total estimated value of R21 000, as well as clothing, an eland skin and one foot, was recovered. The suspects are named by SAPS; they are not named here.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2131629934409904255"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Gauteng police presented the province's crime statistics for the second quarter of 2026/27 to the provincial legislature: 1,418 murders, 1.7% fewer than a year earlier, and sexual offences down 13.8%, while attempted murder rose 3.7% and kidnapping 2.3%. The Hawks said they seized 162 firearms in an investigation into alleged unlicensed firearm manufacturing. TimesLIVE reported that a regional court in KwaZulu-Natal sentenced a man to an effective 55 years' imprisonment for killing a white rhino. No headline national quarterly figure changed.",
