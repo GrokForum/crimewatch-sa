@@ -3,6 +3,76 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-14",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Western Cape police said provincial detectives are pursuing gunmen after three men were killed and another wounded in a shooting in Khayelitsha on Sunday morning. Police said five suspects were arrested in connection with a series of hijackings and kidnappings in Gauteng and Mpumalanga in which motorists were allegedly lured, overpowered and strangled. The Hawks said two suspects were detained for questioning within hours of a cash-in-transit robbery at a mall in Acornhoek, and have not yet been formally charged. No headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-14-khayelitsha-triple-murder-shooting",
+          "kind": "official",
+          "title": "Provincial detectives pursue gunmen after a triple murder and attempted murder in Khayelitsha",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "The official SAPS account, posted on 13 December 2026, said Provincial Serious and Violent Crime detectives are pursuing leads in connection with a triple murder and attempted murder following a shooting incident in Khayelitsha on Sunday, 13 December 2026, at approximately 08:44. SAPS said police discovered the bodies of two males on the back seat of a vehicle, and a third male who had sustained multiple gunshot wounds was declared deceased at the scene; another male had sustained gunshot wounds and was taken to a nearby medical facility. SAPS said the motive for the shooting remains unknown and forms part of the ongoing police investigation. The street and informal settlement named in the post are not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132112302115533108"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-14-gauteng-mpumalanga-hijacking-kidnapping-arrests",
+          "kind": "official",
+          "title": "Five suspects arrested for a series of hijackings, kidnappings and a murder in Gauteng and Mpumalanga",
+          "place": "Gauteng and Mpumalanga",
+          "summary": "The official SAPS account, posted on 13 December 2026, said five suspects were arrested on 11 December 2026 following a multidisciplinary intelligence-driven operation by Vosloorus and Delmas SAPS members in connection with a series of hijackings and kidnappings reported in Gauteng and Mpumalanga. SAPS said the suspects allegedly lure motorists by pretending to be seeking lifts along highways and main roads, then allegedly overpower and strangle them before abandoning them in bushes while withdrawing money from their bank accounts. SAPS said a hijacked vehicle, a signal-jamming device and ammunition were recovered, that the suspects face charges including possession of a hijacked motor vehicle, theft and murder, and that they were expected to appear in different courts on Monday, 14 December 2026, for bail proceedings. The charges are what police charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132119497230225864"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-14-acornhoek-cash-in-transit-robbery-suspects-detained",
+          "kind": "official",
+          "title": "Two suspects detained for questioning hours after a cash-in-transit robbery at an Acornhoek mall",
+          "place": "Acornhoek, Mpumalanga",
+          "summary": "The official SAPS account, posting for the Hawks on 13 December 2026, said two suspects, aged 28 and 31, were detained for questioning within hours of a cash-in-transit robbery at a mall in Acornhoek on Saturday, 12 December 2026. SAPS said that at approximately 09:58 three suspects allegedly confronted a cash collection official shortly after the official collected money from a business inside the mall, and an accomplice reportedly threatened a security official with a firearm. SAPS said a vehicle believed to have been used as a getaway vehicle, a pellet gun, a torn moneybag and a portion of the stolen cash were recovered. The Hawks emphasised that the two suspects have not yet been formally charged; investigations continue to trace the outstanding money and the remaining suspect.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (Hawks)",
+              "url": "https://x.com/SAPoliceService/status/2132175506552274953"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "compiled_sast": "about 06:00 SAST",
       "summary": "KwaZulu-Natal police said courts handed down a life sentence and two 15-year sentences in two separate murder cases investigated by provincial taxi-violence and murder-and-robbery detectives. Police said 36 firearms were seized from a security company in a compliance investigation that followed the arrest of the company's owner for allegedly offering money to the investigating officer. Limpopo police said three suspects arrested for illegal hunting and possession of game meat were remanded in custody. No headline national quarterly figure changed.",
