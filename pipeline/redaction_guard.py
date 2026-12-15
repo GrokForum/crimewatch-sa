@@ -1,8 +1,9 @@
 """Redaction guard for wording we write (RFC-012 privacy rule).
 
-The owner's 30 November and 2 December 2026 rule: names and general locations
-already published by a cited outlet may be used, including people accused,
-arrested or granted bail, with the source link and a fact label. Incidental
+The owner's 30 November and 2 December 2026 rule, as amended by the owner on
+10 December 2026: names and general locations already published by a cited
+outlet may be used, with the source link and a fact label; people accused,
+arrested or granted bail are shown only by initials or a description. Incidental
 private people stay redacted: children, home addresses and family members,
 including where a cited outlet named them. Organised-crime figures are not
 named.

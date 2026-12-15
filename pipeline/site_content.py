@@ -4,10 +4,13 @@ Every figure row carries a fact label from the MediaWatch SA methodology and at
 least one source id from SOURCES. The site builder refuses to build if a label
 is not one of the five, a source id is unknown, or a row has no source.
 
-Content rules (owner rule of 30 November and 2 December 2026): the site reports
-on reporting already in the public domain. Names and general locations already
-published by a cited outlet may be used, including people accused, arrested or
-granted bail, with the source link and a fact label. Children, home addresses
+Content rules (owner rules of 30 November and 2 December 2026, as amended by the
+owner on 10 December 2026): the site reports on reporting already in the public
+domain. Names and general locations already published by a cited outlet may be
+used, with the source link and a fact label. People accused, arrested or granted
+bail are shown only by initials or a description; convicted people and dead
+adults may be named, but child victims, including children who died, are never
+named. Children, home addresses
 and family members stay redacted. Organised-crime figures are not named.
 Public officials appear in their public role and public record. No
 incident-level farm-attack lists. Maps and tables go no finer than a police
@@ -116,7 +119,7 @@ METHOD_RULES = [
 ]
 
 METHOD_POPIA = [
-    "This site reports on reporting already in the public domain. Names and general locations already published by a cited outlet may be used, including people accused, arrested or granted bail, always with the source link and one of the five fact labels. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt.",
+    "This site reports on reporting already in the public domain. Names and general locations already published by a cited outlet may be used, always with the source link and one of the five fact labels. People who are accused, arrested or granted bail are shown only by initials or a description, for example “a man, 34”, and never by full name. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Places are given only at town or police-station level. Source links are always kept; where a source address itself names someone, only our link text is masked and the link stays.",
     "Incidental private people stay redacted: children, home addresses and family members, including where a cited outlet named them. Where it helps, a private person is described without a name, for example “a farmer and his wife”.",
     "No identity numbers, phone numbers, email addresses or photographs of private people.",
     "We may link to an external site that itself exposes personal information. The exposure is theirs; we report, redact where this rule requires, and reference.",
@@ -149,5 +152,5 @@ GAPS_OPEN = [
 # /method/ freshness (RFC-012). Update both in the same reviewed change as any
 # edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
 # set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
-METHOD_LAST_REVIEWED = "2026-12-03"
-METHOD_FINGERPRINT = "463166e25fb267247b3ae7586bc1d323712d07e9b80ba43044a8e114831b3157"
+METHOD_LAST_REVIEWED = "2026-12-15"
+METHOD_FINGERPRINT = "216f5b585d8a6194752096f6b5f2148c11a29798e5727b8749773bf58bb8dd6b"
