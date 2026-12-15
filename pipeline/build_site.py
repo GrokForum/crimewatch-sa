@@ -15,7 +15,16 @@ any other host is refused. The opt-in is never set in CI. Nothing here deploys
 or publishes. Non-daily pages carry page-level freshness stamps from
 data/high_profile.json, data/media_gap.json, the method record in
 site_content.py and the quarterly SAPS check in data/manifest.json (RFC-012;
-see fresh_pages.py). The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
+see fresh_pages.py). Privacy rule for the wording and link text built here (owner
+rules of 30 November, 2 December and 10 December 2026; RFC-021): everyone who is
+accused, arrested or granted bail, politicians, officials and police officers
+included, is shown only by initials or a description; convicted people may be
+named unless that could identify a child victim; child victims, including
+children who died, are never named; places stay at town or police-station level.
+Source links are always kept; where a source address or headline names a private
+person, an accused person, a child or a child who died, the link text is the
+outlet and a date only (sweeps.source_link_text). The rule is applied through
+editorial review and automated privacy checks. The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
 """
 import csv
 import hashlib
@@ -492,14 +501,14 @@ def method_page(indexable=False):
 
 
 
-def _sweep_item_html(item: dict) -> str:
+def _sweep_item_html(item: dict, edition_date: str) -> str:
     handles = item.get("handles") or []
     handle_bits = ", ".join(e(h.get("display") or f"@{h['handle']}") for h in handles)
     handle_p = f'<p class="sweep-handles">Handles: {handle_bits}</p>' if handle_bits else ""
     place = f'<p class="note">{e(item["place"])}</p>' if item.get("place") else ""
     lab = label_tag(item["label"]) if item.get("label") else ""
     sources = "".join(
-        f'<li><a href="{e(s["url"])}" rel="noopener noreferrer">{e(s["title"])}</a></li>'
+        f'<li><a href="{e(s["url"])}" rel="noopener noreferrer">{e(sweeps.source_link_text(item, s, edition_date))}</a></li>'
         for s in item["sources"]
     )
     return (
@@ -512,7 +521,7 @@ def _sweep_item_html(item: dict) -> str:
 
 
 def _sweep_day_html(day: dict) -> str:
-    items = "".join(_sweep_item_html(item) for item in day["items"])
+    items = "".join(_sweep_item_html(item, day["date"]) for item in day["items"])
     if not day["items"]:
         items = '<p class="note">No cited items in this edition.</p>'
     compiled = f' ({e(day["compiled_sast"])})' if day.get("compiled_sast") else ""
@@ -528,7 +537,7 @@ def daily_sweeps_page(catalog, indexable=False):
     body = f"""<h1>Daily sweeps</h1>
 <p class="lede">Official, media and civil-society items from each CrimeWatch daily sweep, with a fetched source on every fact. Pick a day, or search by a public official, police or media handle.</p>
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
-<p>On this page, names and general locations already published by a cited outlet may be used, with the source link and one of the five fact labels: Proven, Established, Alleged, Disputed and Not established. People who are accused, arrested or granted bail are shown only by initials or a description, for example “a man, 34”, and never by full name. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Children, home addresses and family members stay redacted, and organised-crime figures are not named; a private person may also be described without a name, for example “a farmer and his wife”. Places are given only at town or police-station level. Public figures, officials, police and media accounts can be named. Source links are always kept; where a source address itself names someone, only our link text is masked and the link stays. We may link to an external page that itself names someone; that exposure is the publisher’s. We report, redact where the rule requires, and reference.</p>
+<p>On this page, names and general locations already published by a cited outlet may be used, with the source link and one of the five fact labels: Proven, Established, Alleged, Disputed and Not established, subject to the rules that follow. Everyone who is accused, arrested or granted bail, including politicians, officials and police officers, is shown only by initials or a description, for example “a man, 34”, and never by full name. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Children, home addresses and family members stay redacted, and organised-crime figures are not named; a private person may also be described without a name, for example “a farmer and his wife”. Places are given only at town or police-station level. Public figures, officials, police and media accounts can be named unless accused. Source links are always kept and never dropped. Where a source address or headline names a private person, an accused person, a child or a child who has died, our link text is the outlet and a date only, and the link itself stays. We may link to an external page that itself names someone; that exposure is the publisher’s. These rules are applied through editorial review and automated privacy checks. We report, redact where the rule requires, and reference.</p>
 <div class="sweep-tools">
 <div class="field"><label for="sweep-day">Day</label>
 <select id="sweep-day"></select></div>

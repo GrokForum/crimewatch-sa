@@ -4,11 +4,22 @@ Fail closed: a missing file, a schema error, a fact without a reference, a
 private or unpublished handle named on our page, wording that names a child,
 a home address, a family member or an organised-crime figure (RFC-012), or a
 disclaimer typo stops the site build.
+
+Privacy rule for wording and link text (owner rules of 30 November, 2 December
+and 10 December 2026; RFC-021): everyone who is accused, arrested or granted
+bail, politicians, officials and police officers included, is shown only by
+initials or a description. Convicted people may be named unless that could
+identify a child victim. Child victims, including children who died, are never
+named. Source links are always kept and never dropped; where a source address or
+headline names a private person, an accused person, a child or a child who
+died, our link text is the outlet and a date only (source_link_text). This is
+applied through editorial review and automated privacy checks.
 """
 from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -410,6 +421,68 @@ def citation_urls(catalog: dict) -> set[str]:
     return urls
 
 
+# --------------------------------------------------------------- link text
+# RFC-021: a source link is always kept. When the item is about a private
+# person, an accused person, a child or someone who died, our link text is the
+# outlet and a date only, never a headline or a name from the source address.
+_URL_DATE_RES = (
+    re.compile(r"(?<!\d)(20\d{2})[-/](\d{1,2})[-/](\d{1,2})(?!\d)"),
+    re.compile(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)"),
+)
+_PLAIN_OUTLET_RE = re.compile(r"^(?!.*\b\d{4}\b)[^,:;?!\"“”]{1,48}$")
+
+
+def _long_date(d: date) -> str:
+    return f"{d.day} {d.strftime('%B')} {d.year}"
+
+
+def _url_date(url: str) -> date | None:
+    for rx in _URL_DATE_RES:
+        for m in rx.finditer(url or ""):
+            try:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                continue
+    return None
+
+
+def _outlet_name(src: dict) -> str:
+    """The outlet only: the source title when it is a plain outlet name, the
+    part of it before the first comma when that is short, otherwise the host."""
+    title = (src.get("title") or "").strip()
+    head = title.split(",", 1)[0].strip()
+    for cand in (title, head):
+        if cand and _PLAIN_OUTLET_RE.match(cand) and len(cand.split()) <= 5:
+            return cand
+    host = (urlparse(src.get("url") or "").hostname or "source").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def masks_link_text(item: dict) -> bool:
+    """True when the item is about a private person, an accused person, a child
+    or someone who died. Deliberately the same broad wording test as the place
+    guard: a wrongly masked link costs a reader nothing; an unmasked one can
+    expose a person through a source address or headline."""
+    text = " ".join(str(item.get(k) or "") for k in ("title", "place", "summary"))
+    return bool(place_guard.PERSON_RE.search(text))
+
+
+def source_link_text(item: dict, src: dict, edition_date: str) -> str:
+    """Link text for one source. The link itself is never dropped or changed."""
+    title = src.get("title") or ""
+    if not masks_link_text(item):
+        return title
+    when = _url_date(src.get("url") or "")
+    if when is not None:
+        stamp = _long_date(when)
+    else:
+        try:
+            stamp = _long_date(date.fromisoformat(edition_date)) + " edition"
+        except (TypeError, ValueError):
+            stamp = "date not stated"
+    return f"{_outlet_name(src)}, {stamp}"
+
+
 def payload(catalog: dict) -> dict:
     """Strip nothing of substance; return the public, deterministic object."""
     days = []
@@ -432,7 +505,7 @@ def payload(catalog: dict) -> dict:
                     for h in (item.get("handles") or [])
                 ],
                 "sources": [
-                    {"title": s["title"], "url": s["url"]}
+                    {"title": source_link_text(item, s, day["date"]), "url": s["url"]}
                     for s in item["sources"]
                 ],
             })

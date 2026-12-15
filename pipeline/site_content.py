@@ -5,16 +5,24 @@ least one source id from SOURCES. The site builder refuses to build if a label
 is not one of the five, a source id is unknown, or a row has no source.
 
 Content rules (owner rules of 30 November and 2 December 2026, as amended by the
-owner on 10 December 2026): the site reports on reporting already in the public
-domain. Names and general locations already published by a cited outlet may be
-used, with the source link and a fact label. People accused, arrested or granted
-bail are shown only by initials or a description; convicted people and dead
-adults may be named, but child victims, including children who died, are never
-named. Children, home addresses
-and family members stay redacted. Organised-crime figures are not named.
-Public officials appear in their public role and public record. No
-incident-level farm-attack lists. Maps and tables go no finer than a police
-station.
+owner on 10 December 2026 and 15 December 2026; RFC-021): the site reports on
+reporting already in the public domain. Names and general locations already
+published by a cited outlet may be used, with the source link and a fact label,
+subject to the following.
+- Everyone who is accused, arrested or granted bail is shown only by initials or
+  a description (for example "a man, 34"). That includes politicians, officials
+  and police officers: public figures, officials, police and media accounts can
+  be named unless accused. A charge, an arrest or bail is not proof of guilt.
+- Convicted people may be named, unless that could identify a child victim.
+- Adults who have died may be named. Child victims, including children who died,
+  are never named and their school is never given; only the article is linked.
+- Children, home addresses and family members stay redacted. Organised-crime
+  figures are not named. No incident-level farm-attack lists. Places go no finer
+  than a town or police station.
+- Source links are always kept and never dropped. Where a source address or
+  headline names a private person, an accused person, a child or a child who
+  died, our link text is the outlet and a date only.
+- The rule is applied through editorial review and automated privacy checks.
 
 The /method/ page carries METHOD_LAST_REVIEWED. METHOD_FINGERPRINT is the
 sha256 that pipeline/fresh_pages.py computes over that date, the labels, the
@@ -119,16 +127,16 @@ METHOD_RULES = [
 ]
 
 METHOD_POPIA = [
-    "This site reports on reporting already in the public domain. Names and general locations already published by a cited outlet may be used, always with the source link and one of the five fact labels. People who are accused, arrested or granted bail are shown only by initials or a description, for example “a man, 34”, and never by full name. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Places are given only at town or police-station level. Source links are always kept; where a source address itself names someone, only our link text is masked and the link stays.",
+    "This site reports on reporting already in the public domain. Names and general locations already published by a cited outlet may be used, always with the source link and one of the five fact labels, subject to the rules that follow. Everyone who is accused, arrested or granted bail, including politicians, officials and police officers, is shown only by initials or a description, for example “a man, 34”, and never by full name. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Places are given only at town or police-station level. Source links are always kept and never dropped. Where a source address or headline names a private person, an accused person, a child or a child who has died, our link text is the outlet and a date only, and the link itself stays. These rules are applied through editorial review and automated privacy checks.",
     "Incidental private people stay redacted: children, home addresses and family members, including where a cited outlet named them. Where it helps, a private person is described without a name, for example “a farmer and his wife”.",
     "No identity numbers, phone numbers, email addresses or photographs of private people.",
     "We may link to an external site that itself exposes personal information. The exposure is theirs; we report, redact where this rule requires, and reference.",
     "Every fact has a reference.",
     "We are not responsible for anything published by anyone else, including personal information.",
-    "Public figures, officials, police and media accounts can be named.",
+    "Public figures, officials, police and media accounts can be named unless accused, arrested or granted bail; if they are, they are shown by initials or a description like anyone else.",
     "Maps and tables go no finer than a police station: province, police district and station only, never a street, farm or victim location.",
     "Incident-level farm-attack lists are not published here; the site uses official counts and civil-society register totals only.",
-    "Public officials appear in their public role and public record.",
+    "Public officials appear in their public role and public record, but an official who is accused, arrested or granted bail is shown only by initials or a description.",
     "The focus is on victims and reducing their number. Organised-crime figures are not named.",
     "This rule applies the same way on the daily sweeps, high-profile and media-vs-official pages. A change that names a private person is not merged without independent privacy review.",
     "A privacy request can be sent to privacy@grokforum.site.",
@@ -153,4 +161,4 @@ GAPS_OPEN = [
 # edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
 # set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
 METHOD_LAST_REVIEWED = "2026-12-15"
-METHOD_FINGERPRINT = "216f5b585d8a6194752096f6b5f2148c11a29798e5727b8749773bf58bb8dd6b"
+METHOD_FINGERPRINT = "6db6ff5b6ebc34687952d54d8fde0a46ab79ac540872e8096f74e62190a14e81"

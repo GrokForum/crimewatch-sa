@@ -527,7 +527,7 @@ def test_method_and_daily_pages_state_journalism_rule(site):
     assert "including people accused, arrested or granted bail" not in daily
     assert "shown only by initials or a description" in daily
     assert "Children, home addresses and family members stay redacted" in daily
-    assert "only our link text is masked and the link stays" in daily
+    assert "our link text is the outlet and a date only" in daily
 
 
 # ------------------------------------------------------------ redaction guard
