@@ -5,7 +5,7 @@
     {
       "date": "2026-12-15",
       "compiled_sast": "about 06:00 SAST",
-      "summary": "Western Cape police said four people were killed and a fifth wounded in a second Khayelitsha shooting on Sunday evening. Limpopo police said four suspects were arrested and firearms recovered after a farm attack and house burglary in the Tom Burke policing area on 5 December. Police in Gauteng said three of their own members were arrested for alleged corruption, extortion and defeating the ends of justice. Mpumalanga police welcomed a life sentence for the rape of a child in Mayflower, and Northern Cape police arrested two men for illegal hunting after three kudu carcasses were found near Lime Acres. No headline national quarterly figure changed.",
+      "summary": "Western Cape police said four people were killed and a fifth wounded in a second Khayelitsha shooting on Sunday evening. Limpopo police said four suspects were arrested and firearms recovered after a farm attack and house burglary in Limpopo on 5 December. Police in Gauteng said three of their own members were arrested for alleged corruption, extortion and defeating the ends of justice. Mpumalanga police welcomed a life sentence for the rape of a child in Mayflower, and Northern Cape police arrested two men for illegal hunting after three kudu carcasses were found near Lime Acres. No headline national quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-15-khayelitsha-second-shooting-four-killed",
@@ -29,11 +29,11 @@
           ]
         },
         {
-          "id": "2026-12-15-tom-burke-farm-attack-arrests",
+          "id": "2026-12-15-limpopo-farm-attack-arrests-firearms-recovered",
           "kind": "official",
-          "title": "Four suspects arrested and firearms recovered after a farm attack in the Tom Burke policing area",
-          "place": "Tom Burke policing area, Limpopo",
-          "summary": "The official SAPS account, posted on 14 December 2026, said four male suspects were arrested and firearms, ammunition and stolen property recovered in an intelligence-led operation linked to a farm attack and house burglary on 5 December 2026 in the Tom Burke policing area, in which several firearms and ammunition were stolen. SAPS said the operation was conducted in the early hours of Monday, 14 December 2026, by provincial units and Tom Burke detectives together with a private security partner. SAPS said two of the suspects were found in possession of three rifles and a large quantity of ammunition and face charges of possession of unlicensed firearms and ammunition, that a vehicle used in the robbery and a stolen television were recovered, and that one suspect was found with a gunshot wound and is in hospital under police guard. SAPS said the suspects were expected to appear in the Seshego and Polokwane magistrates' courts on Tuesday, 15 December 2026. The charges are what police charged, not what has been proven.",
+          "title": "Four suspects arrested and firearms recovered after a farm attack in Limpopo",
+          "place": "Limpopo",
+          "summary": "The official SAPS account, posted on 14 December 2026, said four male suspects were arrested and firearms, ammunition and stolen property recovered in an intelligence-led operation linked to a farm attack and house burglary on 5 December 2026, in which several firearms and ammunition were stolen. SAPS said the operation was conducted in the early hours of Monday, 14 December 2026, by provincial units and local detectives together with a private security partner. SAPS said two of the suspects were found in possession of three rifles and a large quantity of ammunition and face charges of possession of unlicensed firearms and ammunition, that a vehicle used in the robbery and a stolen television were recovered, and that one suspect was found with a gunshot wound and is in hospital under police guard. SAPS said the suspects were expected to appear in the Seshego and Polokwane magistrates' courts on Tuesday, 15 December 2026. The charges are what police charged, not what has been proven. The policing area and the places of arrest named in the post are not carried.",
           "label": "Alleged",
           "handles": [
             {
@@ -75,7 +75,7 @@
           "kind": "official",
           "title": "Life imprisonment for the rape of a child in Mayflower",
           "place": "Mayflower, Mpumalanga",
-          "summary": "The official SAPS account, posted on 14 December 2026, said the Elukwatini Regional Court sentenced a 53-year-old man to life imprisonment on Thursday, 10 December 2026, following his conviction for the rape of a child. SAPS said the offence occurred on 3 December 2022 in Mayflower, in the Gert Sibande District, was reported to police on 4 December 2022, and was investigated by the Elukwatini Family Violence, Child Protection and Sexual Offences Unit. The child is not identified.",
+          "summary": "The official SAPS account, posted on 14 December 2026, said the Elukwatini Regional Court sentenced a 53-year-old man to life imprisonment on Thursday, 10 December 2026, following his conviction for the rape of a child. SAPS said the offence occurred on 3 December 2022 in Mayflower, in the Gert Sibande District, was reported to police on 4 December 2022, and was investigated by a specialised police unit for family violence, child protection and sexual offences. The child is not identified.",
           "label": "Proven",
           "handles": [
             {
