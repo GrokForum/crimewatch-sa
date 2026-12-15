@@ -109,7 +109,7 @@ def test_daily_sweeps_page_has_controls_and_disclaimer(site):
     assert 'aria-live="polite"' in html
     assert DISCLAIMER in html
     assert "a farmer and his wife" in html
-    assert "Public figures, officials, police and media accounts can be named" in html
+    assert "Public figures such as politicians and officials, and official police and media accounts, can be named in their public role." in html
     assert "DRAFT" in html
     assert "noindex" in html
     assert "default-src 'none'" in html
@@ -147,7 +147,7 @@ def test_method_page_states_t704u_rule(site):
     text = (site / "method" / "index.html").read_text()
     assert "a farmer and his wife" in text
     assert DISCLAIMER in text
-    assert "Public figures, officials, police and media accounts can be named" in text
+    assert "Public figures such as politicians and officials, and official police and media accounts, can be named in their public role." in text
     assert "Every fact has a reference" in text
 
 

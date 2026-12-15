@@ -15,7 +15,22 @@ any other host is refused. The opt-in is never set in CI. Nothing here deploys
 or publishes. Non-daily pages carry page-level freshness stamps from
 data/high_profile.json, data/media_gap.json, the method record in
 site_content.py and the quarterly SAPS check in data/manifest.json (RFC-012;
-see fresh_pages.py). The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
+see fresh_pages.py). Privacy rule for the wording and link text built here (owner
+rules of 30 November, 2 December and 10 December 2026, and the owner's decision
+of 15 December 2026 to keep the 10 December public-figure exemption; RFC-021):
+everyone who is accused, arrested or granted bail is shown only by initials or a
+description, unless they are a public figure such as a politician or an
+official; copied source headlines that name an accused politician or official
+stay as published, while junior police officers are not public figures and stay
+initials or description only. Public figures such as politicians and officials,
+and official police and media accounts, can be named in their public role.
+Convicted people may be named unless that could identify a child victim; child
+victims, including children who died, are never named; places stay at town or
+police-station level. Source links are always kept; where an item is about a
+private person, an accused person, a child or a child who died, the link text
+is the outlet and a date only (sweeps.source_link_text). The rules are applied
+through editorial review and independent privacy review, with automated checks
+for children's details, addresses, family members and places. The daily register flag (CW_DAILY_REGISTER) defaults to off. A flag-on build, or a public /daily/ build, is refused unless answers (a) and (b) and a public-page GO are all recorded in pipeline/daily_preconditions.json.
 """
 import csv
 import hashlib
@@ -469,6 +484,7 @@ def media_gap_page(mg, indexable=False):
 def method_page(indexable=False):
     rules = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_RULES)
     popia = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_POPIA)
+    privacy_rules = "".join(f"<li>{e(r)}</li>" for r in C.PRIVACY_RULES)
     checks = "".join(f"<p>{e(r)}</p>" for r in C.CHECKS_TEXT)
     gaps = "".join(f"<li>{e(r)}</li>" for r in C.GAPS_OPEN)
     labels = "".join(f"<li>{label_tag(l)}</li>" for l in C.LABELS)
@@ -481,6 +497,7 @@ def method_page(indexable=False):
 <h2>Rules</h2><ol>{rules}</ol>
 <h2>Fact labels</h2><ul class="labels">{labels}</ul>
 <h2>Privacy</h2><ul>{popia}</ul>
+<h2>Privacy rules</h2><ol>{privacy_rules}</ol>
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
 <h2>How this site treats visitors</h2>
@@ -492,14 +509,14 @@ def method_page(indexable=False):
 
 
 
-def _sweep_item_html(item: dict) -> str:
+def _sweep_item_html(item: dict, edition_date: str) -> str:
     handles = item.get("handles") or []
     handle_bits = ", ".join(e(h.get("display") or f"@{h['handle']}") for h in handles)
     handle_p = f'<p class="sweep-handles">Handles: {handle_bits}</p>' if handle_bits else ""
     place = f'<p class="note">{e(item["place"])}</p>' if item.get("place") else ""
     lab = label_tag(item["label"]) if item.get("label") else ""
     sources = "".join(
-        f'<li><a href="{e(s["url"])}" rel="noopener noreferrer">{e(s["title"])}</a></li>'
+        f'<li><a href="{e(s["url"])}" rel="noopener noreferrer">{e(sweeps.source_link_text(item, s, edition_date))}</a></li>'
         for s in item["sources"]
     )
     return (
@@ -512,7 +529,7 @@ def _sweep_item_html(item: dict) -> str:
 
 
 def _sweep_day_html(day: dict) -> str:
-    items = "".join(_sweep_item_html(item) for item in day["items"])
+    items = "".join(_sweep_item_html(item, day["date"]) for item in day["items"])
     if not day["items"]:
         items = '<p class="note">No cited items in this edition.</p>'
     compiled = f' ({e(day["compiled_sast"])})' if day.get("compiled_sast") else ""
@@ -528,7 +545,7 @@ def daily_sweeps_page(catalog, indexable=False):
     body = f"""<h1>Daily sweeps</h1>
 <p class="lede">Official, media and civil-society items from each CrimeWatch daily sweep, with a fetched source on every fact. Pick a day, or search by a public official, police or media handle.</p>
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
-<p>On this page, names and general locations already published by a cited outlet may be used, including people accused, arrested or granted bail, with the source link and a fact label. Children, home addresses and family members stay redacted, and organised-crime figures are not named; a private person may also be described without a name, for example “a farmer and his wife”. Public figures, officials, police and media accounts can be named. We may link to an external page that itself names someone; that exposure is the publisher’s. We report, redact where the rule requires, and reference.</p>
+<p>On this page, names and general locations already published by a cited outlet may be used, with the source link and one of the five fact labels: Proven, Established, Alleged, Disputed and Not established, subject to the rules that follow. Everyone who is accused, arrested or granted bail is shown only by initials or a description, for example "a man, 34", and never by full name, unless they are a public figure such as a politician or an official; copied source headlines that name an accused politician or official stay as published, while junior police officers are not public figures and stay initials or description only. A charge, an arrest or bail is what was alleged or ordered, not proof of guilt. People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named. Child victims, including children who have died, are never named and their school is never given; we only link the article. Children, home addresses and family members stay redacted, and organised-crime figures are not named; a private person may also be described without a name, for example “a farmer and his wife”. Places are given only at town or police-station level. Public figures such as politicians and officials, and official police and media accounts, can be named in their public role. Source links are always kept and never dropped. Where an item is about a private person, an accused person, a child or a child who has died, our link text is the outlet and a date only, and the link itself stays. We may link to an external page that itself names someone; that exposure is the publisher’s. These rules are applied through editorial review and independent privacy review, with automated checks for children's details, addresses, family members and places. We report, redact where the rule requires, and reference.</p>
 <div class="sweep-tools">
 <div class="field"><label for="sweep-day">Day</label>
 <select id="sweep-day"></select></div>
