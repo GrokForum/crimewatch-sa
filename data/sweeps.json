@@ -3,6 +3,118 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-15",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Western Cape police said four people were killed and a fifth wounded in a second Khayelitsha shooting on Sunday evening. Limpopo police said four suspects were arrested and firearms recovered after a farm attack and house burglary in the Tom Burke policing area on 5 December. Police in Gauteng said three of their own members were arrested for alleged corruption, extortion and defeating the ends of justice. Mpumalanga police welcomed a life sentence for the rape of a child in Mayflower, and Northern Cape police arrested two men for illegal hunting after three kudu carcasses were found near Lime Acres. No headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-15-khayelitsha-second-shooting-four-killed",
+          "kind": "official",
+          "title": "Four killed and another wounded in a second Khayelitsha shooting",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "The official SAPS account, posted on 14 December 2026, said provincial serious violent crime unit detectives are pursuing leads after three young men and a woman were shot and killed in Khayelitsha on Sunday evening, 13 December 2026. SAPS said police were called out at approximately 19:30 and discovered four bodies with gunshot wounds; the deceased, whose identities are yet to be released, are believed to be in their twenties, and a fifth victim who was seriously wounded was taken to a medical facility. SAPS said police registered four counts of murder and an attempted murder, and that the motive is the subject of the police investigation. The informal settlement named in the post is not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132336083966775482"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-tom-burke-farm-attack-arrests",
+          "kind": "official",
+          "title": "Four suspects arrested and firearms recovered after a farm attack in the Tom Burke policing area",
+          "place": "Tom Burke policing area, Limpopo",
+          "summary": "The official SAPS account, posted on 14 December 2026, said four male suspects were arrested and firearms, ammunition and stolen property recovered in an intelligence-led operation linked to a farm attack and house burglary on 5 December 2026 in the Tom Burke policing area, in which several firearms and ammunition were stolen. SAPS said the operation was conducted in the early hours of Monday, 14 December 2026, by provincial units and Tom Burke detectives together with a private security partner. SAPS said two of the suspects were found in possession of three rifles and a large quantity of ammunition and face charges of possession of unlicensed firearms and ammunition, that a vehicle used in the robbery and a stolen television were recovered, and that one suspect was found with a gunshot wound and is in hospital under police guard. SAPS said the suspects were expected to appear in the Seshego and Polokwane magistrates' courts on Tuesday, 15 December 2026. The charges are what police charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132426191848022301"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-mamelodi-east-officers-corruption-arrests",
+          "kind": "official",
+          "title": "Three police members arrested for alleged corruption, extortion and defeating the ends of justice",
+          "place": "Mamelodi East, Gauteng",
+          "summary": "The official SAPS account, posted on 14 December 2026, said the Provincial Serious Violent Crime Investigation arrested three police members, a sergeant and two constables attached to the Crime Prevention Unit at Mamelodi East, on Monday, 14 December 2026. SAPS said it is alleged that on 23 November 2026 the members extorted money from a person found with a firearm stolen from a murder scene, in exchange for his release, and later allegedly framed another person by charging him with possession of that firearm; the matter against him was subsequently withdrawn. SAPS said warrants of arrest were authorised by the Director of Public Prosecutions, Pretoria, on 11 December 2026, and that the members were expected to appear in the Pretoria Magistrate's Court on Tuesday, 15 December 2026. The charges are what police charged, not what has been proven.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132436751096406279"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-mayflower-child-rape-life-sentence",
+          "kind": "official",
+          "title": "Life imprisonment for the rape of a child in Mayflower",
+          "place": "Mayflower, Mpumalanga",
+          "summary": "The official SAPS account, posted on 14 December 2026, said the Elukwatini Regional Court sentenced a 53-year-old man to life imprisonment on Thursday, 10 December 2026, following his conviction for the rape of a child. SAPS said the offence occurred on 3 December 2022 in Mayflower, in the Gert Sibande District, was reported to police on 4 December 2022, and was investigated by the Elukwatini Family Violence, Child Protection and Sexual Offences Unit. The child is not identified.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132528707302490287"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-lime-acres-kudu-illegal-hunting-arrests",
+          "kind": "official",
+          "title": "Two men arrested for illegal hunting after three kudu carcasses are recovered near Lime Acres",
+          "place": "Lime Acres, Northern Cape",
+          "summary": "The official SAPS account, posted on 14 December 2026, said two men were arrested for illegal hunting by Lime Acres SAPS on Sunday, 13 December 2026, at approximately 21:40, after local farmers stopped a suspicious bakkie and a kudu carcass with visible gunshot wounds was found in it. SAPS said that on 14 December 2026 police, with the Stock Theft and Endangered Species Unit, found two more kudu carcasses at the scene and recovered a .22 pistol with ammunition from nearby bushes, and that the vehicle, carcasses, knives and firearm were confiscated. SAPS said the two suspects were expected to appear in court soon.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132560622604734585"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Western Cape police said provincial detectives are pursuing gunmen after three men were killed and another wounded in a shooting in Khayelitsha on Sunday morning. Police said five suspects were arrested in connection with a series of hijackings and kidnappings in Gauteng and Mpumalanga in which motorists were allegedly lured, overpowered and strangled. The Hawks said two suspects were detained for questioning within hours of a cash-in-transit robbery at a mall in Acornhoek, and have not yet been formally charged. No headline national quarterly figure changed.",
