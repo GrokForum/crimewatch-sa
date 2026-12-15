@@ -1,5 +1,6 @@
-"""RFC-021: accused people, officials included, get initials or a description,
-and source link text falls back to the outlet and a date.
+"""RFC-021: accused private people and junior police officers get initials or a
+description, public figures keep the 10 December exemption, and source link
+text falls back to the outlet and a date.
 
 The accused-person check here is a test-level regression check over the wording
 we publish. It is not a pipeline gate: no pipeline code detects an accused
@@ -22,45 +23,71 @@ def site(tmp_path_factory):
 
 
 # ------------------------------------------------------------------ notice
+ACCUSED_SENTENCE = (
+    'Everyone who is accused, arrested or granted bail is shown only by initials or a description, '
+    'for example "a man, 34", and never by full name, unless they are a public figure such as a '
+    'politician or an official; copied source headlines that name an accused politician or official '
+    'stay as published, while junior police officers are not public figures and stay initials or '
+    'description only.'
+)
+PUBLIC_FIGURE_SENTENCE = (
+    "Public figures such as politicians and officials, and official police and media accounts, "
+    "can be named in their public role."
+)
+LINK_SENTENCE = (
+    "Where an item is about a private person, an accused person, a child or a child who has died, "
+    "our link text is the outlet and a date only, and the link itself stays."
+)
+CHECKS_SENTENCE = (
+    "These rules are applied through editorial review and independent privacy review, with "
+    "automated checks for children's details, addresses, family members and places."
+)
+
+
 def test_notice_and_method_page_state_the_accused_rule(site):
     daily = htmllib.unescape((site / "daily-sweeps" / "index.html").read_text())
     method = htmllib.unescape((site / "method" / "index.html").read_text())
     for text in (daily, method):
-        assert "Everyone who is accused, arrested or granted bail, including politicians, officials and police officers, is shown only by initials or a description" in text
+        assert ACCUSED_SENTENCE in text
         assert "A charge, an arrest or bail is what was alleged or ordered, not proof of guilt." in text
         assert "People convicted by a court may be named, unless naming them could identify a child victim." in text
         assert "Child victims, including children who have died, are never named" in text
         assert "Source links are always kept and never dropped." in text
-        assert "our link text is the outlet and a date only" in text
-        assert "applied through editorial review and automated privacy checks" in text
-    # No exemption survives for public figures or officials who are accused.
-    for text in (daily, method):
-        assert "Public figures, officials, police and media accounts can be named unless accused" in text
-        assert "media accounts can be named." not in text
-    assert "an official who is accused, arrested or granted bail is shown only by initials or a description" in method
+        assert LINK_SENTENCE in text
+        assert CHECKS_SENTENCE in text
+        # The 10 December public-figure exemption stays.
+        assert PUBLIC_FIGURE_SENTENCE in text
+        assert "can be named unless accused" not in text
+        assert "including politicians, officials and police officers" not in text
+    # Both method-page bullets on public figures and officials carry the same sentence.
+    assert method.count(PUBLIC_FIGURE_SENTENCE) == 2
 
 
-# ------------------------------------------------------------------ accused officials
-ROLE = (
+# ------------------------------------------------------------------ accused people
+# Junior police ranks are not public figures. Politicians and officials are.
+JUNIOR_ROLE = (
+    r"(?:constable|lance\s+sergeant|sergeant|warrant\s+officer|police\s+officer|"
+    r"police\s+constable|reservist)"
+)
+PUBLIC_ROLE = (
     r"(?:deputy\s+minister|minister|mayor|councillor|premier|mec|mp|mpl|"
-    r"police\s+(?:official|officer|sergeant|captain|colonel|general)|official|officer|"
-    r"sergeant|constable|captain|colonel|brigadier|lieutenant-general|general|"
-    r"commissioner|director|head)"
+    r"official|commissioner|director|brigadier|major-general|lieutenant-general|general)"
 )
 ACCUSED = re.compile(
     r"(?i)\b(?:was|were|is|are|been|being|who)\b[^.]{0,40}\b(?:arrested|charged|accused|remanded|suspected|granted bail)\b"
     r"|\b(?:accused|charged|arrested|remanded|suspected)\b"
 )
-NAMED_OFFICIAL = re.compile(rf"\b(?i:{ROLE})\s+(?P<name>(?:[A-Z][a-z’'\-]+\s+){{0,2}}[A-Z][a-z’'\-]+)")
+NAMED_JUNIOR = re.compile(rf"\b(?i:{JUNIOR_ROLE})\s+(?P<name>(?:[A-Z][a-z’'\-]+\s+){{0,2}}[A-Z][a-z’'\-]+)")
+NAMED_PUBLIC = re.compile(rf"\b(?i:{PUBLIC_ROLE}),?\s+(?P<name>(?:[A-Z][a-z’'\-]+\s+){{0,2}}[A-Z][a-z’'\-]+)")
 
 
-def names_accused_official(text: str) -> bool:
-    """True when a role word plus a personal name is the subject of an arrest,
-    charge, accusation or bail in the same sentence (initials or a description
-    pass). A named official who only reports or comments on an arrest is not
-    flagged."""
+def _named_before_accusation(rx: re.Pattern, text: str) -> bool:
+    """True when a role word matched by rx is followed by a personal name that
+    is the subject of an arrest, charge, accusation or bail in the same
+    sentence (initials or a description pass). A named person who only reports
+    or comments on an arrest is not flagged."""
     for sentence in re.split(r"(?<=[.!?])\s+", text):
-        for m in NAMED_OFFICIAL.finditer(sentence):
+        for m in rx.finditer(sentence):
             words = m.group("name").split()
             if not any(redaction_guard._looks_like_person_name(w) for w in words):
                 continue
@@ -69,38 +96,57 @@ def names_accused_official(text: str) -> bool:
     return False
 
 
+def names_accused_junior_officer(text: str) -> bool:
+    return _named_before_accusation(NAMED_JUNIOR, text)
+
+
+def names_accused_public_figure(text: str) -> bool:
+    return _named_before_accusation(NAMED_PUBLIC, text)
+
+
 @pytest.mark.parametrize("text", [
     "Sergeant Thabo Example was arrested on a charge of corruption.",
-    "Councillor Jane Example, who is accused of fraud, appeared in court.",
-    "Minister Example was granted bail of R10,000.",
+    "Constable Jane Example, who is accused of fraud, appeared in court.",
+    "A police officer, Warrant Officer Example, was granted bail of R10,000.",
 ])
-def test_full_name_of_an_accused_official_is_detected(text):
-    assert names_accused_official(text)
-
-
-def test_a_named_official_who_only_comments_on_an_arrest_is_not_flagged():
-    assert not names_accused_official(
-        "The Acting National Commissioner, Lieutenant General Example Person, referred to the arrest of a person of interest."
-    )
+def test_full_name_of_an_accused_junior_police_officer_is_detected(text):
+    assert names_accused_junior_officer(text)
 
 
 @pytest.mark.parametrize("text", [
     "A police sergeant, 41, was arrested on a charge of corruption.",
-    "A ward councillor, T.E., who is accused of fraud, appeared in court.",
-    "A former provincial official was granted bail of R10,000.",
-    "Lieutenant-General Example was appointed as national head of the Hawks.",
+    "A constable, T.E., who is accused of fraud, appeared in court.",
+    "A junior police officer was granted bail of R10,000.",
 ])
-def test_initials_or_a_description_pass(text):
-    assert not names_accused_official(text)
+def test_junior_officer_initials_or_a_description_pass(text):
+    assert not names_accused_junior_officer(text)
 
 
-def test_published_items_show_no_accused_official_by_name():
+@pytest.mark.parametrize("text", [
+    "Councillor Jane Example, who is accused of fraud, appeared in court.",
+    "Minister Example was granted bail of R10,000.",
+    "A former provincial official, John Example, was arrested on corruption charges.",
+])
+def test_an_accused_politician_or_official_may_be_named(text):
+    # Public figures keep the 10 December exemption, so a full name is allowed
+    # and is not treated as a junior-officer breach.
+    assert names_accused_public_figure(text)
+    assert not names_accused_junior_officer(text)
+
+
+def test_a_named_official_who_only_comments_on_an_arrest_is_not_flagged():
+    text = "The Acting National Commissioner, Lieutenant General Example Person, referred to the arrest of a person of interest."
+    assert not names_accused_junior_officer(text)
+    assert not names_accused_public_figure(text)
+
+
+def test_published_items_show_no_accused_junior_officer_by_name():
     catalog = sweeps.load()
     bad = []
     for day in catalog["days"]:
         for item in day["items"]:
             text = " ".join([item["title"], item["summary"]])
-            if names_accused_official(text):
+            if names_accused_junior_officer(text):
                 bad.append(item["id"])
     assert bad == []
 

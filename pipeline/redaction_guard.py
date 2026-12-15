@@ -1,19 +1,24 @@
 """Redaction guard for wording we write (RFC-012 privacy rule).
 
 The owner's 30 November and 2 December 2026 rule, as amended by the owner on
-10 December 2026 and 15 December 2026 (RFC-021): names and general locations
+10 December 2026, and the owner's decision of 15 December 2026 to keep the
+10 December public-figure exemption (RFC-021): names and general locations
 already published by a cited outlet may be used, with the source link and a fact
-label. Everyone who is accused, arrested or granted bail, politicians, officials
-and police officers included, is shown only by initials or a description. People
-convicted by a court may be named unless that could identify a child victim.
-Adults who have died may be named; child victims, including children who died,
-are never named. Incidental private people stay redacted: children, home
-addresses and family members, including where a cited outlet named them.
-Organised-crime figures are not named. Source links are always kept; where a
-source address or headline names such a person, the link text is the outlet and
-a date only. The rule is applied through editorial review and automated privacy
-checks; this guard is one of the automated checks and does not itself detect an
-accused person's name.
+label. Everyone who is accused, arrested or granted bail is shown only by
+initials or a description, unless they are a public figure such as a politician
+or an official. Copied source headlines that name an accused politician or
+official stay as published. Junior police officers are not public figures and
+stay initials or description only. People convicted by a court may be named
+unless that could identify a child victim. Adults who have died may be named;
+child victims, including children who died, are never named. Incidental private
+people stay redacted: children, home addresses and family members, including
+where a cited outlet named them. Organised-crime figures are not named. Source
+links are always kept; where an item is about a private person, an accused
+person, a child or a child who died, the link text is the outlet and a date
+only. The rules are applied through editorial review and independent privacy
+review, with automated checks for children's details, addresses, family members
+and places; this guard is one of the automated checks and does not itself
+detect an accused person's name.
 
 This guard fails closed on wording that:
   - names a child (a child or minor role word next to a personal name);

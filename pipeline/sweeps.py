@@ -6,14 +6,19 @@ a home address, a family member or an organised-crime figure (RFC-012), or a
 disclaimer typo stops the site build.
 
 Privacy rule for wording and link text (owner rules of 30 November, 2 December
-and 10 December 2026; RFC-021): everyone who is accused, arrested or granted
-bail, politicians, officials and police officers included, is shown only by
-initials or a description. Convicted people may be named unless that could
-identify a child victim. Child victims, including children who died, are never
-named. Source links are always kept and never dropped; where a source address or
-headline names a private person, an accused person, a child or a child who
-died, our link text is the outlet and a date only (source_link_text). This is
-applied through editorial review and automated privacy checks.
+and 10 December 2026, and the owner's decision of 15 December 2026 to keep the
+10 December public-figure exemption; RFC-021): everyone who is accused,
+arrested or granted bail is shown only by initials or a description, unless
+they are a public figure such as a politician or an official; copied source
+headlines that name an accused politician or official stay as published, while
+junior police officers are not public figures and stay initials or description
+only. Convicted people may be named unless that could identify a child victim.
+Child victims, including children who died, are never named. Source links are
+always kept and never dropped; where an item is about a private person, an
+accused person, a child or a child who has died, our link text is the outlet
+and a date only (source_link_text). The rules are applied through editorial
+review and independent privacy review, with automated checks for children's
+details, addresses, family members and places.
 """
 from __future__ import annotations
 
