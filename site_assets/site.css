@@ -56,3 +56,5 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .health-line-stale-note{display:none;font-weight:600}
 .health-line--stale{background:#f3e3c3;border-bottom-color:#c48700;color:#3a2a00}
 .health-line--stale .health-line-stale-note{display:inline}
+.freshness{color:var(--muted);font-size:.95rem;margin:.35rem 0 0}
+.freshness-note{color:var(--muted);font-size:.9rem;margin:.15rem 0 1rem}

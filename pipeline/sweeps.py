@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 import site_content as C
 from popia_gate import EMAIL_RE, ID_RE, PHONE_RE
 import minor_guard
+import place_guard
 import redaction_guard
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +196,8 @@ def _check_source_url(
     return fails
 
 
-def _check_item(day: str, item: dict, hosts: set[str]) -> list[str]:
+def _check_item(day: str, item: dict, hosts: set[str], place_allow: list | None = None,
+                place_vocab: set | None = None) -> list[str]:
     fails = []
     ident = item.get("id") or "?"
     label = f"{day}/{ident}"
@@ -275,14 +277,25 @@ def _check_item(day: str, item: dict, hosts: set[str]) -> list[str]:
     # Paths, emails and process words in the serialised item, including URLs.
     # Minor-age patterns in a publisher URL slug are not ours; _scan_text skips them.
     fails.extend(_scan_text(label, json.dumps(item, ensure_ascii=False)))
+    # RFC-020: sub-town place names (village, reservoir, farm name, ...) in an
+    # item about a private person, including the item id.
+    fails.extend(place_guard.check_item(day, item, _place_allow(place_allow), vocab=place_vocab))
     return fails
 
 
 
-def _check_day_summary(date: str, summary: str, items: list) -> list[str]:
+def _place_allow(place_allow: list | None) -> list:
+    if place_allow is not None:
+        return place_allow
+    entries, _errors = place_guard.load_allowlist()
+    return entries
+
+
+def _check_day_summary(date: str, summary: str, items: list, place_allow: list | None = None) -> list[str]:
     """Refuse unsourced incident detail in every day summary, not only empty days."""
     fails = []
     fails.extend(_scan_our_wording(date, summary))
+    fails.extend(place_guard.check_day_summary(date, summary, items, _place_allow(place_allow)))
     if not items:
         if summary != LEAN_EMPTY_SUMMARY:
             fails.append(f"{date}: a day with no cited items must use the generic lean summary")
@@ -328,6 +341,10 @@ def validate(catalog: dict) -> list[str]:
         fails.append("catalog has no days")
         return fails
     hosts = _source_hosts()
+    place_allow, place_errors = place_guard.load_allowlist()
+    fails.extend(place_errors)
+    fails.extend(place_guard.default_towns().errors)
+    place_vocab = place_guard.catalog_vocab(catalog)
     seen = set()
     for day in days:
         if not isinstance(day, dict):
@@ -348,7 +365,7 @@ def validate(catalog: dict) -> list[str]:
         if not isinstance(items, list):
             fails.append(f"{date}: items must be a list")
             continue
-        fails.extend(_check_day_summary(date, day.get("summary") or "", items))
+        fails.extend(_check_day_summary(date, day.get("summary") or "", items, place_allow))
         ids = set()
         for item in items:
             if not isinstance(item, dict):
@@ -358,7 +375,7 @@ def validate(catalog: dict) -> list[str]:
             if ident in ids:
                 fails.append(f"{date}: duplicate item id {ident}")
             ids.add(ident)
-            fails.extend(_check_item(date, item, hosts))
+            fails.extend(_check_item(date, item, hosts, place_allow, place_vocab))
         fails.extend(_scan_text(date, json.dumps(day, ensure_ascii=False)))
     return fails
 
