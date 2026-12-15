@@ -484,6 +484,7 @@ def media_gap_page(mg, indexable=False):
 def method_page(indexable=False):
     rules = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_RULES)
     popia = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_POPIA)
+    privacy_rules = "".join(f"<li>{e(r)}</li>" for r in C.PRIVACY_RULES)
     checks = "".join(f"<p>{e(r)}</p>" for r in C.CHECKS_TEXT)
     gaps = "".join(f"<li>{e(r)}</li>" for r in C.GAPS_OPEN)
     labels = "".join(f"<li>{label_tag(l)}</li>" for l in C.LABELS)
@@ -496,6 +497,7 @@ def method_page(indexable=False):
 <h2>Rules</h2><ol>{rules}</ol>
 <h2>Fact labels</h2><ul class="labels">{labels}</ul>
 <h2>Privacy</h2><ul>{popia}</ul>
+<h2>Privacy rules</h2><ol>{privacy_rules}</ol>
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
 <h2>How this site treats visitors</h2>

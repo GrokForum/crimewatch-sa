@@ -164,8 +164,23 @@ GAPS_OPEN = [
     "SAPS publishes no station-level series for gang-related, political or farm crime, and no official police-district boundary map was verified, so districts and stations are shown as ranked tables inside each province rather than as map shapes.",
 ]
 
+# Shared watch-site privacy rules (owner GO 15 Dec 2026), published word for
+# word as a numbered list on the method page under "Privacy rules".
+PRIVACY_RULES = [
+    "Politicians, officials and very public figures are named in their public role, with sources, even when they're accused or caught up in a scandal over public funds. The same rule applies on every site.",
+    "People convicted by a court may be named.",
+    "Private people who are accused, arrested or out on bail get initials or a description, like \"a man, 34\". Junior police officers count as private people here.",
+    "Children are never named and their school is never given, whether they're a victim, a witness or accused, living or dead. We only link the article.",
+    "Dead adults may be named the way the source names them.",
+    "Places stay at town or police-station level, with no suburb, village, street, farm name or mall.",
+    "Private people are never doxxed. That means no home address, phone, email, ID number, account details or family members.",
+    "Source links are always kept and never dropped. If a link's address or headline breaks these rules, only our link text changes, to the outlet and date.",
+    "Claims stay marked Alleged until they're proven or a court rules, and every fact has a source.",
+    "Anything naming a private person gets a privacy review before it's published. Corrections and removal requests go to privacy@grokforum.site.",
+]
+
 # /method/ freshness (RFC-012). Update both in the same reviewed change as any
 # edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
 # set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
 METHOD_LAST_REVIEWED = "2026-12-15"
-METHOD_FINGERPRINT = "eee9db5d6b2e12f49b26031f0c636de881b48da7782cb3fcc0efc94e1b8a795c"
+METHOD_FINGERPRINT = "7a56e1724763fa8fbbfe445acc012c098386e9336b2693454dd59baf10c4c2bc"

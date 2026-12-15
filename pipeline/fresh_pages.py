@@ -479,6 +479,7 @@ def method_material() -> dict:
         "labels": list(C.LABELS),
         "rules": list(C.METHOD_RULES),
         "privacy": list(C.METHOD_POPIA),
+        "privacy_rules": list(getattr(C, "PRIVACY_RULES", [])),
         "checks": list(C.CHECKS_TEXT),
         "gaps": list(C.GAPS_OPEN),
         "sources": {k: list(v) for k, v in C.SOURCES.items()},
