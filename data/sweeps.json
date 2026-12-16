@@ -5,7 +5,7 @@
     {
       "date": "2026-12-16",
       "compiled_sast": "about 06:00 SAST",
-      "summary": "Mpumalanga police said a police officer was shot dead during a cash-in-transit robbery in Pienaar on Monday morning; no arrests have been made. The Hawks said three people, including an attorney and an advocate, were arrested in an alleged plot to bribe a magistrate for the release of two men held in custody. Limpopo police launched a manhunt after a woman and a baby were found dead in a house in Giyani, and Eastern Cape police welcomed a life sentence for the rape of an elderly woman near Sterkspruit. No wildlife-crime item and no headline national quarterly figure changed.",
+      "summary": "Mpumalanga police said a police officer was shot dead during a cash-in-transit robbery in Pienaar on Monday morning; no arrests have been made. The Hawks said three people, including an attorney and an advocate, were arrested in an alleged plot to bribe a magistrate for the release of two men held in custody. Limpopo police launched a manhunt after two female victims were found dead in a house in Giyani, and Eastern Cape police welcomed a life sentence for the rape of an elderly woman near Sterkspruit. No wildlife-crime item and no headline national quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-16-pienaar-cit-robbery-police-officer-killed",
@@ -52,9 +52,9 @@
         {
           "id": "2026-12-16-giyani-double-murder-manhunt",
           "kind": "official",
-          "title": "Manhunt after a woman and a baby are found dead in a house in Giyani",
+          "title": "Manhunt after two people are found dead in a house in Giyani",
           "place": "Giyani, Limpopo",
-          "summary": "The official SAPS account, posted on 15 December 2026, said police in Giyani launched a manhunt for a suspect after the bodies of a woman and a baby girl were found in the bedroom of a house on Monday, 14 December 2026, after a complaint received at about 21:40. SAPS said a man from the household had not been seen since the discovery and may be able to give information that can assist the investigation, and that the motive is unknown but domestic violence cannot be ruled out. The section of Giyani named in the post, the victims' ages and the household details are not carried.",
+          "summary": "The official SAPS account, posted on 15 December 2026, said police in Giyani launched a manhunt for a suspect after the bodies of two female victims were found in the bedroom of a house on Monday, 14 December 2026, after a complaint received at about 21:40. SAPS said a man from the household had not been seen since the discovery and may be able to give information that can assist the investigation, and that the motive is unknown but domestic violence cannot be ruled out. The section of Giyani named in the post, the victims' ages and the household details are not carried.",
           "label": "Alleged",
           "handles": [
             {
