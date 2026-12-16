@@ -3,6 +3,97 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-16",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Mpumalanga police said a police officer was shot dead during a cash-in-transit robbery in Pienaar on Monday morning; no arrests have been made. The Hawks said three people, including an attorney and an advocate, were arrested in an alleged plot to bribe a magistrate for the release of two men held in custody. Limpopo police launched a manhunt after a woman and a baby were found dead in a house in Giyani, and Eastern Cape police welcomed a life sentence for the rape of an elderly woman near Sterkspruit. No wildlife-crime item and no headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-16-pienaar-cit-robbery-police-officer-killed",
+          "kind": "official",
+          "title": "Police officer shot dead during a cash-in-transit robbery in Pienaar",
+          "place": "Pienaar, Mpumalanga",
+          "summary": "The official SAPS account, posted on 15 December 2026, said the Hawks in Mpumalanga had intensified their investigation after a police officer was fatally shot during a cash-in-transit robbery at a shopping complex in Pienaar on Monday, 14 December 2026. SAPS said preliminary investigations revealed that at approximately 10:28 seven armed suspects allegedly targeted security personnel collecting cash, that the officer, attached to Pienaar Detective Services, was reportedly at the complex with a colleague to purchase food, and that the suspects allegedly took his service pistol before fleeing. SAPS said no arrests had been made yet. The name of the complex is not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132742567523402079"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-16-hawks-alleged-plot-to-bribe-magistrate-arrests",
+          "kind": "official",
+          "title": "Three arrested in an alleged plot to bribe a magistrate for the release of two men held in custody",
+          "place": "Pretoria, Gauteng",
+          "summary": "The official SAPS account, posted on 15 December 2026, said a 36-year-old attorney, a 48-year-old advocate and a 46-year-old associate of a Benin national were arrested on Monday, 14 December 2026, during an intelligence-driven undercover operation by the Hawks, over allegations that they conspired to secure the release of the Benin national and his son from lawful custody through corrupt means. SAPS said a total alleged bribe of USD 50 000, equivalent to approximately R600 000, was sought for a magistrate, and that the investigation also revealed allegations of a proposed plan to solicit assistance in the alleged assassination of the investigating officer and the prosecuting advocate. SAPS said the Benin national is detained pending extradition proceedings in a Brooklyn case opened in April 2026 involving alleged money laundering and contraventions of the Immigration Act. A later SAPS post the same day said the three appeared in the Pretoria Regional Court on 15 December 2026 on charges under the Prevention and Combating of Corrupt Activities Act and the matter was postponed to 22 December 2026. These are allegations and charges, not findings. The accused are not named here.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132742699941871987"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-16-giyani-double-murder-manhunt",
+          "kind": "official",
+          "title": "Manhunt after a woman and a baby are found dead in a house in Giyani",
+          "place": "Giyani, Limpopo",
+          "summary": "The official SAPS account, posted on 15 December 2026, said police in Giyani launched a manhunt for a suspect after the bodies of a woman and a baby girl were found in the bedroom of a house on Monday, 14 December 2026, after a complaint received at about 21:40. SAPS said a man from the household had not been seen since the discovery and may be able to give information that can assist the investigation, and that the motive is unknown but domestic violence cannot be ruled out. The section of Giyani named in the post, the victims' ages and the household details are not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132751805922652475"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-16-sterkspruit-rape-life-sentence",
+          "kind": "official",
+          "title": "Life imprisonment for the rape of an elderly woman near Sterkspruit",
+          "place": "Sterkspruit, Eastern Cape",
+          "summary": "The official SAPS account, posted on 15 December 2026, said the Sterkspruit Regional Court found a 40-year-old man guilty and sentenced him to life imprisonment on 8 December 2026 for raping an 88-year-old woman at her home in the early hours of 1 January 2025. SAPS said the man was arrested on 1 January 2025, was denied bail and remained in custody, and that the trial began on 29 April 2026, about 23 months from arrest to sentence (our calculation from those dates). The village named in the post is not carried.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2132782257681178755"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Western Cape police said four people were killed and a fifth wounded in a second Khayelitsha shooting on Sunday evening. Limpopo police said four suspects were arrested and firearms recovered after a farm attack and house burglary in Limpopo on 5 December. Police in Gauteng said three of their own members were arrested for alleged corruption, extortion and defeating the ends of justice. Mpumalanga police welcomed a life sentence for the rape of a child in Mayflower, and Northern Cape police arrested two men for illegal hunting after three kudu carcasses were found near Lime Acres. No headline national quarterly figure changed.",
