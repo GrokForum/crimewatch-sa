@@ -3,6 +3,112 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-17",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "IOL reported that two mass shootings in Khayelitsha on 13 December left seven people dead and two wounded, with police investigating whether the attacks are linked. Limpopo police said three suspects were arrested and a kidnapped man was rescued unharmed after a house robbery in the Nebo policing area, and the Hawks said three men were arrested after an illegal valve was found on an underground petrol pipeline near Balfour. North West police reported an arrest in a Mahikeng murder case and a 12-year sentence for rape in Bray. No wildlife-crime item and no headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-17-khayelitsha-two-mass-shootings",
+          "kind": "news",
+          "title": "Seven killed and two wounded in two mass shootings in Khayelitsha",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "IOL reported on 16 December 2026 that two mass shootings in Lingelethu West, Khayelitsha, on 13 December left seven people dead and two wounded, and that police are investigating whether the attacks are connected. In the first incident three men were shot and killed and another person wounded; in the second, three young men and a woman, believed to be in their twenties, were killed and another person was seriously wounded. The Western Cape police spokesperson said detectives of the Provincial Serious and Violent Crime Unit were pursuing leads; motives remain under investigation. IOL also reported that a parliamentary response dated 4 December by the acting Police Minister said 23 mass shootings had been recorded in Cape Flats crime hotspots since January, with no convictions secured in connection with those incidents, and that at least eight mass shooting incidents had been reported across Cape Town since 1 December. The deaths are reported by police; no one has been charged.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/capetimes/news/2026-12-16-two-khayelitsha-shootings-leave-seven-dead-as-police-investigate-possible-links/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-17-nebo-house-robbery-kidnapping-arrests",
+          "kind": "official",
+          "title": "Three arrested and a kidnapped man rescued after a house robbery in the Nebo policing area",
+          "place": "Nebo, Limpopo",
+          "summary": "The official SAPS account, posted on 16 December 2026, said that on Tuesday, 15 December 2026, at about 00:10, four unknown male suspects, one armed with a rifle and another with a firearm, allegedly approached three male victims who had arrived at the residence of a 54-year-old man in the Nebo policing area, held them captive until approximately 04:40 and left with the homeowner and his vehicle. SAPS said police traced the suspects to a suspected safe house in the Lebowakgomo policing area at approximately 13:45, arrested three male suspects aged between 26 and 43, and rescued the kidnapped victim unharmed; the vehicle was recovered near Apel Cross. SAPS said the three would appear before the Thabamoopo Magistrates' Court on Thursday, 17 December 2026, on a charge of possession of a suspected stolen motor vehicle, and before the Nebo Magistrates' Court on Friday, 18 December 2026, on charges of house robbery and kidnapping. These are charges, not findings. The village names in the post are not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133251429930271116"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-17-balfour-fuel-pipeline-tampering-arrests",
+          "kind": "official",
+          "title": "Three arrested after an illegal valve is found on an underground petrol pipeline near Balfour",
+          "place": "Balfour, Mpumalanga",
+          "summary": "The official SAPS account, posting for the Hawks on 16 December 2026, said three men, described as Zimbabwean nationals aged between 37 and 43, were arrested in Balfour on Tuesday, 15 December 2026, after the discovery of an illegal valve fitted onto an underground petrol pipeline. SAPS said the Secunda-based Serious Organised Crime Investigation received information about suspected tampering with essential infrastructure at approximately 11:30, that technicians from the affected company uncovered an illegally installed valve that was leaking petrol, and that two vehicles were seized. SAPS said the three face charges of tampering with essential infrastructure and were expected to appear before the Balfour Magistrates' Court on Thursday, 17 December 2026. These are charges, not findings. The farm named in the post is not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133220837423538295"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-17-mahikeng-murder-arrest",
+          "kind": "official",
+          "title": "Arrest in connection with the murder of a woman in Mahikeng",
+          "place": "Mahikeng, North West",
+          "summary": "The official SAPS account, posted on 16 December 2026, said police in Mahikeng arrested a 24-year-old suspect on Sunday, 13 December 2026, in connection with the murder of a 37-year-old woman who, SAPS said, was a member of the LGBTQIA+ community. SAPS said she was reportedly brutally assaulted at her home in Mahikeng on Monday, 7 December 2026, and later died in hospital. SAPS said the accused appeared before the Mahikeng Magistrates' Court on Tuesday, 15 December 2026, on a charge of murder and was remanded in custody until Tuesday, 22 December 2026, for a formal bail application. This is a charge, not a finding. The accused is not named here and the address in the post is not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133148883077197865"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-17-bray-rape-sentence",
+          "kind": "official",
+          "title": "Twelve years' imprisonment for rape in Bray",
+          "place": "Bray, North West",
+          "summary": "The official SAPS account, posted on 16 December 2026, said a 22-year-old man was sentenced by the court on Friday, 11 December 2026, to 12 years' direct imprisonment for rape, declared unfit to possess a firearm, and that his particulars will be entered into the National Register for Sex Offenders. SAPS said the 21-year-old victim was attacked while walking home on Thursday, 1 January 2026, at approximately 02:00, and that the case was registered at Bray Police Station. That is about 11 months from offence to sentence (our calculation from those dates). The officer named in the post is not carried.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133192552606019680"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Mpumalanga police said a police officer was shot dead during a cash-in-transit robbery in Pienaar on Monday morning; no arrests have been made. The Hawks said three people, including an attorney and an advocate, were arrested in an alleged plot to bribe a magistrate for the release of two men held in custody. Limpopo police launched a manhunt after two female victims were found dead in a house in Giyani, and Eastern Cape police welcomed a life sentence for the rape of an elderly woman near Sterkspruit. No wildlife-crime item and no headline national quarterly figure changed.",
