@@ -3,6 +3,127 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-18",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "EWN reported that Acting Police Minister Firoz Cachalia told the Madlanga Commission South Africa's murder detection rate fell from 31% in 2012 to 9.5% in 2025, while a policing analyst citing annual police reports put detective numbers down from over 37,000 in 2022 to about 20,800. IOL reported that the UDF gave the SAHRC until close of business on Friday to respond on Cape Flats gang violence. Free State police reported guilty-plea convictions in Welkom for kidnapping, extortion, money laundering and police impersonation; Limpopo police launched a manhunt after a truck driver was shot dead on the N1 near Musina; Western Cape Anti-Gang Unit members arrested two men with unlicensed firearms, including a suspect wanted for an earlier December murder; and Mpumalanga police arrested six suspects in an illegal-mining operation in Sabie. No wildlife-crime item and no headline national quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-18-murder-detection-rate-detectives",
+          "kind": "news",
+          "title": "Murder detection rate fell from 31% in 2012 to 9.5% in 2025, Madlanga Commission hears",
+          "place": "National",
+          "summary": "Eyewitness News reported on 17 December 2026 that South Africa's murder detection rate dropped from 31% in 2012 to 9.5% in 2025, according to figures Acting Police Minister Firoz Cachalia presented during his testimony before the Madlanga Commission. Independent crime and policing consultant Dr Johan Burger, speaking on annual police reports, said the number of SAPS detectives fell from just over 37,000 in 2022 to about 20,800 currently, leaving detectives carrying caseloads of more than 300 to 400 case dockets each. The figures are reported from ministerial testimony and annual police reports; the primary testimony transcript has not been fetched separately.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "EWN",
+              "url": "https://www.ewn.co.za/2026/12/17/detectives-are-in-crisis-why-sas-murder-investigations-are-suffering"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-udf-sahrc-cape-flats-gang-violence",
+          "kind": "news",
+          "title": "UDF gives SAHRC 48 hours to respond on Cape Flats gang violence",
+          "place": "Cape Town, Western Cape",
+          "summary": "IOL reported on 17 December 2026 that the United Democratic Front (UDF) gave the South African Human Rights Commission (SAHRC) until close of business on Friday, 18 December 2026, to outline its response to gang violence on the Cape Flats, after handing a memorandum to the Commission's Western Cape offices in Cape Town on Tuesday, 15 December 2026. The UDF claimed 57 people, including seven children, had been killed since it lodged a formal complaint last month; that toll is a party claim and is not independently verified here. A senior legal officer receiving the memorandum for the SAHRC confirmed the Commission had acknowledged the complaint and was assessing it.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/capetimes/news/2026-12-17-udf-gives-sahrc-48-hours-to-respond-to-cape-flats-gang-violence-crisis/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-welkom-kidnapping-extortion-convictions",
+          "kind": "official",
+          "title": "Three convicted in Welkom for kidnapping, extortion, money laundering and police impersonation",
+          "place": "Welkom, Free State",
+          "summary": "The official SAPS account, posted on 17 December 2026, said three accused aged 37, 37 and 41 pleaded guilty and were convicted and sentenced in the Welkom Magistrate's Court on Tuesday, 15 December 2026, over an incident in Welkom on 14 August 2026 in which a 67-year-old pensioner was kidnapped by two men impersonating police officials and extorted of R55,000. All three received eight years' imprisonment wholly suspended for five years on counts of kidnapping, extortion and money laundering; two of the three received an additional two years' imprisonment wholly suspended for five years for impersonating a police official. The court ordered all three to reimburse the complainant R55,000 in instalments until 4 July 2027. That is about four months from offence to sentence (our calculation from those dates). The names and sub-town arrest places in the post are not carried.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133472012127621398"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-musina-n1-truck-driver-murder",
+          "kind": "official",
+          "title": "Manhunt after truck driver shot dead on the N1 near Musina",
+          "place": "Musina, Limpopo",
+          "summary": "The official SAPS account, posted on 17 December 2026, said police in Musina launched a manhunt for unknown suspects after a 52-year-old male truck driver from Zimbabwe was shot dead inside his truck along the N1 North public road on Thursday, 17 December 2026, at about 06:10. Police said the truck was in a queue to cross the Beitbridge Port of Entry border and that Emergency Medical Services certified the driver dead at the scene with gunshot wounds to the upper body. No arrests have been reported. The sub-town reference and investigating officer's details in the post are not carried.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133616328795705660"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-cape-town-anti-gang-unit-firearms-arrests",
+          "kind": "official",
+          "title": "Western Cape Anti-Gang Unit arrests two with unlicensed firearms, including murder suspect",
+          "place": "Cape Town, Western Cape",
+          "summary": "The official SAPS account, posted on 17 December 2026, said Western Cape Anti-Gang Unit members arrested two men in separate incidents on Wednesday, 16 December 2026, for possession of unlicensed firearms and illegal possession of ammunition. After attending a fatal shooting of a local gang member, police searched an identified address and arrested a 20-year-old man with a firearm, extended magazine and 17 rounds. In a separate deployment, police arrested a 24-year-old man with a 9mm pistol and nine rounds and said further investigation showed he was wanted for a murder earlier in December; he was detained at Manenberg SAPS. Both were expected to appear in the Mitchells Plain and Athlone Magistrates' Courts once charged. These are charges, not findings. The suburb and court-complex names in the post are not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133479330705510417"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-sabie-illegal-mining-arrests",
+          "kind": "official",
+          "title": "Six arrested in illegal-mining operation in Sabie",
+          "place": "Sabie, Mpumalanga",
+          "summary": "The official SAPS account, posted on 17 December 2026, said Mpumalanga police's Pilgrim's Rest Illicit Mining Team arrested six suspects — three South African nationals, two Zimbabwean nationals and one Mozambican national — during intelligence-driven operations in Sabie on Wednesday, 16 December 2026. Police said the suspects were found in possession of gold-bearing material and equipment, and confiscated one bag containing 12.5 kg of gold-bearing material, five gold detectors and a vehicle. These are allegations at arrest, not court findings.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133559826005332011"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "compiled_sast": "about 06:00 SAST",
       "summary": "IOL reported that two mass shootings in Khayelitsha on 13 December left seven people dead and two wounded, with police investigating whether the attacks are linked. Limpopo police said three suspects were arrested and a kidnapped man was rescued unharmed after a house robbery in the Nebo policing area, and the Hawks said three men were arrested after an illegal valve was found on an underground petrol pipeline near Balfour. North West police reported an arrest in a Mahikeng murder case and a 12-year sentence for rape in Bray. No wildlife-crime item and no headline national quarterly figure changed.",
