@@ -234,6 +234,10 @@ ALLOWED_JS = {
     "assets/map-data.js",
     "assets/sweeps.js",
     "assets/sweeps-data.js",
+    "assets/trends.js",
+    "assets/trends-data.js",
+    "assets/stations.js",
+    "assets/stations-data.js",
 }
 
 
