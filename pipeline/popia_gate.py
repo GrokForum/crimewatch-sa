@@ -216,11 +216,40 @@ def check_sweep_places(data_dir: Path = DATA_DIR) -> list:
     return errors + place_guard.check_catalog(catalog, allow, report_unused=True)
 
 
+
+def check_station_keys(data_dir: Path = DATA_DIR) -> list:
+    """Validate data/station_keys.json against POPIA patterns and uniqueness."""
+    path = Path(data_dir) / "station_keys.json"
+    if not path.exists():
+        return []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"station_keys.json: unreadable ({exc})"]
+    fails = []
+    stations = doc.get("stations") or []
+    districts = doc.get("districts") or []
+    st_keys = [r.get("station_key") for r in stations]
+    if len(st_keys) != len(set(st_keys)):
+        fails.append("station_keys.json: duplicate station_key")
+    dist_keys = [r.get("district_key") for r in districts]
+    if len(dist_keys) != len(set(dist_keys)):
+        fails.append("station_keys.json: duplicate district_key")
+    text = path.read_text(encoding="utf-8")
+    if ID_RE.search(text):
+        fails.append("station_keys.json: identity-number pattern")
+    if PHONE_RE.search(text):
+        fails.append("station_keys.json: phone pattern")
+    if EMAIL_RE.search(text):
+        fails.append("station_keys.json: email pattern")
+    return fails
+
+
 def main(argv):
     target = Path(argv[1]) if len(argv) > 1 else DATA_DIR
     failures = check_tree(target) if target.is_dir() else check_file(target)
     if target.is_dir():
-        failures = failures + check_sweep_places(target)
+        failures = failures + check_sweep_places(target) + check_station_keys(target)
     if failures:
         for item in failures:
             print("FAIL", item)
