@@ -23,6 +23,8 @@ JS = ROOT / "site_assets" / "health-line.js"
 PAGES = [
     "index.html",
     "heat-map/index.html",
+    "trends/index.html",
+    "stations/index.html",
     "high-profile/index.html",
     "media-gap/index.html",
     "daily-sweeps/index.html",

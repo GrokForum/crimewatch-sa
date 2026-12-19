@@ -58,3 +58,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .health-line--stale .health-line-stale-note{display:inline}
 .freshness{color:var(--muted);font-size:.95rem;margin:.35rem 0 0}
 .freshness-note{color:var(--muted);font-size:.9rem;margin:.15rem 0 1rem}
+
+.trend-tools{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:.5rem}
+.trend-tools .field{display:flex;flex-direction:column;gap:.25rem;min-width:11rem}
+.trend-tools label{font-weight:600}
+.trend-tools select,.trend-tools input[type=search]{font:inherit;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.25rem}
+.breadcrumb{color:var(--muted);font-size:.9rem;margin:.25rem 0 1rem}
+.profile-card{border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin:.75rem 0 1.5rem}
+.profile-card h2{margin-top:0}
+.profile-meta{margin:.25rem 0 1rem;color:var(--muted)}
+.key-badge{background:#f3f4f6;border:1px solid var(--line);border-radius:.25rem;padding:.1rem .35rem;font-size:.9rem;color:var(--ink)}

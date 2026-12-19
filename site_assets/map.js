@@ -18,6 +18,29 @@
     for (var i = 0; i < D.layers.length; i++) { if (D.layers[i].key === key) { return D.layers[i]; } }
     return null;
   }
+  var PROV_CODES = {
+    "Eastern Cape": "ec", "Free State": "fs", "Gauteng": "gp",
+    "KwaZulu-Natal": "kzn", "Limpopo": "lp", "Mpumalanga": "mp",
+    "Northern Cape": "nc", "North West": "nw", "Western Cape": "wc"
+  };
+  function slugify(name) {
+    return String(name).trim().toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function stationHref(prov, station) {
+    var pc = PROV_CODES[prov];
+    return pc ? "/stations/?station=" + encodeURIComponent(pc + "-" + slugify(station)) : null;
+  }
+  function districtHref(prov, district) {
+    var pc = PROV_CODES[prov];
+    return pc ? "/stations/?district=" + encodeURIComponent(pc + "-" + slugify(district)) : null;
+  }
+  function linkCell(text, href) {
+    if (!href) { return text; }
+    var a = document.createElement("a");
+    a.href = href;
+    a.textContent = text;
+    return a;
+  }
   function num(n) { return Number(n).toLocaleString("en-ZA"); }
   function el(tag, text, cls) {
     var x = document.createElement(tag);
@@ -83,7 +106,12 @@
     th.appendChild(tr); t.appendChild(th);
     rows.forEach(function (r) {
       var row = el("tr");
-      r.forEach(function (c, i) { row.appendChild(el("td", c, i ? "n" : "")); });
+      r.forEach(function (c, i) {
+        var td = el("td", null, i ? "n" : "");
+        if (c && typeof c === "object" && c.nodeType) { td.appendChild(c); }
+        else { td.textContent = String(c); }
+        row.appendChild(td);
+      });
       tb.appendChild(row);
     });
     t.appendChild(tb);
@@ -115,7 +143,7 @@
       dists.map(function (d) {
         var disp = D.districtDisputes[d.d + "|" + key];
         var note = disp ? "Disputed: district row " + num(disp[0]) + ", station rows sum " + num(disp[1]) : "";
-        return [d.d, num(d.v[key][0]), num(d.v[key][1]), change(d.v[key][0], d.v[key][1]), note];
+        return [linkCell(d.d, districtHref(d.p, d.d)), num(d.v[key][0]), num(d.v[key][1]), change(d.v[key][0], d.v[key][1]), note];
       })));
     var sts = D.stations.filter(function (s) { return s.p === selected; })
       .sort(function (a, b) { return b.v[key][0] - a.v[key][0] || (a.s < b.s ? -1 : 1); });
@@ -134,7 +162,7 @@
       holder.textContent = "";
       holder.appendChild(table(["Station", "District", "Jul–Sep 2026", "Jul–Sep 2025", "Change"],
         sts.filter(function (s) { return !q || s.s.toLowerCase().indexOf(q) >= 0 || s.d.toLowerCase().indexOf(q) >= 0; })
-          .map(function (s) { return [s.s, s.d, num(s.v[key][0]), num(s.v[key][1]), change(s.v[key][0], s.v[key][1])]; })));
+          .map(function (s) { return [linkCell(s.s, stationHref(s.p, s.s)), linkCell(s.d, districtHref(s.p, s.d)), num(s.v[key][0]), num(s.v[key][1]), change(s.v[key][0], s.v[key][1])]; })));
     }
     inp.addEventListener("input", draw);
     draw();
