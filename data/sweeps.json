@@ -3,6 +3,142 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-19",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "Hawks investigators in Limpopo arrested the Municipal Manager of Mogalakwena Local Municipality over alleged irregularities involving legal invoices exceeding R71 million. In Johannesburg, a 42-year-old man was sentenced to 20 years' direct imprisonment for two June 2023 cash-in-transit robberies, and a 32-year-old man handed himself over to police after three women were shot dead south of Johannesburg. IPID arrested a SAPS Warrant Officer at King Shaka International Airport in a R1,000 corruption sting, Western Cape detectives made two arrests in a 2015 George murder cold case, Eastern Cape police opened a double-murder investigation in Willowvale, and the Department of Forestry, Fisheries and the Environment warned against illegal marine harvesting after 288 undersized West Coast Rock Lobster tails were seized in Langebaan. No headline national or provincial quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-19-mogalakwena-municipal-manager-arrest",
+          "kind": "official",
+          "title": "Hawks arrest Mogalakwena Municipal Manager in R71 million legal-fees probe",
+          "place": "Mokopane, Limpopo",
+          "summary": "The official SAPS account, posted on 18 December 2026, said Limpopo Serious Corruption Investigation teams arrested Mogalakwena Local Municipality Municipal Manager Montengo Morris Maluleka on Friday, 18 December 2026, during phase two of Operation Crossroad. The investigation centres on alleged financial irregularities involving municipal legal invoices exceeding R71 million and alleged continued reliance on one law firm contrary to procurement rotation policy. The accused appeared in the Mokopane Magistrate's Court on 18 December 2026 on charges of fraud, theft, corruption and money laundering; the matter was postponed to Monday, 21 December 2026, for further bail proceedings and he remains in custody.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133976375275250141"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-booysens-cit-20-year-sentence",
+          "kind": "official",
+          "title": "Cash-in-transit robber sentenced to 20 years' direct imprisonment in Booysens",
+          "place": "Johannesburg, Gauteng",
+          "summary": "The official SAPS account, posted on 18 December 2026, said Innocent Jali (42) was sentenced to 20 years' direct imprisonment without the option of a fine by the Booysens Magistrate's Court on Thursday, 17 December 2026, following his conviction on 23 September 2026 on two counts of cash-in-transit robbery in the Booysens policing precinct on 11 June 2023 and 23 June 2023. He was arrested on 3 September 2024 and declared unfit to possess a firearm. That is about 42 months from the June 2023 offences to sentencing (our calculation from those dates). The sub-town commercial locations named in the post are not carried.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133993200163709287"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-johannesburg-triple-murder-arrest",
+          "kind": "news",
+          "title": "Man hands himself over after three women shot dead south of Johannesburg",
+          "place": "Johannesburg, Gauteng",
+          "summary": "News24 reported on 18 December 2026 that a 32-year-old man handed himself over to police on Friday, 18 December 2026, and was arrested two days after three women were shot dead at a house south of Johannesburg at about 22:00 on Wednesday, 16 December 2026. Police said all three victims sustained multiple gunshot wounds and were declared dead at the scene. The suspect is expected to appear in the Vereeniging Magistrate's Court on three counts of murder. The sub-town location and private-relationship details in the report are not carried.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "News24",
+              "url": "https://www.news24.com/southafrica/crime-and-courts/man-hands-himself-over-after-wife-two-other-women-shot-dead-in-orange-farm-20261218/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-king-shaka-ipid-corruption-sting",
+          "kind": "news",
+          "title": "IPID arrests SAPS Warrant Officer at King Shaka International Airport in R1,000 corruption sting",
+          "place": "Tongaat, KwaZulu-Natal",
+          "summary": "IOL reported on 18 December 2026 that the Independent Police Investigative Directorate (IPID) arrested a 52-year-old SAPS Warrant Officer stationed at King Shaka International Airport on Friday, 18 December 2026, during an entrapment operation authorised by the Director of Public Prosecutions after he allegedly accepted R1,000 in cash from a complainant. IPID said the operation followed a tip-off about officers allegedly extorting money from shop owners in the Tongaat policing area during search-and-seizure operations. The officer is held at Tongaat police holding cells and is expected in the Verulam Magistrate's Court on Monday, 21 December 2026, on charges of corruption and extortion.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL",
+              "url": "https://iol.co.za/mercury/news/2026-12-18-king-shaka-airport-police-officer-arrested-in-r1-000-corruption-sting/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-george-2015-cold-case-arrests",
+          "kind": "official",
+          "title": "Two accused appear in George court in 2015 murder cold case",
+          "place": "George, Western Cape",
+          "summary": "The official SAPS account, posted on 18 December 2026, said Western Cape Provincial Detectives investigating cold cases arrested two accused, aged 64 and 47, over the 2015 disappearance and death of a 55-year-old man in George whose remains were identified by DNA on 13 February 2015 after a missing-person report on 21 January 2015. Both appeared in the George Magistrate's Court on Thursday, 17 December 2026, on charges of murder, conspiracy to commit murder, robbery and defeating the administration of justice; they were remanded in custody until 22 December 2026 for a formal bail application. Private accused names, street and suburb details in the post are not carried.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133896028562604249"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-willowvale-double-murder-probe",
+          "kind": "official",
+          "title": "Police investigate double murder of two women in Willowvale",
+          "place": "Willowvale, Eastern Cape",
+          "summary": "The official SAPS account, posted on 18 December 2026, said Willowvale police are investigating two counts of murder after two unknown suspects allegedly entered a dwelling on Thursday, 17 December 2026, at about 22:30 and shot dead two women aged 53 and 56; a third person escaped unharmed. The motive is unknown and no arrests have been made. The sub-town locality details and investigator contact numbers in the post are not carried.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post",
+              "url": "https://x.com/SAPoliceService/status/2133984626523734420"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-19-langebaan-west-coast-rock-lobster-seizure",
+          "kind": "official",
+          "title": "DFFE warns on marine poaching after 288 undersized West Coast Rock Lobster tails seized in Langebaan",
+          "place": "Langebaan, Western Cape",
+          "summary": "SAnews reported on 18 December 2026 that the Department of Forestry, Fisheries and the Environment urged coastal communities to report suspicious fishing, harvesting, storage and transportation after two people were recently arrested in Langebaan in possession of 288 undersized West Coast Rock Lobster tails, all below the legal minimum tail segment length of 19 mm (about 75 mm carapace length). The department said 241 of the 288 tails came from female lobsters whose eggs and pleopods had been stripped.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "SAnews",
+              "url": "https://www.sanews.gov.za/south-africa/communities-urged-report-suspicious-fishing"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "compiled_sast": "about 06:00 SAST",
       "summary": "EWN reported that Acting Police Minister Firoz Cachalia told the Madlanga Commission South Africa's murder detection rate fell from 31% in 2012 to 9.5% in 2025, while a policing analyst citing annual police reports put detective numbers down from over 37,000 in 2022 to about 20,800. IOL reported that the UDF gave the SAHRC until close of business on Friday to respond on Cape Flats gang violence. Free State police reported guilty-plea convictions in Welkom for kidnapping, extortion, money laundering and police impersonation; Limpopo police launched a manhunt after a truck driver was shot dead on the N1 near Musina; Western Cape Anti-Gang Unit members arrested two men with unlicensed firearms, including a suspect wanted for an earlier December murder; and Mpumalanga police arrested six suspects in an illegal-mining operation in Sabie. No wildlife-crime item and no headline national quarterly figure changed.",
