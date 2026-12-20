@@ -52,6 +52,8 @@ import fresh_pages as F
 import health_line as H
 import site_content as C
 import sweeps
+import shared_groundwork as G
+import saps_mdb_crosswalk as X
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -614,18 +616,26 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         p = out / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
-    manifest = {rel: hashlib.sha256((out / rel).read_bytes()).hexdigest() for rel in sorted(files)}
     figures_as_of, last_updated = banner_dates()
     refreshed = H.latest_sweep_refresh(catalog)
-    (out / "manifest.json").write_text(
-        json.dumps({
-            "figures_as_of": figures_as_of,
-            "last_updated": last_updated,
-            "data_refreshed_sast": H.iso_sast(refreshed),
-            "data_cadence": H.CADENCE,
-            "files": manifest,
-        }, indent=2) + "\n"
-    )
+    # Wave 2 shared groundwork (RFC-023): sitemap.xml, llms.txt, the station
+    # crosswalk and the geography pin. The committed crosswalk must be current.
+    _rows, _errors = X.check_all()
+    if _errors or not X.OUTPUT_PATH.is_file() or X.OUTPUT_PATH.read_text(encoding="utf-8") != X.render(_rows):
+        raise ContentError("data/sa_geo_saps_crosswalk.json is missing, stale or invalid: " + "; ".join(_errors or ["stale"]))
+    groundwork = G.write_groundwork(out, lastmod=H.iso_sast(refreshed)[:10],
+                                    data_as_of=H.iso_sast(refreshed), indexable=live)
+    manifest = {rel: hashlib.sha256((out / rel).read_bytes()).hexdigest()
+                for rel in sorted(list(files) + groundwork)}
+    dataset_manifest = {
+        "figures_as_of": figures_as_of,
+        "last_updated": last_updated,
+        "data_refreshed_sast": H.iso_sast(refreshed),
+        "data_cadence": H.CADENCE,
+    }
+    dataset_manifest.update(G.manifest_block(H.iso_sast(refreshed), indexable=live))
+    dataset_manifest["files"] = manifest
+    (out / "manifest.json").write_text(json.dumps(dataset_manifest, indent=2) + "\n")
     return out
 
 
