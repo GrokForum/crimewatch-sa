@@ -64,7 +64,7 @@ REQUIRED_PAGES = ["index.html", "heat-map/index.html", "trends/index.html",
                   "assets/health-line.js", "assets/trends.js",
                   "assets/trends-data.js", "assets/stations.js",
                   "assets/stations-data.js", "assets/station-keys.json"]
-TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml"}
+TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml", ".xml"}
 GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
 GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
 GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'

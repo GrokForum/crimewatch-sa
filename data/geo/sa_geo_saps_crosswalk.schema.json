@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+  "title": "SAPS Police Station to MDB Municipality Crosswalk Schema (RFC-WD-004)",
+  "description": "Canonical schema contract shared by CrimeWatch SA and PoliceWatch SA for mapping SAPS police stations to (mdb_code, mdb_vintage). Unmapped stations stay in the table with primary_mdb_code = null.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "saps_station_code",
+      "saps_station_name",
+      "province_code",
+      "mdb_vintage",
+      "primary_mdb_code",
+      "primary_share",
+      "secondary_mdb_codes",
+      "cross_boundary",
+      "mapping_method",
+      "source_id"
+    ],
+    "properties": {
+      "saps_station_code": {
+        "type": "string",
+        "minLength": 1
+      },
+      "saps_station_name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "province_code": {
+        "type": "string",
+        "enum": [
+          "EC",
+          "FS",
+          "GP",
+          "KZN",
+          "LP",
+          "MP",
+          "NC",
+          "NW",
+          "WC"
+        ]
+      },
+      "mdb_vintage": {
+        "type": "string",
+        "enum": [
+          "2021",
+          "2026"
+        ]
+      },
+      "primary_mdb_code": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 2
+      },
+      "primary_share": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "secondary_mdb_codes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 2
+        }
+      },
+      "cross_boundary": {
+        "type": "boolean"
+      },
+      "mapping_method": {
+        "type": "string",
+        "enum": [
+          "polygon_overlap",
+          "reviewed_name_match",
+          "unmapped"
+        ]
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

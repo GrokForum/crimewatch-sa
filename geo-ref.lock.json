@@ -1,0 +1,31 @@
+{
+  "_comment": "Shared geography key pin (Wave 2 shared groundwork). The reference files vendored under data/geo/ are byte copies of the files served from the pinned tag; the generator and tests fail closed if a vendored copy does not match its sha256 here.",
+  "source_repo": "GrokForum/watch-directory",
+  "source_base_url": "https://watch.grokforum.site/data/v1/geo/",
+  "tag": "geo-v1.0.0",
+  "commit_sha": "5174759ec5e18638d671f523521a4ebffddc5503",
+  "mdb_vintage": "2021",
+  "province_codes": [
+    "EC",
+    "FS",
+    "GP",
+    "KZN",
+    "LP",
+    "MP",
+    "NC",
+    "NW",
+    "WC"
+  ],
+  "files": {
+    "sa_geo_municipalities.json": {
+      "url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json",
+      "vendored_path": "data/geo/sa_geo_municipalities.json",
+      "sha256": "894b02c625438898dac9c7cf544f0425cd8fd76c7ae383a7c9ad88269cd12a7b"
+    },
+    "sa_geo_saps_crosswalk.schema.json": {
+      "url": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+      "vendored_path": "data/geo/sa_geo_saps_crosswalk.schema.json",
+      "sha256": "07c178b3326c789c1f9777d8af094fea67b6975077fe369018a419ccaf3628e4"
+    }
+  }
+}
