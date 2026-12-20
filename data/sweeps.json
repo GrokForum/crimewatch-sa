@@ -1204,7 +1204,7 @@
           "kind": "official",
           "title": "Two men shot dead in Barberton; no arrests",
           "place": "Barberton, Mpumalanga",
-          "summary": "The official SAPS account, posted on 6 December 2026, said police in Barberton are investigating a double murder after a shooting on 5 December at about 21:00 at Ext 10 in Barberton. Police said a man aged 34 was found on the road with multiple gunshot wounds and was certified dead at the scene, and a second man, aged 20, was taken to hospital and later died. A case with two counts of murder was opened, no one has been arrested, and the motive is unknown. The victims are not named here.",
+          "summary": "The official SAPS account, posted on 6 December 2026, said police in Barberton are investigating a double murder after a shooting on 5 December at about 21:00 in Barberton. Police said a man aged 34 was found on the road with multiple gunshot wounds and was certified dead at the scene, and a second man, aged 20, was taken to hospital and later died. A case with two counts of murder was opened, no one has been arrested, and the motive is unknown. The victims are not named here.",
           "label": "Established",
           "handles": [
             {
@@ -1274,7 +1274,7 @@
           "kind": "official",
           "title": "Two men arrested near Villa Nora on rhino-poaching conspiracy and unlicensed firearm charges",
           "place": "Villa Nora, Waterberg District, Limpopo",
-          "summary": "The official SAPS account, posted on 5 December 2026, said police received information at about 17:00 on Friday, 4 December 2026, that men travelling from Phalaborwa were on their way to the Villa Nora policing area to commit rhino poaching. At about 20:15 police stopped a vehicle next to Phahladira Mall; three men ran away and one was arrested on the spot, and a second was later found and arrested. Police said a hunting rifle was found concealed under the back seat and a silencer under the passenger seat, and that a manhunt for the remaining suspects is under way. The two men, aged 35 and 44, were expected to appear before the Phalala Magistrate's Court on Monday, 7 December 2026, on charges of possession of an unlicensed firearm and conspiracy to commit a crime. The suspects are not named here. The charges are what was alleged, not what has been proven.",
+          "summary": "The official SAPS account, posted on 5 December 2026, said police received information at about 17:00 on Friday, 4 December 2026, that men travelling from Phalaborwa were on their way to the Villa Nora policing area to commit rhino poaching. At about 20:15 police stopped a vehicle next to a mall in the Villa Nora policing area; three men ran away and one was arrested on the spot, and a second was later found and arrested. Police said a hunting rifle was found concealed under the back seat and a silencer under the passenger seat, and that a manhunt for the remaining suspects is under way. The two men, aged 35 and 44, were expected to appear before the Phalala Magistrate's Court on Monday, 7 December 2026, on charges of possession of an unlicensed firearm and conspiracy to commit a crime. The suspects are not named here. The charges are what was alleged, not what has been proven.",
           "label": "Alleged",
           "handles": [
             {
@@ -1295,7 +1295,7 @@
     {
       "date": "2026-12-05",
       "compiled_sast": "about 18:00 SAST",
-      "summary": "Western Cape police said three men were killed and a fourth wounded in a shooting in Grassy Park, early on 5 December, with no arrests at the time of the reports. IOL reported that a Johannesburg Metropolitan Police Department officer was killed and a colleague wounded on patrol in Protea Glen on 3 December, and that a suspect was later arrested. No headline quarterly figure changed.",
+      "summary": "Western Cape police said three men were killed and a fourth wounded in a shooting in Grassy Park, early on 5 December, with no arrests at the time of the reports. IOL reported that a Johannesburg Metropolitan Police Department officer was killed and a colleague wounded on patrol in Soweto on 3 December, and that a suspect was later arrested. No headline quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-05-grassy-park-shooting",
@@ -1323,11 +1323,11 @@
           ]
         },
         {
-          "id": "2026-12-05-protea-glen-jmpd",
+          "id": "2026-12-05-soweto-jmpd",
           "kind": "news",
-          "title": "JMPD officer killed and a colleague wounded in Protea Glen; a suspect arrested",
-          "place": "Protea Glen, Soweto, Gauteng",
-          "summary": "IOL reported on 4 December 2026 that a Johannesburg Metropolitan Police Department officer, Thulani Hobiana, was killed and another officer injured after they were shot at while on patrol in Protea Glen on the evening of 3 December 2026. JMPD spokesperson Superintendent Xolani Fihla told The Star that at about 23:21 the two officers approached a white Toyota Hilux, with people gathered at the vehicle, to investigate an alleged altercation, and that two gunshots were fired at them. Officer Hobiana was declared deceased at the scene; his colleague sustained a gunshot wound to the left hand. Fihla said the primary shooter, a male suspect, was found two hours later in Lehae, where the vehicle was also recovered, and was arrested and allegedly found in possession of a firearm and ammunition. Police opened cases of murder and attempted murder. The suspect is not named here. The charges are what was alleged, not what has been proven.",
+          "title": "JMPD officer killed and a colleague wounded in Soweto; a suspect arrested",
+          "place": "Soweto, Gauteng",
+          "summary": "IOL reported on 4 December 2026 that a Johannesburg Metropolitan Police Department officer, Thulani Hobiana, was killed and another officer injured after they were shot at while on patrol in Soweto on the evening of 3 December 2026. JMPD spokesperson Superintendent Xolani Fihla told The Star that at about 23:21 the two officers approached a white Toyota Hilux, with people gathered at the vehicle, to investigate an alleged altercation, and that two gunshots were fired at them. Officer Hobiana was declared deceased at the scene; his colleague sustained a gunshot wound to the left hand. Fihla said the primary shooter, a male suspect, was found two hours later in Soweto, where the vehicle was also recovered, and was arrested and allegedly found in possession of a firearm and ammunition. Police opened cases of murder and attempted murder. The suspect is not named here. The charges are what was alleged, not what has been proven.",
           "label": "Established",
           "handles": [],
           "sources": [
@@ -1450,7 +1450,7 @@
     {
       "date": "2026-12-02",
       "compiled_sast": "about 06:00 SAST",
-      "summary": "The North West Provincial Initiation Coordinating Committee said 21 children had been rescued from illegal initiation schools and seven people arrested. SABC News reported that Orange Farm police had opened 51 missing persons cases between 14 and 30 November and set up a task team on incidents linked to initiation schools. Police said three people were shot dead in Khayelitsha and that a police officer was a possible suspect. Court reports from the last 24 hours on the Lavender Hill mass-shooting case and the Phala Phala farm theft sentences are listed below. No headline quarterly figure changed.",
+      "summary": "The North West Provincial Initiation Coordinating Committee said 21 children had been rescued from illegal initiation schools and seven people arrested. SABC News reported that Orange Farm police had opened 51 missing persons cases between 14 and 30 November and set up a task team on incidents linked to initiation schools. Police said three people were shot dead in Khayelitsha and that a police officer was a possible suspect. Court reports from the last 24 hours on the Cape Town mass-shooting case and the Phala Phala farm theft sentences are listed below. No headline quarterly figure changed.",
       "items": [
         {
           "id": "2026-12-02-nw-initiation-rescues",
@@ -1508,11 +1508,11 @@
           ]
         },
         {
-          "id": "2026-12-02-lavender-hill-bail",
+          "id": "2026-12-02-cape-town-mass-shooting-bail",
           "kind": "news",
-          "title": "Lavender Hill mass-shooting accused abandon bail application",
-          "place": "Lavender Hill, Western Cape",
-          "summary": "IOL reported on 1 December 2026 that four men arrested over the mass shooting in Lavender Hill, on Saturday, 24 October 2026, in which five people were killed and three injured, abandoned their bail application in the Wynberg Magistrate's Court. The report says they were formally charged with five counts of murder, three counts of attempted murder, possession of a firearm and possession of ammunition, and that police believe the motive is gang-related. The Western Cape Police Commissioner said firearms seized at a Muizenberg roadblock the morning after the shooting were linked to it by ballistic testing. The case was postponed to 4 March 2027 for further investigation. The accused are not named. The charges and the police account of motive are what was alleged, not what has been proven.",
+          "title": "Cape Town mass-shooting accused abandon bail application",
+          "place": "Cape Town, Western Cape",
+          "summary": "IOL reported on 1 December 2026 that four men arrested over the mass shooting in Cape Town, on Saturday, 24 October 2026, in which five people were killed and three injured, abandoned their bail application in the Wynberg Magistrate's Court. The report says they were formally charged with five counts of murder, three counts of attempted murder, possession of a firearm and possession of ammunition, and that police believe the motive is gang-related. The Western Cape Police Commissioner said firearms seized at a Muizenberg roadblock the morning after the shooting were linked to it by ballistic testing. The case was postponed to 4 March 2027 for further investigation. The accused are not named. The charges and the police account of motive are what was alleged, not what has been proven.",
           "label": "Alleged",
           "handles": [],
           "sources": [
