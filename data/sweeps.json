@@ -3,6 +3,115 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-20",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "Three SAPS sergeants were arrested in KwaZulu-Natal on corruption, extortion and unlicensed-firearm charges over an alleged R1 million extortion attempt targeting the Ugu District Municipality Manager. Nationwide SAPS operations across four provinces seized counterfeit goods and illicit cigarettes worth more than R124 million with 13 arrests. In court outcomes, the Estcourt Regional Court sentenced two men to life imprisonment each for the January 2024 murder of IFP branch secretary Mthokozisi Sithole in Weenen and a third man to an effective 23 years for a related 2023 murder, while the Durban Specialised Commercial Crimes Court sentenced a 62-year-old woman to 12 years' imprisonment for a R121 million fraud against Tiger Brands. In Dundee, two murder suspects aged 18 and 20 and a SAPS warrant officer were hospitalised after a shootout, and two suspects aged 40 and 41 were arrested in a Newcastle drug and firearm seizure. No headline national or provincial quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-20-ugu-three-saps-sergeants-extortion-arrest",
+          "kind": "news",
+          "title": "Three SAPS sergeants arrested over alleged R1 million extortion of Ugu municipal manager",
+          "place": "Margate, KwaZulu-Natal",
+          "summary": "IOL reported on 19 December 2026 that three SAPS sergeants were arrested on Friday, 18 December 2026, by the Violent Organised Crime Team and charged with corruption, extortion and possession of an unlicensed firearm. Police said in a Saturday statement that the arrests followed an alleged incident on 13 November 2026 in which four individuals posing as provincial detectives allegedly presented a fake case docket at the office of the Ugu District Municipality Manager and demanded R1 million. The three junior officers are expected to appear in the Margate Magistrate's Court on Monday, 21 December 2026.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (19 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-19-three-saps-sergeants-arrested-for-corruption-and-extortion-after-alleged-r1-million-shakedown-of-ugu-municipal-manager/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-counterfeit-illicit-cigarettes-r124m-seizure",
+          "kind": "news",
+          "title": "Police seize counterfeit goods and illicit cigarettes worth more than R124 million; 13 arrested",
+          "place": "Pretoria, Gauteng",
+          "summary": "IOL reported on 19 December 2026 that nationwide multi-disciplinary SAPS operations across Gauteng, KwaZulu-Natal, the Free State and North West seized counterfeit goods and illicit cigarettes valued at more than R124 million and resulted in 13 arrests on 19 December 2026. SAPS spokesperson Colonel Amanda van Wyk said 10 suspects face charges under the Immigration Act and three were arrested for dealing in illicit goods.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (19 December 2026)",
+              "url": "https://iol.co.za/sundayindependent/news/2026-12-19-police-seize-counterfeit-goods-and-illicit-cigarettes-worth-r124m-13-arrested/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-weenen-ifp-murder-life-sentences",
+          "kind": "news",
+          "title": "Two men sentenced to life imprisonment for 2024 murder of IFP branch secretary in Weenen",
+          "place": "Weenen, KwaZulu-Natal",
+          "summary": "IOL reported that the Estcourt Regional Court on Friday, 18 December 2026, sentenced Sthembiso Nkululeko Xulu (24) and Mduduzi Mncube (29) to life imprisonment each for the 27 January 2024 murder of Inkatha Freedom Party branch secretary Mthokozisi Sithole in Weenen, plus 15 years' imprisonment each for unlawful possession of a firearm, and declared them unfit to possess a firearm (about 23 months from offence to sentencing, our calculation from those dates). A third man, Sithabiso Mncube, who was acquitted of Sithole's murder but convicted of the April 2023 murder of Thembinkosi Manana in which the same firearm was used, was sentenced to an effective 23 years' imprisonment.",
+          "label": "Proven",
+          "sources": [
+            {
+              "title": "IOL (18 December 2026)",
+              "url": "https://iol.co.za/mercury/news/2026-12-18-life-sentences-for-killers-of-ifp-leader-mthokozisi-sithole/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-durban-r121m-fraud-12-year-sentence",
+          "kind": "news",
+          "title": "Durban woman sentenced to 12 years' imprisonment for R121 million Tiger Brands fraud",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "IOL reported on 19 December 2026 that Savithrie Samuel (62) was sentenced to 12 years' imprisonment by the Durban Specialised Commercial Crimes Court after being convicted on 60 counts of fraud and 60 counts of money laundering. The court heard she defrauded Tiger Brands of R121 million between July 2009 and March 2014 through false service agreements and invoices linked to Jocatus CC, and ordered her to pay the State R1,335,883.05.",
+          "label": "Proven",
+          "sources": [
+            {
+              "title": "IOL (19 December 2026)",
+              "url": "https://iol.co.za/thepost/news/2026-12-19-durban-woman-jailed-for-12-years-over-r121m-tiger-brands-fraud/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-dundee-shootout-two-suspects-arrested",
+          "kind": "official",
+          "title": "Two murder suspects and SAPS warrant officer hospitalised after Dundee shootout",
+          "place": "Dundee, KwaZulu-Natal",
+          "summary": "The official SAPS account and IOL reported on Saturday, 19 December 2026, that two suspects aged 18 and 20 and a SAPS warrant officer were hospitalised after a shootout in Dundee during an intelligence-driven operation by Dundee detectives and the Glencoe K9 Unit tracing suspects wanted for a November 2026 murder. Police said gunfire came from inside a house as officers approached, wounding a warrant officer in the upper leg; officers returned fire, wounding both suspects, and recovered two pistols and four rounds of ammunition. Both suspects were arrested and charged with attempted murder and possession of unlicensed firearms and ammunition.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (19 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134308008138015187"
+            },
+            {
+              "title": "IOL (19 December 2026)",
+              "url": "https://iol.co.za/news/south-africa/kwazulu-natal/2026-12-19-kwazulu-natal-shootout-leaves-two-suspects-and-police-officer-in-hospital/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-20-newcastle-drugs-firearm-arrests",
+          "kind": "official",
+          "title": "Two suspects arrested in Newcastle drug and firearm seizure",
+          "place": "Newcastle, KwaZulu-Natal",
+          "summary": "The official SAPS account reported on Saturday, 19 December 2026, that an intelligence-driven operation by members of the KwaZulu-Natal Provincial Drugs and Firearms Unit in Newcastle resulted in the arrest of two suspects aged 40 and 41 and the seizure of drugs, a firearm and ammunition.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (19 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134265278930223323"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "compiled_sast": "about 06:00 SAST",
       "summary": "Hawks investigators in Limpopo arrested the Municipal Manager of Mogalakwena Local Municipality over alleged irregularities involving legal invoices exceeding R71 million. In Johannesburg, a 42-year-old man was sentenced to 20 years' direct imprisonment for two June 2023 cash-in-transit robberies, and a 32-year-old man handed himself over to police after three women were shot dead south of Johannesburg. IPID arrested a SAPS Warrant Officer at King Shaka International Airport in a R1,000 corruption sting, Western Cape detectives made two arrests in a 2015 George murder cold case, Eastern Cape police opened a double-murder investigation in Willowvale, and the Department of Forestry, Fisheries and the Environment warned against illegal marine harvesting after 288 undersized West Coast Rock Lobster tails were seized in Langebaan. No headline national or provincial quarterly figure changed.",
