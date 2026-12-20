@@ -77,7 +77,7 @@ def test_crosswalk_validates_against_pinned_schema(crosswalk):
     assert X.semantic_errors(crosswalk, X.load_municipalities()) == []
 
 
-def test_schema_validator_catches_violations(crosswalk):
+def test_schema_check_catches_violations(crosswalk):
     schema = json.loads((ROOT / "data/geo/sa_geo_saps_crosswalk.schema.json").read_text(encoding="utf-8"))
     bad = json.loads(json.dumps(crosswalk[:1]))
     bad[0]["province_code"] = "GT"
