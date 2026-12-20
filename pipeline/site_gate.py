@@ -57,10 +57,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SITE = ROOT / "build" / "site"
 BANNED_HASHES_FILE = Path(__file__).resolve().parent / "banned_terms.sha256"
 
-REQUIRED_PAGES = ["index.html", "heat-map/index.html", "high-profile/index.html",
+REQUIRED_PAGES = ["index.html", "heat-map/index.html", "trends/index.html",
+                  "stations/index.html", "high-profile/index.html",
                   "media-gap/index.html", "daily-sweeps/index.html",
                   "method/index.html", "robots.txt", "_config.yml",
-                  "assets/health-line.js"]
+                  "assets/health-line.js", "assets/trends.js",
+                  "assets/trends-data.js", "assets/stations.js",
+                  "assets/stations-data.js", "assets/station-keys.json"]
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml", ".xml"}
 GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
 GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
@@ -237,7 +240,7 @@ class _Page(HTMLParser):
 
 
 def _internal_ok(site: Path, href: str) -> bool:
-    target = href.split("#", 1)[0]
+    target = href.split("#", 1)[0].split("?", 1)[0]
     if target == "":
         return True
     if not target.startswith("/") or target.startswith("//"):
@@ -354,7 +357,7 @@ FRESH_PAGES = {
     "high-profile/index.html": "high_profile",
     "media-gap/index.html": "media_gap",
 }
-QUARTERLY_PAGES = ("index.html", "heat-map/index.html")
+QUARTERLY_PAGES = ("index.html", "heat-map/index.html", "trends/index.html", "stations/index.html")
 FRESHNESS_RE = re.compile(r'<p class="freshness">([^<]*)</p>')
 FRESHNESS_NOTE_PAGES = ("high-profile/index.html", "media-gap/index.html")
 
@@ -391,7 +394,8 @@ def check_freshness(site: Path) -> tuple:
     if quarterly is not None:
         for rel in QUARTERLY_PAGES:
             expected[rel] = F.stamp_quarterly(quarterly)
-    for rel in ("index.html", "heat-map/index.html", "high-profile/index.html",
+    for rel in ("index.html", "heat-map/index.html", "trends/index.html",
+                "stations/index.html", "high-profile/index.html",
                 "media-gap/index.html", "method/index.html"):
         path = site / rel
         if not path.is_file():
@@ -498,8 +502,100 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
                 fails.append(f"{rel}: missing required external-publication disclaimer")
         if rel == "assets/map-data.js":
             fails.extend(check_map_data(rel, text, allowed_urls))
+        if rel == "assets/trends-data.js":
+            fails.extend(check_trends_data(rel, text, allowed_urls))
+        if rel == "assets/stations-data.js":
+            fails.extend(check_stations_data(rel, text, allowed_urls))
+        if rel == "assets/station-keys.json":
+            fails.extend(check_station_keys_json(rel, text, allowed_urls))
         if rel == "assets/sweeps-data.js":
             fails.extend(check_sweeps_data(rel, text, allowed_urls))
+    return fails
+
+
+
+TRENDS_TOP_KEYS = {
+    "figures_as_of", "last_updated", "periods", "period_note", "source",
+    "population_source", "national_population", "categories",
+    "summary_categories", "national", "provinces", "districts",
+    "districtDisputes",
+}
+STATIONS_TOP_KEYS = {
+    "figures_as_of", "last_updated", "periods", "source", "layers",
+    "noData", "districtDisputes", "districts", "stations",
+}
+STATION_KEYS_TOP_KEYS = {
+    "schema_version", "period", "source_url", "province_codes", "slug_rule",
+    "station_count", "district_count", "stations", "districts",
+}
+
+
+def check_trends_data(rel: str, text: str, allowed_urls: set) -> list:
+    prefix = "window.CW_TRENDS = "
+    if not text.startswith(prefix):
+        return [f"{rel}: unexpected trends data wrapper"]
+    try:
+        d = json.loads(text[len(prefix):].rstrip().rstrip(";"))
+    except ValueError as exc:
+        return [f"{rel}: trends data not valid JSON ({exc})"]
+    fails = []
+    if set(d) != TRENDS_TOP_KEYS:
+        fails.append(f"{rel}: trends data keys differ from the reviewed schema: {sorted(set(d) ^ TRENDS_TOP_KEYS)}")
+    for field in ("source", "population_source"):
+        if d.get(field) not in allowed_urls:
+            fails.append(f"{rel}: {field} URL is not on the reviewed source register: {d.get(field)}")
+    for url in re.findall(r"https?://[^\s\"\']+", text):
+        if url not in allowed_urls:
+            fails.append(f"{rel}: URL is not on the reviewed source register: {url}")
+    if len(d.get("categories", [])) != len(d.get("national", [])):
+        fails.append(f"{rel}: national trend row count does not match category count")
+    return fails
+
+
+def check_stations_data(rel: str, text: str, allowed_urls: set) -> list:
+    prefix = "window.CW_STATIONS = "
+    if not text.startswith(prefix):
+        return [f"{rel}: unexpected stations data wrapper"]
+    try:
+        d = json.loads(text[len(prefix):].rstrip().rstrip(";"))
+    except ValueError as exc:
+        return [f"{rel}: stations data not valid JSON ({exc})"]
+    fails = []
+    if set(d) != STATIONS_TOP_KEYS:
+        fails.append(f"{rel}: stations data keys differ from the reviewed schema: {sorted(set(d) ^ STATIONS_TOP_KEYS)}")
+    if d.get("source") not in allowed_urls:
+        fails.append(f"{rel}: source URL is not on the reviewed source register: {d.get('source')}")
+    for url in re.findall(r"https?://[^\s\"\']+", text):
+        if url not in allowed_urls:
+            fails.append(f"{rel}: URL is not on the reviewed source register: {url}")
+    for lay in d.get("layers", []):
+        if lay.get("key") in ("gangs", "political", "farm") and lay.get("available"):
+            fails.append(f"{rel}: {lay['key']} layer marked available but has no station-level SAPS data")
+    st_keys = [r.get("k") for r in d.get("stations", [])]
+    if len(st_keys) != len(set(st_keys)):
+        fails.append(f"{rel}: duplicate station_key in stations payload")
+    dist_keys = [r.get("k") for r in d.get("districts", [])]
+    if len(dist_keys) != len(set(dist_keys)):
+        fails.append(f"{rel}: duplicate district_key in districts payload")
+    return fails
+
+
+def check_station_keys_json(rel: str, text: str, allowed_urls: set) -> list:
+    try:
+        d = json.loads(text)
+    except ValueError as exc:
+        return [f"{rel}: station keys file not valid JSON ({exc})"]
+    fails = []
+    if set(d) != STATION_KEYS_TOP_KEYS:
+        fails.append(f"{rel}: station keys top-level keys differ from schema: {sorted(set(d) ^ STATION_KEYS_TOP_KEYS)}")
+    if d.get("source_url") not in allowed_urls:
+        fails.append(f"{rel}: source_url is not on the reviewed source register: {d.get('source_url')}")
+    st_keys = [r.get("station_key") for r in d.get("stations", [])]
+    if len(st_keys) != d.get("station_count") or len(st_keys) != len(set(st_keys)):
+        fails.append(f"{rel}: station_count mismatch or duplicate station_key")
+    dist_keys = [r.get("district_key") for r in d.get("districts", [])]
+    if len(dist_keys) != d.get("district_count") or len(dist_keys) != len(set(dist_keys)):
+        fails.append(f"{rel}: district_count mismatch or duplicate district_key")
     return fails
 
 

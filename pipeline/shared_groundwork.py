@@ -76,6 +76,8 @@ def llms_txt(site: Path) -> str:
     titles = {
         "/": "Home",
         "/heat-map/": "Heat map",
+        "/trends/": "Trends",
+        "/stations/": "Stations",
         "/high-profile/": "High-profile crimes",
         "/media-gap/": "Media vs official",
         "/daily-sweeps/": "Daily sweeps",

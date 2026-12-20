@@ -51,7 +51,9 @@ import daily_release as dr
 import fresh_pages as F
 import health_line as H
 import site_content as C
+import station_keys as SK
 import sweeps
+import trends_data as TD
 import shared_groundwork as G
 import saps_mdb_crosswalk as X
 
@@ -85,6 +87,8 @@ NO_STATION_DATA = "No station-level SAPS data"
 PAGES = [
     ("/", "Home"),
     ("/heat-map/", "Heat map"),
+    ("/trends/", "Trends"),
+    ("/stations/", "Stations"),
     ("/high-profile/", "High-profile crimes"),
     ("/media-gap/", "Media vs official"),
     ("/daily-sweeps/", "Daily sweeps"),
@@ -388,6 +392,8 @@ def home_page(quarterly, indexable=False):
 <h2>On this site</h2>
 <ul>
 <li><a href="/heat-map/">Heat map</a>: zoom from South Africa to a province, its police districts and stations, by crime type.</li>
+<li><a href="/trends/">Trends</a>: all 44 official SAPS crime categories across national, provincial and district levels, with period-over-period change and derived rates per 100,000.</li>
+<li><a href="/stations/">Stations</a>: searchable directory and profile for every police station (1,174) and police district (55), with official counts, ranks and canonical station keys.</li>
 <li><a href="/high-profile/">High-profile crimes</a>: murder, rape, GBV, kidnapping, gang violence, farm and rural violence, political killings and wildlife crime.</li>
 <li><a href="/media-gap/">Media vs official</a>: what the official tables emphasise against what the news emphasised, and misreported statistics.</li>
 <li><a href="/daily-sweeps/">Daily sweeps</a>: pick a day, or search official, police and media handles, in the daily editions.</li>
@@ -430,6 +436,106 @@ def heat_map_page(payload, paths, viewbox, quarterly, indexable=False):
 <p class="note">District figures are the workbook's own police-district rows. In Amathole and City of Cape Town the district row and the sum of its station rows differ (labelled Disputed in the district table); national totals still match. Province totals use the workbook's province rows, so the official provincial murder figures are Eastern Cape 1,068 (station rows sum to 1,064) and Western Cape 1,109 (station rows sum to 1,113; an age-and-sex table gives 1,110). See the high-profile page for the Western Cape's three official totals. {label_tag('Disputed')}</p>
 <p class="note">Boundaries: {src_links(['natural_earth'])}. No official police-district boundary map was verified, so districts and stations are listed, not drawn.</p>"""
     return page("/heat-map/", "Heat map", body, scripts=("/assets/map-data.js", "/assets/map.js"), indexable=indexable)
+
+
+
+def trends_page(tpayload, quarterly, indexable=False):
+    p0 = tpayload["periods"][0]["label"]
+    p1 = tpayload["periods"][1]["label"]
+    static_rows = []
+    for cat, vals in zip(tpayload["categories"], tpayload["national"]):
+        q25, q26, diff, pct, rate = vals
+        diff_txt = f"+{fmt(diff)}" if diff > 0 else fmt(diff)
+        pct_txt = "new" if (pct is None and q26) else ("0.0%" if pct is None else (f"+{pct:.1f}%" if pct > 0 else f"{pct:.1f}%"))
+        static_rows.append(
+            f"<tr><td>{e(cat)}</td><td class=\"n\">{fmt(q25)}</td><td class=\"n\">{fmt(q26)}</td>"
+            f"<td class=\"n\">{e(diff_txt)}</td><td class=\"n\">{e(pct_txt)}</td><td class=\"n\">{rate:.1f}</td></tr>"
+        )
+    body = f"""<h1>Category and quarterly trends</h1>
+{freshness_tag(F.stamp_quarterly(quarterly))}
+<p>Official SAPS recorded crime counts across all {len(tpayload["categories"])} categories at national, provincial and police-district levels ({e(p0)} vs {e(p1)}). {label_tag('Proven')} {src_links(['saps_q2_xlsx', 'saps_q2'])}</p>
+<p class="note">{e(tpayload["period_note"])} Rates per 100,000 are arithmetic from official SAPS counts and the official SAPS 2021-series provincial population figures (national denominator: {fmt(tpayload["national_population"])}); district population denominators are not published in this release.</p>
+<div id="trends-app">
+<div class="trend-tools" hidden>
+<div class="field"><label for="trend-view">Geography level</label>
+<select id="trend-view">
+<option value="national">National (all categories)</option>
+<option value="province">By province (one category)</option>
+<option value="district">By police district (one category)</option>
+</select></div>
+<div class="field" id="trend-scope-wrap"><label for="trend-scope">Category scope</label>
+<select id="trend-scope">
+<option value="all">All 44 official categories</option>
+<option value="summary">Headline &amp; summary groups</option>
+</select></div>
+<div class="field" id="trend-cat-wrap" hidden><label for="trend-cat">Crime category</label>
+<select id="trend-cat"></select></div>
+<div class="field" id="trend-prov-wrap" hidden><label for="trend-prov">Province</label>
+<select id="trend-prov"><option value="">All provinces</option></select></div>
+<div class="field"><label for="trend-sort">Sort by</label>
+<select id="trend-sort">
+<option value="q26_desc">{e(p1)} (highest)</option>
+<option value="q25_desc">{e(p0)} (highest)</option>
+<option value="diff_desc">Count change (largest rise)</option>
+<option value="diff_asc">Count change (largest fall)</option>
+<option value="pct_desc">% change (highest)</option>
+<option value="rate_desc">Per 100,000 (derived, highest)</option>
+<option value="name">Name (A–Z)</option>
+</select></div>
+<div class="field"><label for="trend-filter">Filter</label>
+<input type="search" id="trend-filter" placeholder="e.g. Murder or Gauteng"></div>
+</div>
+<p id="trend-status" class="note" aria-live="polite"></p>
+<div id="trends-output"></div>
+</div>
+<section id="trends-static">
+<h2>South Africa: all {len(tpayload["categories"])} official categories ({e(p0)} vs {e(p1)})</h2>
+<table><thead><tr><th>Crime category</th><th class="n">{e(p0)}</th><th class="n">{e(p1)}</th><th class="n">Count change</th><th class="n">% change</th><th class="n">Per 100,000 (derived)</th></tr></thead><tbody>{''.join(static_rows)}</tbody></table>
+</section>"""
+    return page("/trends/", "Category and quarterly trends", body, scripts=("/assets/trends-data.js", "/assets/trends.js"), indexable=indexable)
+
+
+def stations_page(spayload, sk_doc, quarterly, indexable=False):
+    top_stations = sorted(
+        spayload["stations"],
+        key=lambda s: (-s["v"]["murder"][0], s["s"]),
+    )[:20]
+    top_rows = []
+    for s in top_stations:
+        m26, m25 = s["v"]["murder"]
+        r26 = s["v"]["gbv_rape"][0]
+        k26 = s["v"]["kidnapping"][0]
+        a26 = s["v"]["all_17_serious"][0]
+        top_rows.append(
+            f'<tr><td><a href="/stations/?station={e(s["k"])}">{e(s["s"])}</a></td>'
+            f'<td><a href="/stations/?district={e(s["dk"])}">{e(s["d"])}</a></td>'
+            f'<td>{e(s["p"])}</td><td class="n">{fmt(m26)}</td><td class="n">{fmt(m25)}</td>'
+            f'<td class="n">{fmt(r26)}</td><td class="n">{fmt(k26)}</td><td class="n">{fmt(a26)}</td></tr>'
+        )
+    prov_counts = {}
+    for s in spayload["stations"]:
+        prov_counts[s["p"]] = prov_counts.get(s["p"], 0) + 1
+    dist_counts = {}
+    for d in spayload["districts"]:
+        dist_counts[d["p"]] = dist_counts.get(d["p"], 0) + 1
+    prov_rows = "".join(
+        f'<tr><td>{e(p)}</td><td><code>{e(SK.PROVINCE_CODES[p])}</code></td>'
+        f'<td class="n">{fmt(dist_counts.get(p, 0))}</td><td class="n">{fmt(prov_counts.get(p, 0))}</td></tr>'
+        for p in sorted(SK.PROVINCE_CODES)
+    )
+    body = f"""<h1>Police stations and districts</h1>
+{freshness_tag(F.stamp_quarterly(quarterly))}
+<p>Official SAPS counts and rankings for all {fmt(sk_doc["station_count"])} police stations and {fmt(sk_doc["district_count"])} police districts across South Africa (Jul–Sep 2026 vs Jul–Sep 2025). Places stop at police-station level; no street, farm or private victim location is shown. {label_tag('Proven')} {src_links(['saps_q2_xlsx'])}</p>
+<p class="note">Canonical join keys (<code>&lt;prov&gt;-&lt;station-slug&gt;</code>, e.g. <code>wc-khayelitsha</code>, <code>gp-sandton</code>) are published as <a href="/assets/station-keys.json">station-keys.json</a> for cross-linking across watch sites. Deep-link any profile with <code>?station=&lt;station_key&gt;</code> or <code>?district=&lt;district_key&gt;</code>, or explore from the <a href="/heat-map/">heat map</a>.</p>
+<div id="stations-app" aria-live="polite"></div>
+<section id="stations-static">
+<h2>Coverage by province</h2>
+<table><thead><tr><th>Province</th><th>Code</th><th class="n">Police districts</th><th class="n">Police stations</th></tr></thead><tbody>{prov_rows}</tbody></table>
+<h2>Top 20 police stations by recorded murder (Jul–Sep 2026)</h2>
+<p class="note">Enable JavaScript to search all {fmt(sk_doc["station_count"])} stations and {fmt(sk_doc["district_count"])} districts or open any profile inline. {label_tag('Proven')}</p>
+<table><thead><tr><th>Station</th><th>District</th><th>Province</th><th class="n">Murder (Jul–Sep 2026)</th><th class="n">Jul–Sep 2025</th><th class="n">GBV: rape</th><th class="n">Kidnapping</th><th class="n">All 17 serious</th></tr></thead><tbody>{''.join(top_rows)}</tbody></table>
+</section>"""
+    return page("/stations/", "Police stations and districts", body, scripts=("/assets/stations-data.js", "/assets/stations.js"), indexable=indexable)
 
 
 def high_profile_page(hp, indexable=False):
@@ -585,6 +691,15 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
     sweep_payload = sweeps.payload(catalog)
     long_df, stations, districts, pop, geo = load_frames()
     payload = map_payload(long_df, stations, districts, pop)
+    figures_as_of, last_updated = banner_dates()
+    sk_doc = SK.build_station_keys(
+        stations,
+        districts,
+        str(stations["period"].iloc[0]),
+        str(stations["source_url"].iloc[0]),
+    )
+    tpayload = TD.trends_payload(long_df, stations, districts, pop, figures_as_of, last_updated, sk_doc=sk_doc)
+    spayload = TD.stations_payload(stations, districts, LAYERS, NO_STATION_DATA, figures_as_of, last_updated, sk_doc=sk_doc)
     paths, viewbox = project_paths(geo)
     F.assert_method_fresh()
     hp = F.load_high_profile()
@@ -594,6 +709,8 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
     files = {
         "index.html": home_page(quarterly, indexable=live),
         "heat-map/index.html": heat_map_page(payload, paths, viewbox, quarterly, indexable=live),
+        "trends/index.html": trends_page(tpayload, quarterly, indexable=live),
+        "stations/index.html": stations_page(spayload, sk_doc, quarterly, indexable=live),
         "high-profile/index.html": high_profile_page(hp, indexable=live),
         "media-gap/index.html": media_gap_page(mg, indexable=live),
         "method/index.html": method_page(indexable=live),
@@ -602,9 +719,12 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         "robots.txt": robots,
         "_config.yml": JEKYLL_CONFIG,
         "assets/map-data.js": "window.CW_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
+        "assets/trends-data.js": "window.CW_TRENDS = " + json.dumps(tpayload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
+        "assets/stations-data.js": "window.CW_STATIONS = " + json.dumps(spayload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
+        "assets/station-keys.json": json.dumps(sk_doc, indent=2) + "\n",
         "assets/sweeps-data.js": "window.CW_SWEEPS = " + json.dumps(sweep_payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n",
     }
-    for name in ("site.css", "map.js", "sweeps.js", "health-line.js"):
+    for name in ("site.css", "map.js", "trends.js", "stations.js", "sweeps.js", "health-line.js"):
         files[f"assets/{name}"] = (ASSETS_SRC / name).read_text()
     # Detect /daily/ in planned rels, leftover output, and ASSETS_SRC
     # separately. A source-tree daily page is not copied into `files` before

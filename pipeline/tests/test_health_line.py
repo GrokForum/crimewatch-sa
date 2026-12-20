@@ -23,6 +23,8 @@ JS = ROOT / "site_assets" / "health-line.js"
 PAGES = [
     "index.html",
     "heat-map/index.html",
+    "trends/index.html",
+    "stations/index.html",
     "high-profile/index.html",
     "media-gap/index.html",
     "daily-sweeps/index.html",
@@ -232,6 +234,10 @@ ALLOWED_JS = {
     "assets/map-data.js",
     "assets/sweeps.js",
     "assets/sweeps-data.js",
+    "assets/trends.js",
+    "assets/trends-data.js",
+    "assets/stations.js",
+    "assets/stations-data.js",
 }
 
 

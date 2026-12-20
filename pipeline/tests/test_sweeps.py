@@ -129,6 +129,8 @@ def test_daily_sweeps_page_has_controls_and_disclaimer(site):
 ALL_PAGES = [
     "index.html",
     "heat-map/index.html",
+    "trends/index.html",
+    "stations/index.html",
     "high-profile/index.html",
     "media-gap/index.html",
     "daily-sweeps/index.html",
