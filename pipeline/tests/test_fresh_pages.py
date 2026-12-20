@@ -39,8 +39,8 @@ NEW_ENTRIES = {
     "kidnapping-orange-farm-initiation-2026-12": "kidnapping",
     "kidnapping-north-west-initiation-2026-12": "kidnapping",
 }
-NON_DAILY = ["index.html", "heat-map/index.html", "high-profile/index.html",
-             "media-gap/index.html", "method/index.html"]
+NON_DAILY = ["index.html", "heat-map/index.html", "trends/index.html", "stations/index.html",
+             "high-profile/index.html", "media-gap/index.html", "method/index.html"]
 
 
 @pytest.fixture(scope="module")
@@ -427,6 +427,8 @@ def test_every_non_daily_page_has_its_stamp(site):
     stamps = {
         "index.html": "SAPS quarterly release last checked 3 December 2026 (SAST).",
         "heat-map/index.html": "SAPS quarterly release last checked 3 December 2026 (SAST).",
+        "trends/index.html": "SAPS quarterly release last checked 3 December 2026 (SAST).",
+        "stations/index.html": "SAPS quarterly release last checked 3 December 2026 (SAST).",
         "high-profile/index.html": "Last checked 3 December 2026 (SAST). Last updated 3 December 2026 (SAST).",
         "media-gap/index.html": "Last checked 3 December 2026 (SAST). Last updated 3 December 2026 (SAST).",
         "method/index.html": "Last reviewed 15 December 2026 (SAST).",
