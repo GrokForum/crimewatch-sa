@@ -3,6 +3,115 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-21",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "A 52-year-old Master of the High Court in Pietermaritzburg was arrested by the Political Killings Task Team over the alleged theft of R5.8 million from the Mzabane Makhoba Trust Fund. In Mpumalanga, the Hawks arrested a 63-year-old woman in Calcutta after allegedly finding cash hidden in a roof during a cash-in-transit robbery investigation. In the Western Cape, an integrated Safer Festive Season operation in the Khayelitsha policing precinct arrested nine wanted suspects, including suspects sought for murder and attempted murder, plus four people for unlicensed liquor dealing. In KwaZulu-Natal, police in Newcastle seized suspected counterfeit goods and illicit cigarettes valued at almost R2 million over the weekend. Official SAPS provincial Operation Shanela tallies reported 1,137 arrests across Mpumalanga from 14 to 20 December and 1,123 weekend arrests in Gauteng. No headline national or provincial quarterly figure changed.",
+      "items": [
+        {
+          "id": "2026-12-21-pietermaritzburg-master-high-court-trust-fund-arrest",
+          "kind": "news",
+          "title": "Pietermaritzburg Master of the High Court arrested over alleged R5.8 million trust-fund theft",
+          "place": "Pietermaritzburg, KwaZulu-Natal",
+          "summary": "The Citizen reported on 20 December 2026 that a 52-year-old Master of the High Court in Pietermaritzburg was arrested on Friday, 18 December 2026, by the Political Killings Task Team in KwaZulu-Natal in a case involving the alleged theft of R5.8 million from the Mzabane Makhoba Trust Fund. She faces charges including defeating or obstructing the administration of justice, contravention of Sections 4 and 5 of the Prevention of Organised Crime Act 121 of 1998 (money laundering), and contravention of Section 34 of the Prevention and Combating of Corrupt Activities Act 12 of 2004. She is the fourth person arrested in the case and is expected to appear in the Pietermaritzburg District Court on Monday, 21 December 2026, alongside three other suspects.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "The Citizen (20 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/master-of-high-court-arrested-for-stealing-millions-from-community-trust-fund/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-calcutta-cit-robbery-probe-arrest",
+          "kind": "news",
+          "title": "Hawks arrest 63-year-old woman in Calcutta cash-in-transit robbery probe",
+          "place": "Calcutta, Mpumalanga",
+          "summary": "IOL reported on 20 December 2026 that a 63-year-old woman was arrested during an intelligence-led operation in Calcutta, Mpumalanga, led by the Hawks' Nelspruit Serious Organised Crime Investigation unit together with the National Intervention Unit, Provincial Counter Crime Intelligence and the National Cash-in-Transit Task Team. Officers allegedly found large sums of cash hidden in the roof of her house along with five sealed boxes of wine and six bottles of whisky during a cash-in-transit robbery investigation. She was arrested on charges of possession of suspected stolen property and defeating the ends of justice, and is expected to appear in the Calcutta Magistrate's Court.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (20 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-20-hawks-arrest-63-year-old-mother-in-law-after-hidden-cash-found-in-roof-in-calcutta-cit-robbery-probe/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-khayelitsha-nine-wanted-suspects-arrested",
+          "kind": "news",
+          "title": "Nine wanted suspects arrested in Khayelitsha festive-season police operation",
+          "place": "Khayelitsha, Western Cape",
+          "summary": "IOL reported on 20 December 2026 that an integrated Safer Festive Season operation by SAPS, SANDF, LEAP and Provincial Traffic in the Khayelitsha policing precinct on Saturday, 19 December 2026, resulted in the arrest of nine wanted suspects sought for offences including murder, attempted murder, robbery, assault, burglary and domestic violence. Liquor operations during the crackdown also closed illegal shebeens and led to the arrest of three women aged between 30 and 47 and a 37-year-old man for dealing in liquor without a licence.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (20 December 2026)",
+              "url": "https://iol.co.za/capetimes/news/2026-12-20-nine-wanted-suspects-arrested-in-khayelitsha-festive-season-police-crackdown/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-newcastle-counterfeit-goods-illicit-cigarettes-r2m",
+          "kind": "news",
+          "title": "Police seize counterfeit goods and illicit cigarettes worth almost R2 million in Newcastle",
+          "place": "Newcastle, KwaZulu-Natal",
+          "summary": "IOL (20 December 2026) and The Citizen (21 December 2026) reported that Amajuba District police and the KwaZulu-Natal Provincial Counterfeit, Contraband and Illicit Goods Unit seized suspected counterfeit goods and illicit cigarettes with an estimated street value of almost R2 million during search-and-seizure operations in the Newcastle central business district on Friday, 18 December and Saturday, 19 December 2026.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (20 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-20-newcastle-fake-goods-blitz-police-seize-counterfeit-goods-and-illicit-cigarettes-worth-almost-r2-million/"
+            },
+            {
+              "title": "The Citizen (21 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/police-seize-nearly-r2m-fake-goods-illicit-cigarettes-kzn-crackdown/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-mpumalanga-operation-shanela-1137-arrests",
+          "kind": "official",
+          "title": "Mpumalanga Operation Shanela II records 1,137 arrests in seven days",
+          "place": "Mbombela, Mpumalanga",
+          "summary": "The official SAPS account reported on Sunday, 20 December 2026, that multidisciplinary Safer Festive Season Operation Shanela II operations across Mpumalanga between Monday, 14 December and Sunday morning, 20 December 2026, resulted in 1,137 arrests. Police said the arrests included 34 for murder, 7 for attempted murder, 37 for rape, 5 for car hijacking, 7 for armed robbery, 216 for assault with intent to cause grievous bodily harm, 199 for driving under the influence of alcohol or drugs, 66 for drug possession, 20 for drug dealing and 56 traced wanted suspects, alongside the recovery of 6 unlicensed firearms, approximately 387 rounds of ammunition and 2 explosives, and the closure of 30 unlicensed liquor premises.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (20 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134730669657899209"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-gauteng-operation-shanela-1123-arrests",
+          "kind": "official",
+          "title": "Gauteng weekend Operation Shanela records 1,123 arrests",
+          "place": "Johannesburg, Gauteng",
+          "summary": "The official SAPS account reported on Sunday, 20 December 2026, that Gauteng police arrested 1,123 suspects for various crimes during the weekend's multidisciplinary Safer Festive Season Operation Shanela, including 119 for driving under the influence of alcohol.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (20 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134689031665438864"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "compiled_sast": "about 05:55 SAST",
       "summary": "Three SAPS sergeants were arrested in KwaZulu-Natal on corruption, extortion and unlicensed-firearm charges over an alleged R1 million extortion attempt targeting the Ugu District Municipality Manager. Nationwide SAPS operations across four provinces seized counterfeit goods and illicit cigarettes worth more than R124 million with 13 arrests. In court outcomes, the Estcourt Regional Court sentenced two men to life imprisonment each for the January 2024 murder of IFP branch secretary Mthokozisi Sithole in Weenen and a third man to an effective 23 years for a related 2023 murder, while the Durban Specialised Commercial Crimes Court sentenced a 62-year-old woman to 12 years' imprisonment for a R121 million fraud against Tiger Brands. In Dundee, two murder suspects aged 18 and 20 and a SAPS warrant officer were hospitalised after a shootout, and two suspects aged 40 and 41 were arrested in a Newcastle drug and firearm seizure. No headline national or provincial quarterly figure changed.",
