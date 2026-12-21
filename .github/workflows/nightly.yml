@@ -37,13 +37,22 @@ jobs:
         # reviewed Sectigo chain in ci/certs/saps-chain.pem. A certificate/TLS
         # error prints an ::error annotation and a FAIL line on stderr, appends
         # to logs/collector.log and fails this step (exit 2). Never silent.
-        run: python pipeline/fetch_official.py workbook
+        # A non-TLS download failure (for example a read timeout) falls back to
+        # the pinned Q2 CSVs already in data/: it prints a ::warning annotation
+        # and a FALLBACK line, logs it, writes logs/saps_q2_fallback and exits 0.
+        # If a pinned CSV is missing, empty, unreadable or off its pin, it fails.
+        run: python pipeline/fetch_official.py workbook --fallback-pinned-csv
       - name: Show collector log on failure
         if: failure()
         run: |
           if [ -f logs/collector.log ]; then cat logs/collector.log >&2; fi
       - name: Build (ingest)
-        run: python pipeline/ingest_saps_xlsx.py
+        run: |
+          if [ -f logs/saps_q2_fallback ]; then
+            echo "FALLBACK: workbook download failed; skipping ingest and reusing the pinned Q2 CSVs: $(cat logs/saps_q2_fallback)"
+          else
+            python pipeline/ingest_saps_xlsx.py
+          fi
       - name: Derived files match their manifest pins
         run: git diff --exit-code -- data/
       - name: Tests
