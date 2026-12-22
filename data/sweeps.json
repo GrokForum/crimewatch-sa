@@ -3,6 +3,173 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-22",
+      "compiled_sast": "about 05:50 SAST",
+      "summary": "No new official quarterly figure. Eastern Cape police charged a 19-year-old suspect in connection with the murder of UDM councillor Siyabonga Namette in Gqeberha; Limpopo police opened four murder counts and two attempted-murder counts after a suspected domestic shooting in Nebo; former Mogalakwena municipal manager Montego Morris Maluleke was granted R500,000 bail in a R71 million legal-invoices probe; SAPS closed 1,011 illegal liquor outlets and arrested 1,094 suspects nationwide over seven days; Cape Flats anti-gang operations led to two firearm arrests; Kimberley police recovered R500,000 in suspected stolen copper cables; and Operation Phakisa ran marine and environmental compliance patrols along the Namakwa coastline.",
+      "items": [
+        {
+          "id": "2026-12-22-gqeberha-udm-councillor-murder-arrest",
+          "kind": "news",
+          "title": "19-year-old arrested in connection with murder of UDM councillor Siyabonga Namette in Gqeberha",
+          "place": "Gqeberha, Eastern Cape",
+          "summary": "Eyewitness News and the official SAPS account reported on Monday, 21 December 2026, that members of the Eastern Cape Provincial Serious and Violent Crimes Unit charged a 19-year-old male suspect in connection with the November murder of 44-year-old United Democratic Movement (UDM) councillor Siyabonga Namette in Gqeberha. Police said the suspect had initially been arrested by the SAPS K-9 unit in Cradock on Friday in connection with a separate robbery, was linked to the murder during questioning in Gqeberha, and was expected to appear in the Motherwell Magistrate's Court on Tuesday, 22 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Eyewitness News (21 December 2026)",
+              "url": "https://www.ewn.co.za/2026/12/21/19-year-old-arrested-in-connection-with-murder-of-udm-councillor-siyabonga-namette-in-gqeberha"
+            },
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135051702663356703"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-nebo-four-murders-gbv-inquest",
+          "kind": "news",
+          "title": "Limpopo police probe four murders and two attempted murders in Nebo",
+          "place": "Nebo, Limpopo",
+          "summary": "Eyewitness News and the official SAPS account reported on Monday, 21 December 2026, that Limpopo police in Nebo opened four counts of murder, two counts of attempted murder and an inquest after two women and two children were fatally shot in the early hours of Monday and two other children were critically wounded, allegedly by a man who then turned the gun on himself. The Limpopo provincial commissioner called for multi-sectoral action to end gender-based violence and femicide.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Eyewitness News (21 December 2026)",
+              "url": "https://www.ewn.co.za/2026/12/21/limpopo-police-call-for-urgent-action-against-gbv-after-four-killed-in-suspected-domestic-attack"
+            },
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134981049968980126"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-mogalakwena-municipal-manager-r500k-bail",
+          "kind": "news",
+          "title": "Former Mogalakwena municipal manager Montego Morris Maluleke granted R500,000 bail in R71 million legal-invoices probe",
+          "place": "Mokopane, Limpopo",
+          "summary": "IOL and the official SAPS account reported on Monday, 21 December 2026, that former Mogalakwena Local Municipality manager Montego Morris Maluleke was granted R500,000 bail by the Mokopane Magistrate's Court on charges of fraud, theft, corruption and money laundering. The appearance followed his Friday, 18 December arrest by the Hawks under the second phase of Operation Crossroad over alleged financial irregularities involving municipal legal invoices exceeding R71 million; he was previously arrested on 7 October 2026 in a separate R24 million municipal fleet-management contract case.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "IOL (21 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-21-second-arrest-second-bail-mogalakwena-municipal-manager-out-on-r500000-in-r71m-legal-invoices-case/"
+            },
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134977644818993488"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-saps-nationwide-liquor-blitz-1011-outlets",
+          "kind": "official",
+          "title": "SAPS closes 1,011 illegal liquor outlets and arrests 1,094 suspects in seven-day nationwide blitz",
+          "place": "National",
+          "summary": "Eyewitness News and the official SAPS account reported on Monday, 21 December 2026, that nationwide Safer Festive Season and Operation Shanela liquor-compliance operations over seven days conducted 6,586 inspections at licensed liquor premises, closed 1,011 illegal shebeens and taverns (545 in KwaZulu-Natal, 107 in Limpopo and 95 in the Western Cape) and arrested 1,094 suspects for illegal dealing in liquor (545 in KwaZulu-Natal, 146 in the Eastern Cape and 119 in the Western Cape).",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Eyewitness News (21 December 2026)",
+              "url": "https://www.ewn.co.za/police-shut-down-1-011-illegal-taverns-and-arrest-1-094-in-festive-liquor-blitz/"
+            },
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134994275704222014"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-cape-flats-anti-gang-firearm-arrests",
+          "kind": "news",
+          "title": "Two suspects arrested on firearm charges in separate Cape Flats anti-gang operations",
+          "place": "Cape Town, Western Cape",
+          "summary": "SABC News reported on Monday, 21 December 2026, that SAPS Anti-Gang Unit members arrested a 29-year-old man and a 30-year-old man in two separate Cape Flats operations on Sunday, 20 December 2026, seizing two 9mm pistols and ammunition. Police said the two suspects were due to appear in the Athlone and Wynberg magistrate's courts on charges of illegal possession of firearms and ammunition.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "SABC News (21 December 2026)",
+              "url": "https://www.sabcnews.com/sabcnews/two-arrested-in-separate-anti-gang-operations-on-the-cape-flats/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-kimberley-copper-cables-r500k-recovery",
+          "kind": "official",
+          "title": "Suspect arrested and R500,000 in suspected stolen copper cables recovered in Kimberley",
+          "place": "Kimberley, Northern Cape",
+          "summary": "SAnews and the official SAPS account reported on Monday, 21 December 2026, that Kimberley police arrested one male suspect and recovered suspected stolen copper cables valued at approximately R500,000 after responding at about 03:17 on Sunday, 20 December 2026, to an alleged business robbery in progress near Kimberley; several other occupants fled on foot.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAnews (21 December 2026)",
+              "url": "https://www.sanews.gov.za/south-africa/northern-cape-police-arrest-suspect-recover-copper-cables-worth-r500-000-kimberley"
+            },
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134952987319513569"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-namakwa-operation-phakisa-marine-compliance",
+          "kind": "official",
+          "title": "Multi-agency Operation Phakisa targets marine and environmental compliance along Namakwa coastline",
+          "place": "Namakwa District, Northern Cape",
+          "summary": "The official SAPS account reported on Monday, 21 December 2026, that multi-agency Operation Phakisa operations ran from 15 to 21 December 2026 along the Namakwa District coastline with SAPS specialised units, the Department of Forestry, Fisheries and the Environment, SANParks, Customs, Home Affairs and provincial departments to combat marine-related crimes and enforce environmental compliance.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (21 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2134990926011338924"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "compiled_sast": "about 05:55 SAST",
       "summary": "A 52-year-old Master of the High Court in Pietermaritzburg was arrested by the Political Killings Task Team over the alleged theft of R5.8 million from the Mzabane Makhoba Trust Fund. In Mpumalanga, the Hawks arrested a 63-year-old woman in Calcutta after allegedly finding cash hidden in a roof during a cash-in-transit robbery investigation. In the Western Cape, an integrated Safer Festive Season operation in the Khayelitsha policing precinct arrested nine wanted suspects, including suspects sought for murder and attempted murder, plus four people for unlicensed liquor dealing. In KwaZulu-Natal, police in Newcastle seized suspected counterfeit goods and illicit cigarettes valued at almost R2 million over the weekend. Official SAPS provincial Operation Shanela tallies reported 1,137 arrests across Mpumalanga from 14 to 20 December and 1,123 weekend arrests in Gauteng. No headline national or provincial quarterly figure changed.",
