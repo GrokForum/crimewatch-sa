@@ -3,6 +3,186 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-23",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official quarterly crime figure. Parliament's Ad Hoc Committee Mkhwanazi Inquiry report was published; a 19-year-old suspect appeared in court in Gqeberha over the murder of UDM councillor Luxolo Namette; Hawks arrested three suspects in Qonce over an East London ransom kidnapping; an attorney and an advocate were granted R2,000 bail each in an alleged R600,000 magistrate bribery case in Pretoria; a church leader was denied bail in an alleged R2.4 million judicial corruption case; SAPS reported 17,501 arrests nationwide over seven days and 4,825 in Limpopo Operation Shanela 2; Mpumalanga police seized R3 million in suspected crystal meth on the N12; Hawks secured R605,400 in Mpumalanga asset-forfeiture orders including an illegal-mining mercury case; and Springbok Regional Court handed down a 10-year attempted-murder sentence.",
+      "items": [
+        {
+          "id": "2026-12-23-pmg-mkhwanazi-inquiry-report-published",
+          "kind": "official",
+          "title": "Parliamentary Ad Hoc Committee Mkhwanazi Inquiry report published",
+          "place": "National",
+          "summary": "The Parliamentary Monitoring Group reported on Tuesday, 22 December 2026, that Parliament's Ad Hoc Committee Mkhwanazi Inquiry report has been published, spanning 562 pages with 18 formal findings after 17 months, 82 meetings, seven deadline extensions, 43 witnesses and 286 public submissions. The National Assembly is scheduled to debate the report in the new year.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "PMG_SA",
+              "role": "media",
+              "display": "@PMG_SA"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Parliamentary Monitoring Group official post (22 December 2026)",
+              "url": "https://x.com/PMG_SA/status/2135374043108831246"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-gqeberha-udm-councillor-murder-court-appearance",
+          "kind": "news",
+          "title": "19-year-old suspect appears in court over murder of UDM councillor Luxolo Namette in Gqeberha",
+          "place": "Gqeberha, Eastern Cape",
+          "summary": "Daily Maverick reported on Tuesday, 22 December 2026, that a 19-year-old male suspect appeared in the Motherwell Magistrate's Court in Gqeberha charged with the 7 November murder of Nelson Mandela Bay United Democratic Movement (UDM) councillor and Municipal Public Accounts Committee chair Luxolo Namette. Eastern Cape Police Commissioner Lieutenant-General Vuyisile Ncata said police arrested the suspect on 18 December 2026 in Cradock over a separate August robbery before linking him to the councillor's killing.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "Daily Maverick (22 December 2026)",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-22-killing-machine-charged-with-nelson-mandela-bay-councillors-murder/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-east-london-kidnapping-ransom-hawks-arrests",
+          "kind": "news",
+          "title": "Hawks arrest three suspects after East London man kidnapped for ransom",
+          "place": "East London and Qonce, Eastern Cape",
+          "summary": "IOL reported on Tuesday, 22 December 2026, that the Hawks' provincial kidnapping team, working with tactical response teams and crime scene investigators, arrested three male suspects aged between 30 and 42 in Qonce on Monday after a 34-year-old man was abducted at gunpoint in East London and held captive for two nights while ransom demands were allegedly made using his cellphone. The victim was released unharmed, his cellphone was recovered, and the three suspects were due to appear in the KuGompo Magistrate's Court on Wednesday on charges including kidnapping, robbery and theft of a motor vehicle.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL (22 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-22-hawks-nab-three-suspects-after-kugompo-city-man-kidnapped-for-ransom/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-pretoria-magistrate-bribery-plot-bail",
+          "kind": "news",
+          "title": "Attorney and advocate granted R2,000 bail each in alleged R600,000 magistrate bribery case",
+          "place": "Pretoria, Gauteng",
+          "summary": "TimesLIVE and The Citizen reported on 22 and 23 December 2026 that an attorney (47) and an advocate (39) were each granted R2,000 bail by the Pretoria Magistrate's Court on Tuesday, 22 December 2026, on corruption charges over an alleged R600,000 scheme to bribe a magistrate to secure the release of two detained foreign nationals. A 46-year-old co-accused intends to apply for bail at the next court appearance.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "TimesLIVE (22 December 2026)",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-22-attorney-and-advocate-accused-of-bribing-magistrate-granted-r2000-bail/"
+            },
+            {
+              "title": "The Citizen (23 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-pretoria-high-court-judge-corruption-bail-denied",
+          "kind": "news",
+          "title": "Church leader denied bail in alleged R2.4 million judicial corruption case",
+          "place": "Pretoria, Gauteng",
+          "summary": "The Citizen reported on Tuesday, 22 December 2026, that the Pretoria Specialised Commercial Crimes Court rejected on Monday the latest bail bid of the 64-year-old leader of the International Pentecost Holiness Church in an alleged R2.4 million corruption case involving 19 counts of corruption. Gauteng High Court Judge Portia Phahlane and two other co-accused have previously been granted bail.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "The Citizen (22 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-saps-festive-crackdown-17501-arrests",
+          "kind": "official",
+          "title": "SAPS reports 17,501 arrests nationwide in seven-day festive crackdown and 4,825 in Limpopo Operation Shanela 2",
+          "place": "National",
+          "summary": "The Citizen reported on Tuesday, 22 December 2026, that SAPS festive-season operations recorded 17,501 arrests nationwide over seven days, including 191 for murder, 185 for attempted murder, 201 for rape, 135 for armed robbery, 1,705 for assault GBH, 3,199 for drug possession and 2,204 for driving under the influence, alongside 151 unlicensed firearms and 43 stolen or hijacked vehicles recovered. Separately, SAPS reported on 22 December 2026 that Limpopo Operation Shanela 2 operations from 14 to 20 December netted 4,825 suspects, 10 firearms and 429,321 counterfeit cigarettes.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Citizen (22 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/festive-crackdown-illegal-taverns-shut-down-suspects-arrested-seven-days/"
+            },
+            {
+              "title": "SAPS official post (22 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135341730744451359"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-mpumalanga-n12-r3m-crystal-meth-seizure",
+          "kind": "official",
+          "title": "Mpumalanga police seize estimated R3 million in suspected crystal meth on N12",
+          "place": "Mpumalanga",
+          "summary": "The official SAPS account reported on Tuesday, 22 December 2026, that Middelburg Flying Squad officers conducting stop-and-search duties on the N12 highway on Monday, 21 December 2026, recovered 54 plastic containers of suspected crystal meth with an estimated street value of R3 million from an abandoned vehicle after the driver fled on foot. Police launched a manhunt for the suspect.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (22 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135406842620567873"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-mpumalanga-hawks-environmental-forfeiture-orders",
+          "kind": "official",
+          "title": "Hawks secure three High Court asset-forfeiture orders worth about R605,400 in Mpumalanga, including illegal-mining mercury case",
+          "place": "Barberton, Lydenburg and Carolina, Mpumalanga",
+          "summary": "The official SAPS account reported on Tuesday, 22 December 2026, that the Directorate for Priority Crime Investigation (Hawks) secured three High Court forfeiture and preservation orders totalling approximately R605,400 across investigations in Barberton, Lydenburg and Carolina. In the Barberton matter, the High Court granted a forfeiture order over R199,000 in cash seized in a National Environmental Management Act investigation into mercury allegedly sold to illegal miners.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (22 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135269112599462331"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-springbok-attempted-murder-10-year-sentence",
+          "kind": "official",
+          "title": "Man sentenced to 10 years' direct imprisonment for attempted murder in Springbok",
+          "place": "Springbok, Northern Cape",
+          "summary": "The official SAPS account reported on Tuesday, 22 December 2026, that the Springbok Regional Court sentenced Romario Daniels (19) to 10 years' direct imprisonment for attempted murder after he pleaded guilty on 23 October 2026 to repeatedly stabbing a 34-year-old man during a 6 June 2026 altercation in the Namakwa District.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS official post (22 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135271620423893397"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "compiled_sast": "about 05:50 SAST",
       "summary": "No new official quarterly figure. Eastern Cape police charged a 19-year-old suspect in connection with the murder of UDM councillor Siyabonga Namette in Gqeberha; Limpopo police opened four murder counts and two attempted-murder counts after a suspected domestic shooting in Nebo; former Mogalakwena municipal manager Montego Morris Maluleke was granted R500,000 bail in a R71 million legal-invoices probe; SAPS closed 1,011 illegal liquor outlets and arrested 1,094 suspects nationwide over seven days; Cape Flats anti-gang operations led to two firearm arrests; Kimberley police recovered R500,000 in suspected stolen copper cables; and Operation Phakisa ran marine and environmental compliance patrols along the Namakwa coastline.",
