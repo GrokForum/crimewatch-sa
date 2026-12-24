@@ -3,6 +3,122 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-24",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official quarterly crime figure. Gauteng police are investigating a suspected mass shooting near Randfontein where nine suspected illegal miners were found shot dead; two people including a prominent Zimbabwean activist were found fatally shot in a vehicle in Pretoria; the Polokwane Magistrate's Court refused a fifth bail application by a Lekompo musician facing 21 consolidated charges; the Pretoria Magistrate's Court postponed bail judgment for a businessman and alleged political fixer to 31 December 2026; a SAPS Sedibeng District cross-border operation netted 32 suspects; and Bethlehem FCS arrested a 32-year-old man wanted on an alleged rape charge near Warden.",
+      "items": [
+        {
+          "id": "2026-12-24-randfontein-nine-illegal-miners-shot-dead",
+          "kind": "news",
+          "title": "Nine suspected illegal miners found shot dead near Randfontein",
+          "place": "Randfontein, Gauteng",
+          "summary": "IOL reported on Wednesday, 23 December 2026, that Gauteng police are investigating a suspected mass shooting after the bodies of nine men, believed to be illegal miners, were discovered in an open veld near Randfontein on the West Rand following an alleged shootout between rival groups on Tuesday night, 22 December 2026. Gauteng Deputy Provincial Commissioner Major General Fred Kekana said police were alerted at about 23:00 after residents reported gunshots.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (23 December 2026)",
+              "url": "https://iol.co.za/the-star/news/2026-12-23-nine-illegal-miners-bodies-found-in-toekomsrus/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-pretoria-zimbabwean-activist-double-shooting",
+          "kind": "news",
+          "title": "Two people, including a prominent Zimbabwean activist, found fatally shot in Pretoria",
+          "place": "Pretoria, Gauteng",
+          "summary": "SABC News reported on Wednesday, 23 December 2026, that two people, including a prominent Zimbabwean activist who had campaigned for the lifting of sanctions against Harare, were found fatally shot inside a grey Porsche Cayenne that had crashed into a tree in Pretoria on Sunday, 20 December 2026. Gauteng police spokesperson Tintswalo Sibeko said police observed multiple bullet holes in the driver's side window and no arrests have been made.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "SABC News (23 December 2026)",
+              "url": "https://www.sabcnews.com/sabcnews/zimbabwean-activist-shot-dead-in-pretoria/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-polokwane-musician-fifth-bail-refused",
+          "kind": "news",
+          "title": "Polokwane court refuses fifth bail application by Lekompo musician",
+          "place": "Polokwane, Limpopo",
+          "summary": "The Citizen and SABC News reported on Wednesday, 23 December 2026, that the Polokwane Magistrate's Court refused bail for the fifth time to a Lekompo musician facing 21 consolidated charges arising from multiple cases. Presiding magistrate Godfrey Netshiozwi ruled that the new facts did not constitute exceptional circumstances and referred the matter back to the Regional Court for 17 May 2027.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Citizen (23 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/just-in-shebeshxt-denied-as-polokwane-court-refuses-fifth-application/"
+            },
+            {
+              "title": "SABC News official post (23 December 2026)",
+              "url": "https://x.com/SABCNews/status/2135762276023988640"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-pretoria-bail-judgment-postponed-31-dec",
+          "kind": "news",
+          "title": "Pretoria court postpones bail judgment for alleged political fixer to 31 December",
+          "place": "Pretoria, Gauteng",
+          "summary": "The Citizen reported on Wednesday, 23 December 2026, that the Pretoria Magistrate's Court postponed judgment on the bail application of a businessman and alleged political fixer to 31 December 2026 after the presiding magistrate said she had not finalised her ruling.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "The Citizen (23 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/brown-mogotsi-to-spend-christmas-in-custody/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-saps-sedibeng-cross-border-operation-32-arrests",
+          "kind": "official",
+          "title": "SAPS Sedibeng District cross-border festive operation nets 32 suspects",
+          "place": "Sedibeng District, Gauteng",
+          "summary": "The South African Police Service reported on Wednesday, 23 December 2026, that a joint inter-provincial cross-border Safer Festive Season operation along the R59 towards the Free State searched 282 people and 153 vehicles and resulted in 32 arrests: 17 during the roadblock and premises visits (for drugs, illicit cigarettes and immigration offences) and 15 wanted suspects traced by detectives for armed robbery, assault GBH, common assault including GBV-related assault, possession of stolen property, theft and intimidation.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "official",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "South African Police Service official post (23 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135794895507857651"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-saps-free-state-fcs-rape-arrest",
+          "kind": "official",
+          "title": "Free State FCS unit arrests 32-year-old man wanted on alleged rape charge",
+          "place": "Bethlehem, Free State",
+          "summary": "The South African Police Service reported on Wednesday, 23 December 2026, that the Bethlehem FCS unit traced and arrested a 32-year-old man in the Warden area who had been wanted in connection with an alleged June 2024 rape after failing to be traced at his previous bail address. He is expected to appear in the Bethlehem Magistrate's Court on Thursday, 24 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "official",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "South African Police Service official post (23 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2135804519028084896"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "compiled_sast": "about 05:55 SAST",
       "summary": "No new official quarterly crime figure. Parliament's Ad Hoc Committee Mkhwanazi Inquiry report was published; a 19-year-old suspect appeared in court in Gqeberha over the murder of UDM councillor Luxolo Namette; Hawks arrested three suspects in Qonce over an East London ransom kidnapping; an attorney and an advocate were granted R2,000 bail each in an alleged R600,000 magistrate bribery case in Pretoria; a church leader was denied bail in an alleged R2.4 million judicial corruption case; SAPS reported 17,501 arrests nationwide over seven days and 4,825 in Limpopo Operation Shanela 2; Mpumalanga police seized R3 million in suspected crystal meth on the N12; Hawks secured R605,400 in Mpumalanga asset-forfeiture orders including an illegal-mining mercury case; and Springbok Regional Court handed down a 10-year attempted-murder sentence.",
