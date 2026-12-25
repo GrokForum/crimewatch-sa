@@ -3,6 +3,123 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-25",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official quarterly crime figure. Police are investigating the Christmas Eve stabbing murder of fitness influencer Sbahle Mpisane in Johannesburg; Western Cape detectives are probing a triple murder of three men shot dead in a vehicle in Delft; Gauteng police opened nine murder cases near Randfontein and SABC News reported two suspects were arrested with firearms; the Political Killings Task Team arrested a 22-year-old suspect in connection with the November murder of Induna Mbuzeli Mtshali near Estcourt; four men were arrested in Kariega with an unlicensed firearm and suspected cocaine; and SAPS reported nine wanted suspects arrested in a Bothaville tracing operation.",
+      "items": [
+        {
+          "id": "2026-12-25-johannesburg-sbahle-mpisane-murder",
+          "kind": "news",
+          "title": "Police investigate Christmas Eve murder of fitness influencer Sbahle Mpisane in Johannesburg",
+          "place": "Johannesburg, Gauteng",
+          "summary": "Daily Maverick and IOL reported on Thursday, 24 December 2026, that the body of 33-year-old fitness influencer Sbahle Mpisane was found in Johannesburg on Christmas Eve. Gauteng Deputy Provincial Commissioner for Policing Major General Fred Kekana clarified that she had a stab wound and was not shot as initially reported, adding that a provincial investigating team including forensic investigators had been assembled and that a person of interest was being questioned, with no arrests made at the time of publication.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "Daily Maverick (24 December 2026)",
+              "url": "https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/"
+            },
+            {
+              "title": "IOL (24 December 2026)",
+              "url": "https://iol.co.za/the-star/news/2026-12-24-sbahle-mpisane-was-stabbed-not-shot-police-confirm/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-delft-triple-murder-vehicle",
+          "kind": "news",
+          "title": "Three men shot dead inside a vehicle in Delft",
+          "place": "Delft, Western Cape",
+          "summary": "TimesLIVE and IOL reported on Thursday, 24 December 2026, that Western Cape Serious Violent Crime detectives are investigating a triple murder after three men, estimated to be aged between 30 and 40, were found shot dead inside a vehicle in Delft on Wednesday evening, 23 December 2026. Western Cape police spokesperson Brigadier Novela Potelwa said Delft police were alerted at about 20:40 and that the motive remains unknown.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "TimesLIVE (24 December 2026)",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-24-three-men-shot-dead-in-vehicle-in-delft-south/"
+            },
+            {
+              "title": "IOL (24 December 2026)",
+              "url": "https://iol.co.za/capeargus/news/2026-12-24-police-probe-delft-triple-murder-as-festive-season-operations-intensify/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-randfontein-illegal-mining-killings-arrests",
+          "kind": "news",
+          "title": "Nine murder cases opened and two suspects arrested with firearms after Randfontein killings",
+          "place": "Randfontein, Gauteng",
+          "summary": "SAnews reported on Thursday, 24 December 2026, that Gauteng police opened nine cases of murder after nine bodies believed to be those of illegal miners were recovered from holes in an open veld near Randfontein on Wednesday morning, 23 December 2026, with 9mm and rifle cartridges found at the scene and shots fired at responding officers, who retaliated without injury. Later on 24 December 2026, SABC News reported on X that Gauteng police had arrested two suspects with firearms following the killings.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAnews (24 December 2026)",
+              "url": "https://www.sanews.gov.za/south-africa/nine-bodies-recovered-following-randfontein-shooting-incident"
+            },
+            {
+              "title": "SABC News (@SABCNews, 24 December 2026)",
+              "url": "https://x.com/SABCNews/status/2136137098411561096"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-estcourt-induna-murder-arrest",
+          "kind": "news",
+          "title": "Suspect, 22, arrested by Political Killings Task Team over Estcourt induna murder",
+          "place": "Estcourt, KwaZulu-Natal",
+          "summary": "The Citizen reported on Thursday, 24 December 2026, that a 22-year-old man was expected to appear in the Estcourt Magistrate's Court on 24 December 2026 on charges including murder and robbery in connection with the 9 November 2026 fatal shooting of Induna Mbuzeli Mtshali. SAPS said the KwaZulu-Natal Political Killings Task Team identified and linked three suspects to the killing, arrested one, and that investigations indicate the murder may be linked to a dispute following an earlier stock-theft incident.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "The Citizen (24 December 2026)",
+              "url": "https://www.citizen.co.za/news/kwazulu-natal-induna-murder-suspect-22-arrested/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-kariega-house-robbery-arrests",
+          "kind": "news",
+          "title": "Four men arrested in Kariega with unlicensed firearm and suspected cocaine",
+          "place": "Kariega, Eastern Cape",
+          "summary": "IOL reported on Thursday, 24 December 2026, that Nelson Mandela Bay District Crime Combatting Unit officers arrested four men in Kariega during a follow-up on a house robbery reported earlier in December 2026. Police spokesperson Captain Sandra Janse van Rensburg said officers recovered a 9mm pistol with a filed-off serial number, 15 rounds of ammunition, three packets of suspected cocaine and three suspected stolen cellphones.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (24 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-24-house-robbery-probe-leads-police-to-four-suspects-and-illegal-gun-in-the-eastern-cape/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-bothaville-nine-wanted-suspects-arrested",
+          "kind": "x-pulse",
+          "title": "SAPS tracing operation arrests nine wanted suspects in Bothaville",
+          "place": "Bothaville, Free State",
+          "summary": "SAPS reported on X on Thursday, 24 December 2026, that nine wanted suspects arrested during a Safer Festive Season tracing operation in Bothaville were expected to appear before the Bothaville Magistrate's Court on 24 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 24 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136002000760250682"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "compiled_sast": "about 05:55 SAST",
       "summary": "No new official quarterly crime figure. Gauteng police are investigating a suspected mass shooting near Randfontein where nine suspected illegal miners were found shot dead; two people including a prominent Zimbabwean activist were found fatally shot in a vehicle in Pretoria; the Polokwane Magistrate's Court refused a fifth bail application by a Lekompo musician facing 21 consolidated charges; the Pretoria Magistrate's Court postponed bail judgment for a businessman and alleged political fixer to 31 December 2026; a SAPS Sedibeng District cross-border operation netted 32 suspects; and Bethlehem FCS arrested a 32-year-old man wanted on an alleged rape charge near Warden.",
