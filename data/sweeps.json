@@ -3,6 +3,147 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-26",
+      "compiled_sast": "about 05:50 SAST",
+      "summary": "No new official quarterly crime figure. Two suspected illegal miners were fatally shot in a shootout with police in Sabie and IPID will investigate; Gauteng police confirmed two suspects arrested in the nine-body mass killing near Randfontein face unlicensed firearms, ammunition, drugs and explosives charges; the Western Cape High Court held the Department of Forestry, Fisheries and the Environment liable over a patrol-boat collision that killed an alleged abalone poacher and injured another off Cape Town; Limpopo police launched manhunts after separate murders in Tzaneen and Motetema; and Western Cape Anti-Gang Unit officers confiscated drugs and a firearm in Kleinvlei and Bishop Lavis.",
+      "items": [
+        {
+          "id": "2026-12-26-sabie-illegal-miners-shootout-ipid",
+          "kind": "news",
+          "title": "Two suspected illegal miners fatally shot in shootout with police in Sabie",
+          "place": "Sabie, Mpumalanga",
+          "summary": "The Citizen and SAPS reported that two suspected illegal miners were fatally shot during a shootout with officers attached to the Pilgrim's Rest Illicit Mining Team in Sabie on Thursday, 24 December 2026, after allegedly opening fire on police. Police said officers returned fire in self-defence and recovered two firearms (a .38 Special revolver and a 9mm Short pistol), two live rounds and three spent cartridges, and The Citizen reported that IPID will conduct an independent investigation.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Citizen (26 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/suspected-illegal-miners-killed-dramatic-shootout-police-sabie/"
+            },
+            {
+              "title": "SAPS (@SAPoliceService, 25 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136531521167126929"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-randfontein-nine-bodies-charges-update",
+          "kind": "news",
+          "title": "Two suspects face firearms, drugs and explosives charges in Randfontein mass-killing probe",
+          "place": "Randfontein, Gauteng",
+          "summary": "IOL reported on Friday, 25 December 2026, that Gauteng Deputy Provincial Commissioner Fred Kekana confirmed the two suspects arrested in connection with the nine-body mass killing near Randfontein face charges of possessing unlicensed firearms, ammunition, drugs and explosives, separate from any potential charges linked to the nine deaths. IOL reported that one suspect remains in hospital under police guard and that police also recovered explosives and gold-bearing material while pursuing further leads.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (25 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-25-nine-bodies-two-arrests-police-pursue-strong-leads-in-toekomsrus-mass-killing/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-cape-town-dffe-abalone-patrol-boat-ruling",
+          "kind": "news",
+          "title": "Western Cape High Court holds DFFE liable over patrol-boat collision with alleged abalone poachers",
+          "place": "Cape Town, Western Cape",
+          "summary": "The Citizen reported on Friday, 25 December 2026, that the Western Cape High Court in Cape Town ruled the Department of Forestry, Fisheries and the Environment fully liable for damages to be proved after a patrol boat operated by its employees struck two alleged abalone poachers in waters off Cape Town during a marine law-enforcement operation six years ago, killing Mqondiseni Henry Gebensa and seriously injuring another man.",
+          "label": "Proven",
+          "sources": [
+            {
+              "title": "The Citizen (25 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-tzaneen-woman-stabbed-manhunt",
+          "kind": "x-pulse",
+          "title": "Limpopo police launch manhunt after 22-year-old woman allegedly stabbed to death in Tzaneen",
+          "place": "Tzaneen, Limpopo",
+          "summary": "SAPS reported on X on Friday, 25 December 2026, that police in Tzaneen in the Mopani District launched a manhunt for a suspect who allegedly stabbed his 22-year-old former girlfriend to death on Thursday night, 24 December 2026. SABC News also reported on X that Limpopo police had launched a manhunt for the Mopani District murder.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            },
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 25 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136428535401074910"
+            },
+            {
+              "title": "SABC News (@SABCNews, 25 December 2026)",
+              "url": "https://x.com/SABCNews/status/2136474268523532736"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-motetema-mob-assault-murder-manhunt",
+          "kind": "x-pulse",
+          "title": "Limpopo police launch manhunt after 31-year-old man killed in alleged mob assault in Motetema",
+          "place": "Motetema, Limpopo",
+          "summary": "SAPS reported on X on Friday, 25 December 2026, that police in Motetema in the Sekhukhune District launched a manhunt for unknown suspects following the murder of a 31-year-old man allegedly killed in a mob assault. SABC News also reported on X that Limpopo police had launched a manhunt for the Sekhukhune District murder.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            },
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 25 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136427317853327595"
+            },
+            {
+              "title": "SABC News (@SABCNews, 25 December 2026)",
+              "url": "https://x.com/SABCNews/status/2136474268523532736"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-26-kleinvlei-bishop-lavis-anti-gang-seizure",
+          "kind": "x-pulse",
+          "title": "Anti-Gang Unit confiscates drugs and firearm in Kleinvlei and Bishop Lavis",
+          "place": "Cape Town, Western Cape",
+          "summary": "SAPS reported on X on Friday, 25 December 2026, that Anti-Gang Unit members deployed in the Kleinvlei policing precinct due to ongoing gang violence conducted crime prevention operations in Kleinvlei and Bishop Lavis, confiscating drugs and a firearm and arresting a suspect for drug possession.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 25 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136431558424715621"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "compiled_sast": "about 05:55 SAST",
       "summary": "No new official quarterly crime figure. Police are investigating the Christmas Eve stabbing murder of fitness influencer Sbahle Mpisane in Johannesburg; Western Cape detectives are probing a triple murder of three men shot dead in a vehicle in Delft; Gauteng police opened nine murder cases near Randfontein and SABC News reported two suspects were arrested with firearms; the Political Killings Task Team arrested a 22-year-old suspect in connection with the November murder of Induna Mbuzeli Mtshali near Estcourt; four men were arrested in Kariega with an unlicensed firearm and suspected cocaine; and SAPS reported nine wanted suspects arrested in a Bothaville tracing operation.",
