@@ -3,6 +3,159 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-27",
+      "compiled_sast": "about 05:55 SAST",
+      "summary": "No new official quarterly crime figure. A 60-year-old man was arrested in connection with the murder of a 45-year-old man in the Maake policing area, Limpopo; a man described as the alleged boyfriend of murdered fitness influencer Sbahle Mpisane was reportedly questioned by police in Johannesburg; three people were apprehended after a suspected cable theft in which a fourth person was fatally electrocuted south of Johannesburg; two armed men robbed a household of R50,000 at a home north of Durban; three people were arrested in 25 December gun and drug operations in Cape Town; two suspects were arrested over illegal firearms in Nelson Mandela Bay; and a 52-year-old man was arrested over suspected stock theft in Schweizer-Reneke.",
+      "items": [
+        {
+          "id": "2026-12-27-maake-man-arrested-murder-former-partner",
+          "kind": "news",
+          "title": "60-year-old man arrested in connection with murder of 45-year-old man in Maake policing area",
+          "place": "Maake, Limpopo",
+          "summary": "The Citizen reported on Sunday, 27 December 2026, that a 60-year-old man was arrested for allegedly stabbing a 45-year-old man to death during a violent confrontation in Limpopo, after the victim reportedly found the pair together. Police in Maake, under the Mopani District, arrested the man in connection with the murder of a 45-year-old man within the Maake policing area, during the early hours of Saturday, 26 December 2026. Limpopo police spokesperson Colonel Malesela Ledwaba said the suspect is expected to appear before the Ritavi Magistrate's Court on Monday, 28 December 2026, facing a charge of murder, and that the motive is still under investigation. SAPS posted the same account on X on Sunday, 27 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Citizen (27 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/"
+            },
+            {
+              "title": "SAPS (@SAPoliceService, 27 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137032037970141571"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-johannesburg-influencer-murder-questioning-update",
+          "kind": "news",
+          "title": "Man described as the alleged boyfriend of murdered fitness influencer reportedly questioned by police",
+          "place": "Johannesburg, Gauteng",
+          "summary": "IOL reported on Saturday, 26 December 2026, that the investigation into the death of former fitness influencer and reality television personality Sbahle Mpisane, whose body was found at a dumping site in Brixton, Johannesburg, on Christmas Eve, had taken a new turn, with a man described as her alleged boyfriend reportedly taken in for questioning on Friday night on an unrelated charge that has not been linked to her murder. IOL reported that his reported questioning does not establish any involvement in the killing, and that authorities have yet to publicly confirm a direct connection between him and the murder investigation. Eyewitness News reported on Saturday, 26 December 2026, that Social Development Minister Dina Pule condemned the murder.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (26 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-26-man-described-as-sbahle-mpisanes-boyfriend-questioned-by-police/"
+            },
+            {
+              "title": "Eyewitness News (26 December 2026)",
+              "url": "https://www.ewn.co.za/2026/12/26/social-development-minister-condemns-murder-of-sbahle-mpisane"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-johannesburg-cable-theft-electrocution",
+          "kind": "news",
+          "title": "Three people apprehended after suspected cable theft leaves one person fatally electrocuted south of Johannesburg",
+          "place": "Johannesburg, Gauteng",
+          "summary": "IOL reported on Saturday, 26 December 2026, that three people were apprehended following a suspected cable theft incident south of Johannesburg in which a fourth person was fatally electrocuted. City Power said community members caught the three individuals before handing them over to the South African Police Service (SAPS) for further investigation, and City Power spokesperson Isaac Mangena said the alleged involvement of the three apprehended individuals remains under investigation. IOL reported that the incident also disrupted electricity supply over Christmas to parts of Eldorado Park.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (26 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-26-three-arrested-after-man-electrocuted-during-suspected-cable-theft-in-nancefield/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-durban-armed-robbery-north-of-durban",
+          "kind": "news",
+          "title": "Two armed men rob household of R50,000 north of Durban after demanding to see a recently widowed woman",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "IOL reported on Saturday, 26 December 2026, that two armed men demanded to see a recently widowed woman before robbing her household of R50,000 in cash and a cellphone at a home north of Durban, KwaZulu-Natal, on Thursday evening, 24 December 2026. According to Reaction Unit South Africa (RUSA), the suspects asked to see the recently widowed woman threatened to shoot the homeowner unless she handed over cash, and fled on foot after threatening to return and kill the occupants if they called for help. RUSA said no shots were fired and no injuries were reported. TimesLIVE also reported the robbery on Saturday, 26 December 2026.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (26 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-26-kzn-family-robbed-of-r50000-after-gunmen-demand-to-see-widow/"
+            },
+            {
+              "title": "TimesLIVE (26 December 2026)",
+              "url": "https://www.timeslive.co.za/news/2026-12-26-gunmen-target-recently-widowed-woman-rob-family-of-r50000/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-cape-town-operation-prosper-christmas-day-arrests",
+          "kind": "x-pulse",
+          "title": "Operation Prosper officers arrest three suspects in Cape Town on Christmas Day",
+          "place": "Cape Town, Western Cape",
+          "summary": "SAPS reported on X on Saturday, 26 December 2026, that Operation Prosper members conducting stop-and-search operations in Cape Town on Friday, 25 December 2026, heard gunshots and apprehended a 22-year-old suspect found in possession of a 9mm pistol with eight rounds of ammunition, and that elsewhere in Cape Town members searching a premises found crystal meth, cocaine, Mandrax and ecstasy tablets and arrested a 55-year-old man for dealing in drugs. SAPS also reported that in Nyanga members arrested a 36-year-old man for the possession of drugs. IOL reported the three arrests on Saturday, 26 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 26 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136785881264427092"
+            },
+            {
+              "title": "IOL (26 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-26-three-arrested-in-cape-town-christmas-day-gun-and-drug-busts/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-nelson-mandela-bay-illegal-firearm-arrests",
+          "kind": "x-pulse",
+          "title": "Two suspects arrested as SAPS removes illegal firearms from Nelson Mandela Bay streets",
+          "place": "Gqeberha, Eastern Cape",
+          "summary": "SAPS reported on X on Saturday, 26 December 2026, that SAPS in Nelson Mandela Bay arrested two suspects in separate incidents in Nelson Mandela Bay on Christmas Day, 25 December 2026. A 24-year-old suspect was arrested for possession of an unlicensed firearm, and police recovered a black Norinco 9mm pistol, a magazine, 33 live rounds of ammunition and eight spent cartridge cases, and a 65-year-old male suspect was arrested for illegal possession of a prohibited firearm and ammunition. Nelson Mandela Bay District Commissioner Major General Asogran Naidoo welcomed the arrests, and SAPS said both suspects are expected to appear before their respective Magistrates' Courts during the coming week.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 26 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136876583625347145"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-27-schweizer-reneke-stock-theft-arrest",
+          "kind": "news",
+          "title": "52-year-old man arrested over suspected R200,000 stock theft in Schweizer-Reneke",
+          "place": "Schweizer-Reneke, North West",
+          "summary": "IOL reported on Saturday, 26 December 2026, that a 52-year-old man was arrested after four cattle, worth an estimated R200,000, were allegedly stolen and slaughtered on a neighbouring farm in Schweizer-Reneke, North West. The man was arrested on Tuesday, 22 December 2026, after members of the farming community reportedly pursued and stopped a suspicious red vehicle, and a police spokesperson said officers found the suspect in possession of animal carcasses allegedly originating from cattle. IOL reported that he appeared in the Schweizer-Reneke Magistrate's Court on Thursday on a charge of possession of stock or produce suspected to have been stolen. SAPS posted the same account on X on Saturday, 26 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "IOL (26 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-26-four-cattle-worth-r200000-allegedly-stolen-and-slaughtered/"
+            },
+            {
+              "title": "SAPS (@SAPoliceService, 26 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2136815188938526737"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "compiled_sast": "about 05:50 SAST",
       "summary": "No new official quarterly crime figure. Two suspected illegal miners were fatally shot in a shootout with police in Sabie and IPID will investigate; Gauteng police confirmed two suspects arrested in the nine-body mass killing near Randfontein face unlicensed firearms, ammunition, drugs and explosives charges; the Western Cape High Court held the Department of Forestry, Fisheries and the Environment liable over a patrol-boat collision that killed an alleged abalone poacher and injured another off Cape Town; Limpopo police launched manhunts after separate murders in Tzaneen and Motetema; and Western Cape Anti-Gang Unit officers confiscated drugs and a firearm in Kleinvlei and Bishop Lavis.",
