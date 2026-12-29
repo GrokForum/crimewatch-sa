@@ -3,6 +3,246 @@
   "disclaimer": "We are not responsible for anything published by anyone else, including personal information.",
   "days": [
     {
+      "date": "2026-12-29",
+      "compiled_sast": "about 06:00 SAST",
+      "summary": "SAPS identifies 87,951 unresolved cases involving women and children; Three men shot dead in Nyanga as police register three counts of murder; Tubatse police investigate murder of 35-year-old man allegedly beaten to death over donkey theft accusations; 28-year-old murder suspect appears in Senwabarwana court after arrest; SAPS reports 18,045 arrests during Christmas week crime crackdown; Police sergeant arrested in George on charges of attempted murder and robbery; No arrests after three armed men attack two people at a farm outside Rossouw on Christmas Day; Seven armed men hold occupants of a KwaZulu-Natal home and steal R15,000 in stokvel funds; SAPS reports 51 arrests and 18 vehicles recovered in and around Musina; Missing infant found in Mpumalanga and woman charged with kidnapping; Police shoot and injure 38-year-old man in Sekhukhune; IPID notified; Poachers kill a mother rhino and her calf at a private game reserve in KwaZulu-Natal.",
+      "items": [
+        {
+          "id": "2026-12-29-gbvf-unresolved-cases",
+          "kind": "official",
+          "title": "SAPS identifies 87,951 unresolved cases involving women and children",
+          "place": "South Africa",
+          "summary": "SAnews reported on Monday, 28 December 2026, that SAPS has identified 87,951 unresolved cases of murder, attempted murder, rape and serious sexual offences involving women and children as part of the National Case-Recovery Operation. Of these, 17,161 are under investigation and 70,790 are before the courts. Minister in the Presidency for Women, Youth and Persons with Disabilities Sindisiwe Chikunga revealed the figures at an Inter-Ministerial Committee briefing in Pretoria. SAnews also reported that the NPA has developed a database of 14,398 GBVF matters withdrawn or struck off the court roll between 2021 and 2023, which prosecutors are reviewing with SAPS.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "GovernmentZA",
+              "role": "official",
+              "display": "@GovernmentZA"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAnews (28 December 2026)",
+              "url": "https://www.sanews.gov.za/south-africa/saps-tackling-87-951-unresolved-gbvf-cases"
+            },
+            {
+              "title": "South African Government (@GovernmentZA, 28 December 2026)",
+              "url": "https://x.com/GovernmentZA/status/2137520056179495065"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-nyanga-three-men-shot-dead",
+          "kind": "news",
+          "title": "Three men shot dead in Nyanga as police register three counts of murder",
+          "place": "Nyanga, Western Cape",
+          "summary": "The Citizen reported on Sunday, 27 December 2026, that police in Nyanga registered three counts of murder following a shooting in the early hours of Sunday, 27 December 2026. According to police, at approximately 5am unknown suspects entered an informal dwelling, allegedly looking for a particular individual, and opened fire on the occupants. Two men were fatally wounded at the scene and a third victim later died. The Citizen reported that the three men were aged between 23 and 45. Police said the circumstances, motive and identities of those responsible were part of the ongoing investigation.",
+          "label": "Established",
+          "sources": [
+            {
+              "title": "The Citizen (27 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-tubatse-man-beaten-to-death",
+          "kind": "news",
+          "title": "Tubatse police investigate murder of 35-year-old man allegedly beaten to death over donkey theft accusations",
+          "place": "Tubatse, Limpopo",
+          "summary": "IOL reported on Monday, 28 December 2026, that Tubatse police in the Sekhukhune district are investigating the murder of a 35-year-old man who was allegedly beaten to death by community members who accused him of stealing donkeys. Police said they were called to a hospital during patrols in the early hours of Sunday and found the man dead. Tubatse police have opened a case of murder, and police appealed for information to help identify those responsible.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-limpopo-man-allegedly-beaten-to-death-by-community-members-over-donkey-theft-accusations/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-senwabarwana-murder-suspect-court",
+          "kind": "x-pulse",
+          "title": "28-year-old murder suspect appears in Senwabarwana court after arrest",
+          "place": "Senwabarwana, Limpopo",
+          "summary": "SAPS reported on X on Monday, 28 December 2026, that a 28-year-old man who had been on the run appeared in absentia before the Senwabarwana Magistrate Court that day following his arrest during the weekend in the Senwabarwana policing area. SAPS linked him to offences in the Capricorn District, including five counts of attempted murder and robbery and four counts of murder, stemming from December 2021 until 13 December 2026. SAPS said he allegedly fired shots at police on 26 December 2026 and police retaliated, and that he was hospitalised with gunshot wounds under police guard. The man was remanded in police custody and will appear again at the same court on Friday, 15 January 2027.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 28 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137649926897086775"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-christmas-week-nationwide-arrests",
+          "kind": "official",
+          "title": "SAPS reports 18,045 arrests during Christmas week crime crackdown",
+          "place": "South Africa",
+          "summary": "SAPS reported on X on Monday, 28 December 2026, that during the seven-day reporting period from 21 to 27 December 2026 it arrested 18,045 suspects for various crimes, including 1,909 wanted individuals linked to serious and violent crimes. SAPS said police shut down 638 illegal liquor outlets and recovered 131 unlicensed firearms. Other arrests SAPS listed included 137 for murder, 160 for attempted murder, 154 for rape and 18 for human trafficking. IOL reported the crackdown on the same day but gave the number of human trafficking arrests as 15, which differs from the 18 given by SAPS.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 28 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137490244626796768"
+            },
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-saps-arrests-18045-suspects-and-shuts-down-638-illegal-liquor-outlets-during-christmas-week-crackdown/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-george-police-sergeant-arrest",
+          "kind": "x-pulse",
+          "title": "Police sergeant arrested in George on charges of attempted murder and robbery",
+          "place": "George, Western Cape",
+          "summary": "SAPS reported on X on Monday, 28 December 2026, that Thembalethu police detained a 38-year-old SAPS member stationed in George, following his arrest on charges of attempted murder and robbery with a firearm. SAPS said the arrest stemmed from allegations by a 37-year-old man who was robbed by a gun-wielding man in George on Friday, 25 December 2026, and that a 27-year-old man sustained a gunshot wound to the leg. SAPS said the sergeant remained in police custody and was expected to make his first court appearance in the Thembalethu Magistrate's Court on Tuesday, 29 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 28 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137657692651180506"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-rossouw-christmas-day-attack",
+          "kind": "news",
+          "title": "No arrests after three armed men attack two people at a farm outside Rossouw on Christmas Day",
+          "place": "Rossouw, Eastern Cape",
+          "summary": "IOL reported on Monday, 28 December 2026, that Eastern Cape police launched a manhunt for three armed suspects who allegedly attacked two people at a farm outside Rossouw on Friday, 25 December 2026. Police alleged that the suspects threatened a woman with a knife and tied up a man with a rope, then took approximately R400 in cash and the keys to a Toyota bakkie. Police recovered the vehicle after a chase. IOL reported that no arrests had been made as of Monday, 28 December 2026.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-christmas-day-farm-attack-no-arrests-so-far-after-man-tied-up-woman-threatened-with-knife-and-armed-trio-flee-with-cash-and-bakkie/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-kzn-seven-gunmen-home-robbery",
+          "kind": "news",
+          "title": "Seven armed men hold occupants of a KwaZulu-Natal home and steal R15,000 in stokvel funds",
+          "place": "KwaZulu-Natal",
+          "summary": "IOL reported on Monday, 28 December 2026, that seven armed men stormed a home in KwaZulu-Natal on Sunday and held the occupants at gunpoint for up to an hour. According to Reaction Unit South Africa, the gunmen allegedly forced the occupants to hand over cellphones and bank cards, disclose their PINs and transfer money through their banking apps. Six smartphones and bank cards were stolen, as well as a further R15,000 in stokvel funds. Reaction Unit South Africa said no shots were fired and no injuries were reported.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-they-knew-her-name-seven-gunmen-hold-family-hostage-steal-r15000-in-stokvel-funds/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-musina-border-operation",
+          "kind": "x-pulse",
+          "title": "SAPS reports 51 arrests and 18 vehicles recovered in and around Musina",
+          "place": "Musina, Limpopo",
+          "summary": "SAPS reported on X on Monday, 28 December 2026, that Operation JACC resulted in 51 arrests and the recovery of 18 vehicles in and around Musina, Limpopo, between 19 and 27 December 2026. SAPS also said police arrested a man and recovered two stolen vehicles following a robbery at a farm near Musina on Saturday, 26 December 2026. The suspect is expected to appear before the Musina Magistrates' Court on charges that include robbery, theft of a motor vehicle and possession of suspected stolen property. IOL also reported the border operation on 28 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 28 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137506624117821464"
+            },
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-51-arrested-18-vehicles-recovered-in-sa-zimbabwe-border-crime-crackdown/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-mpumalanga-missing-infant-found",
+          "kind": "x-pulse",
+          "title": "Missing infant found in Mpumalanga and woman charged with kidnapping",
+          "place": "Mpumalanga",
+          "summary": "SAPS reported on X on Monday, 28 December 2026, that a missing infant was found in Mpumalanga that day and reunited with the infant's parent. SAPS said police acted on a tip-off from a community member, and that a 19-year-old woman who was found with the infant was arrested and charged with kidnapping. SAPS said she is expected to appear at Tonga Magistrate's Court on Wednesday, 30 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 28 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2137618309260431662"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-sekhukhune-police-shooting",
+          "kind": "news",
+          "title": "Police shoot and injure 38-year-old man in Sekhukhune; IPID notified",
+          "place": "Sekhukhune District, Limpopo",
+          "summary": "IOL reported on Monday, 28 December 2026, that SAPS in Limpopo shot and injured a 38-year-old man in the Sekhukhune District on Saturday, 26 December 2026, after he allegedly tried to attack police officers with a panga following a domestic violence incident. Police said officers fired warning shots before shooting him once in the thigh. He was taken to hospital, and the Independent Police Investigative Directorate (IPID) was notified. Police said they were investigating cases of assault with intent to do grievous bodily harm, malicious damage to property, intimidation and assault on police.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (28 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-28-limpopo-man-shot-by-police-after-allegedly-charging-at-officers-with-panga/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-kzn-two-rhinos-poached",
+          "kind": "news",
+          "title": "Poachers kill a mother rhino and her calf at a private game reserve in KwaZulu-Natal",
+          "place": "KwaZulu-Natal",
+          "summary": "News24 reported on Monday, 28 December 2026, that poachers killed a mother rhino and her calf at a private game reserve in KwaZulu-Natal, putting the reserve on high alert. After losing the two rhinos to poaching, the reserve is strengthening protection and asking supporters to help safeguard the animals in its care.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "News24",
+              "role": "media",
+              "display": "@News24"
+            }
+          ],
+          "sources": [
+            {
+              "title": "News24 (28 December 2026)",
+              "url": "https://www.news24.com/southafrica/news/thula-thula-on-high-alert-after-poachers-kill-beloved-rhino-ntombi-and-her-calf-jabulani-20261228/"
+            },
+            {
+              "title": "News24 (@News24, 28 December 2026)",
+              "url": "https://x.com/News24/status/2137519318292189603"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "compiled_sast": "about 05:55 SAST",
       "summary": "No new official quarterly crime figure. A 60-year-old man was arrested in connection with the murder of a 45-year-old man in the Maake policing area, Limpopo; a man described as the alleged boyfriend of murdered fitness influencer Sbahle Mpisane was reportedly questioned by police in Johannesburg; three people were apprehended after a suspected cable theft in which a fourth person was fatally electrocuted south of Johannesburg; two armed men robbed a household of R50,000 at a home north of Durban; three people were arrested in 25 December gun and drug operations in Cape Town; two suspects were arrested over illegal firearms in Nelson Mandela Bay; and a 52-year-old man was arrested over suspected stock theft in Schweizer-Reneke.",
