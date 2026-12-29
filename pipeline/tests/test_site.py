@@ -272,7 +272,7 @@ def test_every_html_page_has_eoe_notice(site):
     assert pages, "expected built HTML pages"
     for path in pages:
         html = path.read_text(encoding="utf-8")
-        assert "E&amp;OE." in html, path
+        assert '<abbr title="Errors and omissions excepted">E&amp;OE</abbr>.' in html, path
         assert "E&OE." not in html, path
         assert "Findings are subject to the source data." in html, path
         assert 'Our methodology is published on the <a href="/method/">Method and sources</a> page.' in html, path
@@ -614,3 +614,8 @@ def test_gate_requires_exact_goatcounter_csp_and_home_only_markup(site, site_cop
     (site_copy / "index.html").write_text(html, encoding="utf-8")
     fails = sg.check_site(site_copy, private_names=[])
     assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails
+
+def test_footer_has_licence_line(site):
+    for rel in ("index.html", "method/index.html"):
+        text = (site / rel).read_text(encoding="utf-8")
+        assert "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>" in text
