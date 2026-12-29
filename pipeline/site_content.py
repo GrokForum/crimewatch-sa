@@ -139,7 +139,7 @@ METHOD_POPIA = [
     "No identity numbers, phone numbers, email addresses or photographs of private people.",
     "We may link to an external site that itself exposes personal information. The exposure is theirs; we report, redact where this rule requires, and reference.",
     "Every fact has a reference.",
-    "We are not responsible for anything published by anyone else, including personal information.",
+    "We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at privacy@grokforum.site and we will review the link.",
     "Public figures such as politicians and officials, and official police and media accounts, can be named in their public role.",
     "Maps and tables go no finer than a police station: province, police district and station only, never a street, farm or victim location.",
     "Incident-level farm-attack lists are not published here; the site uses official counts and civil-society register totals only.",
@@ -182,5 +182,5 @@ PRIVACY_RULES = [
 # /method/ freshness (RFC-012). Update both in the same reviewed change as any
 # edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
 # set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
-METHOD_LAST_REVIEWED = "2026-12-15"
-METHOD_FINGERPRINT = "7a56e1724763fa8fbbfe445acc012c098386e9336b2693454dd59baf10c4c2bc"
+METHOD_LAST_REVIEWED = "2026-12-29"
+METHOD_FINGERPRINT = "b65ea9ec426b63817529c455b22181d6bade0dd0aad41627b75a8cbfa50588a2"

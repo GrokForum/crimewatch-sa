@@ -38,8 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG = ROOT / "data" / "sweeps.json"
 
 DISCLAIMER = (
-    "We are not responsible for anything published by anyone else, "
-    "including personal information."
+    "We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at privacy@grokforum.site and we will review the link."
 )
 
 # Empty days (no cited items) must use this wording. It does not name an

@@ -60,15 +60,12 @@ BANNED_HASHES_FILE = Path(__file__).resolve().parent / "banned_terms.sha256"
 REQUIRED_PAGES = ["index.html", "heat-map/index.html", "trends/index.html",
                   "stations/index.html", "high-profile/index.html",
                   "media-gap/index.html", "daily-sweeps/index.html",
-                  "method/index.html", "robots.txt", "_config.yml",
+                  "method/index.html", "privacy/index.html", "robots.txt", "_config.yml",
                   "assets/health-line.js", "assets/trends.js",
                   "assets/trends-data.js", "assets/stations.js",
                   "assets/stations-data.js", "assets/station-keys.json"]
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".yml", ".xml"}
-GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
-GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
-GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
-GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
+GC_PREFIX = "/crimewatch"
 EXPECTED_CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
                 "img-src 'self' https://grokforum.goatcounter.com; "
                 "base-uri 'none'; form-action 'none'")
@@ -279,6 +276,13 @@ def check_html(site: Path, rel: str, text: str, allowed_urls: set, indexable: bo
     fails = []
     p = _Page()
     p.feed(text)
+    if rel == "privacy/index.html":
+        allowed_urls = set(allowed_urls) | {
+            "https://inforegulator.org.za/",
+            "https://www.goatcounter.com/",
+            "https://www.goatcounter.com/help/privacy",
+            "https://www.goatcounter.com/help/pixel",
+        }
     if indexable:
         if p.has_effective_noindex:
             fails.append(f"{rel}: noindex meta must not be present when indexing is opted in")
@@ -295,14 +299,21 @@ def check_html(site: Path, rel: str, text: str, allowed_urls: set, indexable: bo
         fails.append(f"{rel}: inline script")
     if "count.js" in text or "gc.zgo.at" in text:
         fails.append(f"{rel}: has a GoatCounter script")
-    is_home = rel == "index.html"
-    if is_home:
-        if text.count(GC_PIXEL_IMG) != 1:
-            fails.append(f"{rel}: missing the GoatCounter count pixel")
-        if text.count(GC_BADGE_IMG) != 1:
-            fails.append(f"{rel}: missing the official GoatCounter SVG badge")
-    elif GC_PIXEL_SRC in text or GC_BADGE_SRC in text or "/count?p=" in text or "/counter/" in text:
-        fails.append(f"{rel}: must not have a GoatCounter pixel or badge")
+    if rel == "index.html":
+        gc_canon = "/"
+    elif rel == "404.html":
+        gc_canon = "/404/"
+    elif rel.endswith("/index.html"):
+        gc_canon = "/" + rel[: -len("index.html")]
+    else:
+        gc_canon = "/" + rel
+    expected_pixel_img = bs.gc_pixel_img(gc_canon)
+    if text.count(expected_pixel_img) != 1:
+        fails.append(f"{rel}: missing the GoatCounter count pixel for {gc_canon}")
+    if text.count("/count?p=") != 1:
+        fails.append(f"{rel}: must have exactly one GoatCounter count pixel")
+    if "goatcounter.com/counter" in text:
+        fails.append(f"{rel}: must not have a GoatCounter SVG badge")
     if p.handlers:
         fails.append(f"{rel}: inline event handler {p.handlers[0]}")
     for src in p.scripts + p.styles:
@@ -483,10 +494,18 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
         for name in JEKYLL_EXCLUDES:
             if name not in cfg_text:
                 fails.append(f"_config.yml: must exclude {name}")
-    if "method/index.html" in {p.relative_to(site).as_posix() for p in site.rglob("*.html")}:
-        method_html = (site / "method" / "index.html").read_text(encoding="utf-8")
-        if "fetched from GoatCounter on each home-page view" not in method_html:
-            fails.append("method/index.html does not say the visible badge is fetched from GoatCounter on each home-page view")
+    privacy_path = site / "privacy" / "index.html"
+    if privacy_path.is_file():
+        privacy_html = privacy_path.read_text(encoding="utf-8")
+        shared_raw = (Path(__file__).resolve().parent.parent / "shared" / "watch-privacy-shared-section.html").read_bytes()
+        if hashlib.sha256(shared_raw).hexdigest() != "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b":
+            fails.append("shared privacy section sha256 mismatch")
+        if privacy_html.count(shared_raw.decode("utf-8")) != 1:
+            fails.append("privacy/index.html does not contain the exact shared privacy section")
+        if '<section id="about-this-site">' not in privacy_html:
+            fails.append("privacy/index.html missing About this site section")
+        if "This site uses the GoatCounter visitor counter on every page." not in privacy_html:
+            fails.append("privacy/index.html does not describe the site-wide GoatCounter visitor counter")
     for path in sorted(site.rglob("*")):
         if not path.is_file():
             continue

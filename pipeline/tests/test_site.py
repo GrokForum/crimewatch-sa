@@ -13,7 +13,7 @@ import site_gate as sg
 
 ROOT = bs.ROOT
 PAGES = ["index.html", "heat-map/index.html", "trends/index.html", "stations/index.html",
-         "high-profile/index.html", "media-gap/index.html", "daily-sweeps/index.html", "method/index.html"]
+         "high-profile/index.html", "media-gap/index.html", "daily-sweeps/index.html", "method/index.html", "privacy/index.html"]
 # Official SAPS Q2 2026/27 ratios per 100,000 (PDF slides 21 and 43): murder, rape.
 OFFICIAL_RATIOS = {
     "Eastern Cape": (16.2, 23.3), "Free State": (6.6, 20.9), "Gauteng": (8.1, 10.1),
@@ -118,9 +118,16 @@ def test_district_disputes_shipped(site):
 def test_all_external_links_are_on_the_source_register(site):
     import sweeps
     allowed = {u for _t, u, _k in C.SOURCES.values()} | sweeps.citation_urls(sweeps.load())
+    privacy_links = {
+        "https://inforegulator.org.za/",
+        "https://www.goatcounter.com/",
+        "https://www.goatcounter.com/help/privacy",
+        "https://www.goatcounter.com/help/pixel",
+    }
     for rel in PAGES:
+        page_allowed = allowed | privacy_links if rel == "privacy/index.html" else allowed
         for href in re.findall(r'href="(https?://[^"]+)"', (site / rel).read_text()):
-            assert href.replace("&amp;", "&") in allowed, (rel, href)
+            assert href.replace("&amp;", "&") in page_allowed, (rel, href)
 
 
 def test_one_in_nine_is_disputed_and_sadhs_established(site):
@@ -578,42 +585,44 @@ def test_layer_files_disagreeing_on_period_fails_closed(tmp_path, monkeypatch):
         bs.figures_as_of_text()
 
 
-def test_home_page_has_goatcounter_pixel_and_badge_only(site):
-    home = (site / "index.html").read_text(encoding="utf-8")
-    assert home.count(bs.GC_PIXEL_IMG) == 1
-    assert home.count(bs.GC_BADGE_IMG) == 1
-    assert 'p=/crimewatch/' in home
-    assert "/counter//crimewatch/.svg" in home
-    assert "count.js" not in home and "gc.zgo.at" not in home
-    assert f'content="{bs.CSP}"' in home
+def test_every_page_has_goatcounter_pixel_and_no_badge(site):
     for rel in PAGES + ["404.html"]:
-        if rel == "index.html":
-            continue
+        canon = "/" if rel == "index.html" else ("/404/" if rel == "404.html" else "/" + rel[:-len("index.html")])
         html = (site / rel).read_text(encoding="utf-8")
-        assert bs.GC_PIXEL_SRC not in html and bs.GC_BADGE_SRC not in html, rel
+        assert html.count(bs.gc_pixel_img(canon)) == 1, rel
+        assert "goatcounter.com/counter" not in html, rel
         assert "count.js" not in html and "gc.zgo.at" not in html, rel
         assert f'content="{bs.CSP}"' in html, rel
 
 
-def test_method_page_discloses_home_page_goatcounter_badge(site):
-    html = (site / "method" / "index.html").read_text(encoding="utf-8")
-    assert "How this site treats visitors" in html
-    assert "fetched from GoatCounter on each home-page view" in html
+def test_privacy_page_discloses_site_wide_goatcounter_pixel(site):
+    html = (site / "privacy" / "index.html").read_text(encoding="utf-8")
+    assert "This site uses the GoatCounter visitor counter on every page." in html
     assert "privacy@grokforum.site" in html
     assert "Disallow: /" in (site / "robots.txt").read_text(encoding="utf-8")
 
 
-def test_gate_requires_exact_goatcounter_csp_and_home_only_markup(site, site_copy):
-    html = (site_copy / "index.html").read_text(encoding="utf-8")
-    (site_copy / "index.html").write_text(html.replace(bs.CSP, "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"), encoding="utf-8")
+@pytest.mark.parametrize("change", ["badge", "missing", "wrong"])
+def test_gate_requires_exact_goatcounter_csp_and_every_page_pixel(site, site_copy, change):
+    home = site_copy / "index.html"
+    html = home.read_text(encoding="utf-8")
+    home.write_text(html.replace(bs.CSP, "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"), encoding="utf-8")
     fails = sg.check_site(site_copy, private_names=[])
     assert any("inexact Content-Security-Policy" in f for f in fails), fails
+    home.write_text(html, encoding="utf-8")
     other = site_copy / "method" / "index.html"
-    other.write_text(other.read_text(encoding="utf-8").replace("</footer>", bs.GC_HOME_MARKUP + "</footer>"), encoding="utf-8")
-    # restore home CSP so the method-page badge is the point of this check
-    (site_copy / "index.html").write_text(html, encoding="utf-8")
+    text = other.read_text(encoding="utf-8")
+    pixel = bs.gc_pixel_img("/method/")
+    if change == "badge":
+        text = text.replace("</footer>", '<img src="https://grokforum.goatcounter.com/counter//crimewatch/.svg" alt=""></footer>')
+    elif change == "missing":
+        text = text.replace(pixel, "")
+    else:
+        text = text.replace(pixel, bs.gc_pixel_img("/"))
+    other.write_text(text, encoding="utf-8")
     fails = sg.check_site(site_copy, private_names=[])
-    assert any("must not have a GoatCounter pixel or badge" in f for f in fails), fails
+    expected = "must not have a GoatCounter SVG badge" if change == "badge" else "missing the GoatCounter count pixel"
+    assert any("method/index.html" in f and expected in f for f in fails), fails
 
 def test_footer_has_licence_line(site):
     for rel in ("index.html", "method/index.html"):

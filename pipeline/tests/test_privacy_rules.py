@@ -28,10 +28,10 @@ def test_privacy_rules_constant_matches_the_ten_rules():
     assert C.PRIVACY_RULES == TEN_RULES
 
 
-def test_method_page_lists_all_ten_privacy_rules_verbatim(tmp_path):
+def test_privacy_page_lists_all_ten_privacy_rules_verbatim(tmp_path):
     site = bs.build(tmp_path / "site")
-    page = (site / "method" / "index.html").read_text()
-    m = re.search(r"<h2>Privacy rules</h2><ol>(.*?)</ol>", page, re.S)
-    assert m, "method page has no numbered Privacy rules list"
+    page = (site / "privacy" / "index.html").read_text()
+    m = re.search(r'<section id="shared-privacy">.*?<ol>(.*?)</ol>', page, re.S)
+    assert m, "privacy page has no numbered shared privacy rules list"
     got = [htmllib.unescape(x) for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
     assert got == TEN_RULES

@@ -248,11 +248,12 @@ def test_changes_directory_is_kept_in_repo():
 
 
 def test_shared_privacy_rules_published_verbatim(site):
-    html = (site / "method" / "index.html").read_text(encoding="utf-8")
+    import html as html_lib
+    html = html_lib.unescape((site / "privacy" / "index.html").read_text(encoding="utf-8"))
     import site_content as C
     assert len(C.PRIVACY_RULES) == 10
     for rule in C.PRIVACY_RULES:
-        assert bs.e(rule) in html
+        assert rule in html
     assert "Corrections and removal requests go to privacy@grokforum.site." in html
 
 
