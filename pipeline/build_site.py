@@ -93,16 +93,26 @@ PAGES = [
     ("/media-gap/", "Media vs official"),
     ("/daily-sweeps/", "Daily sweeps"),
     ("/method/", "Method and sources"),
+    ("/privacy/", "Privacy"),
 ]
 
 CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
        "img-src 'self' https://grokforum.goatcounter.com; "
        "base-uri 'none'; form-action 'none'")
-GC_PIXEL_SRC = "https://grokforum.goatcounter.com/count?p=/crimewatch/"
-GC_BADGE_SRC = "https://grokforum.goatcounter.com/counter//crimewatch/.svg?no_branding=1"
-GC_PIXEL_IMG = f'<img src="{GC_PIXEL_SRC}" alt="">'
-GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
-GC_HOME_MARKUP = f"<p>{GC_PIXEL_IMG}{GC_BADGE_IMG}</p>"
+GC_PREFIX = "/crimewatch"
+SHARED_PRIVACY_PATH = ROOT / "shared" / "watch-privacy-shared-section.html"
+SHARED_PRIVACY_SHA256 = "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b"
+
+
+def gc_pixel_src(path: str) -> str:
+    p = "/404/" if path in {"/404.html", "/404"} else path
+    if not p.startswith("/"):
+        p = "/" + p
+    return f"https://grokforum.goatcounter.com/count?p={GC_PREFIX}{p}"
+
+
+def gc_pixel_img(path: str) -> str:
+    return f'<img src="{gc_pixel_src(path)}" alt="" width="1" height="1">'
 JEKYLL_CONFIG = (
     "# CrimeWatch SA public draft site. Keep the repo README off the site.\n"
     "exclude:\n"
@@ -290,11 +300,11 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 {body}
 </main>
 <footer><p>Fact labels: Proven, Established, Alleged, Disputed, Not established (<a href="{e(C.SOURCES['methodology'][1])}" rel="noopener noreferrer">MediaWatch SA methodology</a>). Code, data and public issues: <a href="{e(C.SOURCES['repo'][1])}" rel="noopener noreferrer">GrokForum/crimewatch-sa</a>. Map boundaries made with Natural Earth.</p>
-<p>Privacy contact: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
+<p><a href="/privacy/">Privacy</a> · Privacy contact: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>.</p>
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
 <p><a href="{e(C.SOURCES['watch_directory'][1])}" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
 <p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>
-<p><abbr title="Errors and omissions excepted">{e("E&OE")}</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p>{GC_HOME_MARKUP if path == "/" else ""}</footer>
+<p><abbr title="Errors and omissions excepted">{e("E&OE")}</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p>{gc_pixel_img(path)}</footer>
 </body>
 </html>
 """
@@ -596,7 +606,6 @@ def media_gap_page(mg, indexable=False):
 def method_page(indexable=False):
     rules = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_RULES)
     popia = "".join(f"<li>{e(r)}</li>" for r in C.METHOD_POPIA)
-    privacy_rules = "".join(f"<li>{e(r)}</li>" for r in C.PRIVACY_RULES)
     checks = "".join(f"<p>{e(r)}</p>" for r in C.CHECKS_TEXT)
     gaps = "".join(f"<li>{e(r)}</li>" for r in C.GAPS_OPEN)
     labels = "".join(f"<li>{label_tag(l)}</li>" for l in C.LABELS)
@@ -609,15 +618,61 @@ def method_page(indexable=False):
 <h2>Rules</h2><ol>{rules}</ol>
 <h2>Fact labels</h2><ul class="labels">{labels}</ul>
 <h2>Privacy</h2><ul>{popia}</ul>
-<h2>Privacy rules</h2><ol>{privacy_rules}</ol>
+<h2>Privacy rules and visitors</h2>
+<p>The shared Watch-site privacy rules, this site's stricter rules, and how the GoatCounter visitor counter works are on the <a href="/privacy/">Privacy</a> page.</p>
+<p>The site uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it.</p>
 <h2>How the work is checked</h2>{checks}
 <h2>Gaps still open</h2><ul>{gaps}</ul>
-<h2>How this site treats visitors</h2>
-<p>The site uses one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it.</p>
-<p>The home page uses a cookie-free, JavaScript-free GoatCounter image pixel and GoatCounter's official "Views for this page" SVG badge. The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view. GoatCounter stores aggregates only (browser, operating system, country-level location, language, and path counts). It does not store IP addresses in its database. IP address and User-Agent are held in memory for eight hours to count unique visits. Individual pageviews are turned off. The public-counter setting is used to display the badge. GoatCounter is hosted in Finland and Germany, and the operator is in Ireland. The privacy contact is already in the footer.</p>
 <h2>Source register</h2>
 <table><thead><tr><th>Source</th><th>Type</th><th>Link</th></tr></thead><tbody>{reg}</tbody></table>"""
     return page("/method/", "Method and sources", body, indexable=indexable)
+
+
+def privacy_page(indexable=False):
+    shared = SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
+    per_site = """<section id="about-this-site">
+<h2>About this site</h2>
+
+<h3>What this site is</h3>
+<p>CrimeWatch SA reports on crime reporting already in the public domain. Official and civil-society figures are shown side by side and are never added together. The focus is on victims and reducing their number. Our methodology and source register are published on the <a href="/method/">Method and sources</a> page.</p>
+
+<h3>Sources</h3>
+<p>The sources are listed in the source register on the <a href="/method/">Method and sources</a> page. They include SAPS quarterly crime statistics, parliamentary replies, and civil-society sources such as Oxpeckers for wildlife crime, which are used as claims and labelled Alleged.</p>
+
+<h3>What this site publishes and holds</h3>
+<p>Crime figures, maps and tables, station and trend pages, high-profile crime items, a comparison of media and official figures, and daily sweeps of cited reports. Calculated figures are labelled as arithmetic and show the inputs. Incident-level farm-attack lists are not published; the site uses official counts and civil-society register totals only.</p>
+
+<h3>Names and masking on this site</h3>
+<ul>
+<li>Names and general locations already published by a cited outlet may be used, always with the source link and one of the five fact labels, subject to the shared privacy rules and the stricter CrimeWatch rules below.</li>
+<li>Everyone who is accused, arrested or granted bail is shown only by initials or a description, for example "a man, 34", unless they are a politician, official or very public figure in their public role. Copied source headlines that name an accused politician or official stay as published. Junior police officers stay private people and get initials or a description only.</li>
+<li>People convicted by a court may be named, unless naming them could identify a child victim. Adults who have died may be named.</li>
+<li>Child victims, including children who have died, are never named and their school is never given; we only link the article. Our wording does not state the exact age of anyone under 18.</li>
+<li>Places are given only at town or police-station level. Maps and tables go no finer than a police station: province, police district and station only, never a street, farm or victim location.</li>
+<li>Incidental private people stay redacted: children, home addresses and family members, including where a cited outlet named them.</li>
+<li>No identity numbers, phone numbers, email addresses or photographs of private people.</li>
+<li>Organised-crime figures are not named.</li>
+<li>Where an item is about a private person, an accused person, a child or a child who has died, our link text is the outlet and a date only, and the link itself stays.</li>
+<li>We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> and we will review the link.</li>
+</ul>
+
+<h3>Scores, ratings and replies</h3>
+<p>This site does not publish scores or ratings of people.</p>
+
+<h3>Visitor counter on this site</h3>
+<p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
+
+<h3>How long information stays</h3>
+<p>Each build replaces the published pages. Earlier versions stay in the site's public repository history. E-mail sent to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> is kept in that mailbox while the request is handled.</p>
+
+<h3>Corrections on this site</h3>
+<p>To ask us to correct or remove content, or to send a privacy request, write to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>.</p>
+</section>
+"""
+    body = f"""<h1>Privacy</h1>
+{shared}
+{per_site}"""
+    return page("/privacy/", "Privacy", body, indexable=indexable)
 
 
 
@@ -718,6 +773,7 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         "high-profile/index.html": high_profile_page(hp, indexable=live),
         "media-gap/index.html": media_gap_page(mg, indexable=live),
         "method/index.html": method_page(indexable=live),
+        "privacy/index.html": privacy_page(indexable=live),
         "daily-sweeps/index.html": daily_sweeps_page(catalog, indexable=live),
         "404.html": not_found_page(indexable=live),
         "robots.txt": robots,

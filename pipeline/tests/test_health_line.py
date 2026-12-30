@@ -29,6 +29,7 @@ PAGES = [
     "media-gap/index.html",
     "daily-sweeps/index.html",
     "method/index.html",
+    "privacy/index.html",
     "404.html",
 ]
 

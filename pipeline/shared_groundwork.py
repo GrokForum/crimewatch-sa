@@ -81,7 +81,7 @@ def llms_txt(site: Path) -> str:
         "/high-profile/": "High-profile crimes",
         "/media-gap/": "Media vs official",
         "/daily-sweeps/": "Daily sweeps",
-        "/method/": "Method and sources (includes the privacy rules)",
+        "/method/": "Method and sources",
         "/privacy/": "Privacy notice",
     }
     for path in page_paths(site):
