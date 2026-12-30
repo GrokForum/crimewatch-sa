@@ -24,7 +24,7 @@ PRESERVED_SITE_ROOT = (
     "STATUS.md",
     "_config.yml",
 )
-PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "/.github", "/tests")
+PRESERVED_RSYNC_EXCLUDES = (".git",) + PRESERVED_SITE_ROOT + ("changes/", "/.github", "/tests", "/.gitignore", "/.gitleaks.toml")
 
 
 def publish_rsync_argv() -> list[str]:

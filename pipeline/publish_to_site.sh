@@ -15,8 +15,8 @@ dst=$2
 [ -d "$dst" ] || { echo "destination is not a directory: $dst" >&2; exit 1; }
 
 # Keep site-repo paths that a --delete must not remove. Do not pass --delete-excluded.
-# This mirrors the CrimeWatch deploy rsync (excludes changes/ and _config.yml) and
-# also preserves licence files, CNAME, README.md, STATUS.md and .git.
+# Preserve the site repository's records, configuration, licence files, README.md,
+# CNAME, STATUS.md and .git, plus its root .github/, tests/, .gitignore and .gitleaks.toml.
 exec rsync -a --delete \
   --exclude .git \
   --exclude CNAME \
@@ -29,4 +29,6 @@ exec rsync -a --delete \
   --exclude changes/ \
   --exclude /.github \
   --exclude /tests \
+  --exclude /.gitignore \
+  --exclude /.gitleaks.toml \
   "$src"/ "$dst"/

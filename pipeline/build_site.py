@@ -120,6 +120,9 @@ JEKYLL_CONFIG = (
     "  - changes/\n"
     "  - STATUS.md\n"
     "  - tests/\n"
+    "  - LICENSE\n"
+    "  - LICENSE-DATA\n"
+    "  - COMMERCIAL.md\n"
 )
 
 APPROVED_SITE_HOST = "crimewatch.grokforum.site"
@@ -301,7 +304,7 @@ def page(path: str, title: str, body: str, scripts=(), indexable: bool = False) 
 <p class="disclaimer">{e(sweeps.DISCLAIMER)}</p>
 <p><a href="{e(C.SOURCES['watch_directory'][1])}" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
 <p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>
-<p><abbr title="Errors and omissions excepted">{e("E&OE")}</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method and sources</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p>{gc_pixel_img(path)}</footer>
+<p><abbr title="Errors and omissions excepted">{e("E&OE")}</abbr>. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method</a> page. Report errors to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>; confirmed errors will be retracted.</p>{gc_pixel_img(path)}</footer>
 </body>
 </html>
 """
