@@ -16,7 +16,7 @@ or publishes. Non-daily pages carry page-level freshness stamps from
 data/high_profile.json, data/media_gap.json, the method record in
 site_content.py and the quarterly SAPS check in data/manifest.json (RFC-012;
 see fresh_pages.py). Privacy rule for the wording and link text built here (owner
-rules of 30 November, 2 December and 10 December 2026, and the owner's decision
+rules of 30 November, 2 December and 10 December 2026, and the privacy rules
 of 15 December 2026 to keep the 10 December public-figure exemption; RFC-021):
 everyone who is accused, arrested or granted bail is shown only by initials or a
 description, unless they are a public figure such as a politician or an
@@ -742,7 +742,7 @@ def build(out: Path = DEFAULT_OUT, indexable=None, host=None) -> Path:
         p.write_text(text, encoding="utf-8")
     figures_as_of, last_updated = banner_dates()
     refreshed = H.latest_sweep_refresh(catalog)
-    # Wave 2 shared groundwork (RFC-023): sitemap.xml, llms.txt, the station
+    # Metadata files: sitemap.xml, llms.txt, the station
     # crosswalk and the geography pin. The committed crosswalk must be current.
     _rows, _errors = X.check_all()
     if _errors or not X.OUTPUT_PATH.is_file() or X.OUTPUT_PATH.read_text(encoding="utf-8") != X.render(_rows):

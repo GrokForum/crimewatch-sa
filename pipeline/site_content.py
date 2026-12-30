@@ -145,14 +145,13 @@ METHOD_POPIA = [
     "Incident-level farm-attack lists are not published here; the site uses official counts and civil-society register totals only.",
     "Public figures such as politicians and officials, and official police and media accounts, can be named in their public role.",
     "The focus is on victims and reducing their number. Organised-crime figures are not named.",
-    "This rule applies the same way on the daily sweeps, high-profile and media-vs-official pages. A change that names a private person is not merged without independent privacy review.",
+    "This rule applies the same way on the daily sweeps, high-profile and media-vs-official pages. Content that names a private person is not published without an independent privacy check.",
     "A privacy request can be sent to privacy@grokforum.site.",
 ]
 
 CHECKS_TEXT = [
     "AI research assistants working under a human owner draft the figures and the code. Where a bot derived a number, the page says it is arithmetic from the official counts and shows the inputs.",
-    "The work is checked by a researcher, by source reviewers, and by an independent critic. New sources that are not major official or news sources are reviewed by two source reviewers before they are used.",
-    "An external auditor, independent of the researcher, source reviewers and independent critic, audits the published site and repo. The audit is advisory and doesn't block publishing. Findings are raised as public issues on this repository, and each one we act on is noted in the commit history with the commit that fixed it.",
+    "Every figure links to its source, and its fact label indicates what the cited evidence supports. Corrections can be requested at privacy@grokforum.site.",
 ]
 
 GAPS_OPEN = [
@@ -182,5 +181,5 @@ PRIVACY_RULES = [
 # /method/ freshness (RFC-012). Update both in the same reviewed change as any
 # edit to LABELS, METHOD_RULES, METHOD_POPIA, CHECKS_TEXT, GAPS_OPEN or SOURCES:
 # set the new date, then `python3 pipeline/fresh_pages.py` prints the fingerprint.
-METHOD_LAST_REVIEWED = "2026-12-15"
-METHOD_FINGERPRINT = "7a56e1724763fa8fbbfe445acc012c098386e9336b2693454dd59baf10c4c2bc"
+METHOD_LAST_REVIEWED = "2026-12-30"
+METHOD_FINGERPRINT = "41569e42994d862a33dc9d41c21a6ccfba95da2e6d651a35ce23de1023da9824"
