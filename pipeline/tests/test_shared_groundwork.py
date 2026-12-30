@@ -1,4 +1,4 @@
-"""Wave 2 shared groundwork: geography pin, SAPS-to-MDB crosswalk, sitemap.xml, llms.txt, manifest and guardrails (RFC-023)."""
+"""Geography pin, SAPS-to-MDB crosswalk, sitemap.xml, llms.txt, manifest and guardrails."""
 import hashlib
 import json
 import re
