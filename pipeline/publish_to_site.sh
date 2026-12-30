@@ -16,7 +16,7 @@ dst=$2
 
 # Keep site-repo paths that a --delete must not remove. Do not pass --delete-excluded.
 # Preserve the site repository's records, configuration, licence files, README.md,
-# CNAME, STATUS.md and .git, plus its root .github/, tests/ and .gitignore.
+# CNAME, STATUS.md and .git, plus its root .github/, tests/, .gitignore and .gitleaks.toml.
 exec rsync -a --delete \
   --exclude .git \
   --exclude CNAME \
@@ -30,4 +30,5 @@ exec rsync -a --delete \
   --exclude /.github \
   --exclude /tests \
   --exclude /.gitignore \
+  --exclude /.gitleaks.toml \
   "$src"/ "$dst"/
