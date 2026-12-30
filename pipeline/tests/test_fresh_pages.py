@@ -317,7 +317,7 @@ def test_observation_window_rules():
 # ------------------------------------------------------------ method fingerprint
 def test_method_fingerprint_matches_committed_text():
     assert F.method_fails() == []
-    assert C.METHOD_LAST_REVIEWED == "2026-12-15"
+    assert C.METHOD_LAST_REVIEWED == "2026-12-30"
     assert C.METHOD_FINGERPRINT == F.method_fingerprint()
 
 
@@ -404,7 +404,7 @@ def test_quarterly_check_cannot_retarget_the_pin(tmp_path):
 
 def test_new_quarter_recorded_only_as_last_checked_does_not_retarget(site, tmp_path, monkeypatch):
     """Each official layer is consistent, and a newer quarter is recorded only as a check."""
-    monkeypatch.setattr(F, "current_sast_date", lambda: date(2026, 12, 15))
+    monkeypatch.setattr(F, "current_sast_date", lambda: date(2026, 12, 30))
     m = copy.deepcopy(MANIFEST)
     m["quarterly_release_check"]["last_checked"] = "2026-12-04"
     m["quarterly_release_check"]["newer_quarter_seen"] = "Q3 2026/27 (Oct–Dec 2026) listed by SAPS"
@@ -431,7 +431,7 @@ def test_every_non_daily_page_has_its_stamp(site):
         "stations/index.html": "SAPS quarterly release last checked 3 December 2026 (SAST).",
         "high-profile/index.html": "Last checked 3 December 2026 (SAST). Last updated 3 December 2026 (SAST).",
         "media-gap/index.html": "Last checked 3 December 2026 (SAST). Last updated 3 December 2026 (SAST).",
-        "method/index.html": "Last reviewed 15 December 2026 (SAST).",
+        "method/index.html": "Last reviewed 30 December 2026 (SAST).",
     }
     for rel, stamp in stamps.items():
         assert f'<p class="freshness">{stamp}</p>' in (site / rel).read_text(), rel
