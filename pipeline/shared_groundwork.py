@@ -1,4 +1,4 @@
-"""Wave 2 shared groundwork files for the built site: sitemap.xml, llms.txt and the dataset manifest block.
+"""Generated metadata files for the built site: sitemap.xml, llms.txt and the dataset manifest block.
 
 Called by build_site.build() after the HTML pages are written. Everything here
 is deterministic for a given build date. Nothing here changes indexing:

@@ -1,4 +1,4 @@
-"""SAPS police station to MDB municipality crosswalk (Wave 2 shared groundwork).
+"""SAPS police station to MDB municipality crosswalk.
 
 Usage:
   python pipeline/saps_mdb_crosswalk.py            # regenerate data/sa_geo_saps_crosswalk.json

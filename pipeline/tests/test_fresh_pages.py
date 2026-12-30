@@ -523,7 +523,7 @@ def test_method_and_daily_pages_state_journalism_rule(site):
     assert "shown only by initials or a description" in method
     assert "children, home addresses and family members" in method
     assert "Organised-crime figures are not named." in method
-    assert "not merged without independent privacy review" in method
+    assert "not published without an independent privacy check" in method
     assert "appear only as totals" not in method
     daily = (site / "daily-sweeps" / "index.html").read_text()
     assert "including people accused, arrested or granted bail" not in daily

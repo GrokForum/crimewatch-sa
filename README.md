@@ -8,9 +8,9 @@ Every figure is attributed to a source. No number is invented; an estimate is la
 
 AI research assistants working under a human owner draft the figures. Any derived number is AI-derived arithmetic from the official counts and is labelled that way.
 
-The work is checked by a researcher, by source reviewers, and by an independent critic. An external auditor, independent of the researcher, source reviewers and independent critic, audits the published site and repo. The audit is advisory and doesn't block publishing. Findings are raised as public issues on this repository, and each one we act on is noted in the commit history with the commit that fixed it.
+Every figure links to its source, and its fact label indicates what the cited evidence supports. Corrections can be requested at privacy@grokforum.site.
 
-This repository is public. The site it generates is a DRAFT: every page carries a visible DRAFT banner and a robots `noindex` meta, and `robots.txt` disallows all crawling. Nothing is deployed or published until the owner gives a named GO.
+This repository is public. The site it generates is a DRAFT: every page carries a visible DRAFT banner and a robots `noindex` meta, and `robots.txt` disallows all crawling. Content and data updates are published after the required automated checks and reviews pass. Changes to code, methods, rules or configuration require prior approval.
 
 ## Pipeline
 
@@ -38,7 +38,7 @@ A nightly workflow (00:00 UTC, 02:00 SAST) sets up Python, installs pinned depen
 
 ## Site
 
-`pipeline/build_site.py` generates a static site into `build/site/` (not committed): a home page, a zoomable heat map (province, police district and station level; GBV, kidnapping, murder, attempted murder and the 17 serious crimes; gang, political and farm layers shown as having no station-level SAPS data, not as zeros), a high-profile crimes page, a media-vs-official page, a daily-sweeps page (day drop-down and handle search, built at compile time from `data/sweeps.json`) and a method page. Content lives in `pipeline/site_content.py`, with the high-profile and media-vs-official entries in `data/high_profile.json` and `data/media_gap.json`; each non-daily page shows a Last checked, Last updated or Last reviewed stamp (RFC-012); the high-profile and media-vs-official pages also say that SAPS figures on those pages update each quarter, when SAPS publishes them, and that crimes reported in the media are collected every weekday in Daily sweeps. Every external link must be on its reviewed source register or a validated daily-sweep citation. Pages load no third-party scripts or cookies, and the home page loads only the cookieless GoatCounter pixel and official SVG badge. The site uses a strict Content-Security-Policy. Province boundaries are made with Natural Earth (public domain).
+`pipeline/build_site.py` generates a static site into `build/site/` (not committed): a home page, a zoomable heat map (province, police district and station level; GBV, kidnapping, murder, attempted murder and the 17 serious crimes; gang, political and farm layers shown as having no station-level SAPS data, not as zeros), a high-profile crimes page, a media-vs-official page, a daily-sweeps page (day drop-down and handle search, built at compile time from `data/sweeps.json`) and a method page. Content lives in `pipeline/site_content.py`, with the high-profile and media-vs-official entries in `data/high_profile.json` and `data/media_gap.json`; each non-daily page shows a Last checked, Last updated or Last reviewed stamp; the high-profile and media-vs-official pages also say that SAPS figures on those pages update each quarter, when SAPS publishes them, and that crimes reported in the media are collected every weekday in Daily sweeps. Every external link must be on its reviewed source register or a validated daily-sweep citation. Pages load no third-party scripts or cookies, and the home page loads only the cookieless GoatCounter pixel and official SVG badge. The site uses a strict Content-Security-Policy. Province boundaries are made with Natural Earth (public domain).
 
 `pipeline/site_gate.py` fails the build if a page lacks an effective DRAFT banner, `noindex` or CSP (a `noindex` meta inside `<template>` or after `<body>` does not count); links outside the source register; uses a label other than the five; or contains an ID number, phone number, email address (including HTML-entity encodings such as `&#64;`), a local path, an internal name, an excluded incident aggregate, or a name from an optional private names list kept outside the repository. The approved privacy contact is privacy@grokforum.site. Every page carries this disclaimer: “We are not responsible for anything published by anyone else, including personal information.”
 
@@ -58,7 +58,7 @@ The derived files' sizes and sha256 are pinned in `data/manifest.json`. The CSVs
 
 ## Change process
 
-DEV work happens on a branch. A change is reviewed before it is merged. Rollback is git. Publishing stays off until the owner gives a named GO.
+DEV work happens on a branch. A change is reviewed before it is merged. Rollback is git. Content and data updates are published when the required checks pass; changes to code, methods, rules or configuration require prior approval.
 
 
 ## Licence
