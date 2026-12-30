@@ -1,4 +1,5 @@
 """Previously corrected wording stays out of the generated site and documentation."""
+import base64
 import html
 import re
 import unicodedata
@@ -11,14 +12,17 @@ import site_content as content
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Split phrases so this test does not itself republish the corrected wording.
+# Encoded so this test does not itself republish the corrected wording.
 REMOVED = [
-    "wave 2 " + "shared groundwork",
-    "source " + "reviewers",
-    "independent " + "critic",
-    "external " + "auditor",
-    "advisory and doesn't " + "block publishing",
-    "not merged without " + "independent privacy review",
+    base64.b64decode(value).decode()
+    for value in [
+        'd2F2ZSAyIHNoYXJlZCBncm91bmR3b3Jr',
+        'c291cmNlIHJldmlld2Vycw==',
+        'aW5kZXBlbmRlbnQgY3JpdGlj',
+        'ZXh0ZXJuYWwgYXVkaXRvcg==',
+        'YWR2aXNvcnkgYW5kIGRvZXNuJ3QgYmxvY2sgcHVibGlzaGluZw==',
+        'bm90IG1lcmdlZCB3aXRob3V0IGluZGVwZW5kZW50IHByaXZhY3kgcmV2aWV3',
+    ]
 ]
 
 
