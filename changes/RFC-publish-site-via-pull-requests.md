@@ -30,11 +30,11 @@ Only one publication is in progress at a time.
 
 1. **Build.** Build from a known merged commit of `GrokForum/crimewatch-sa` with `CW_INDEXABLE` unset. Run the site gate, the privacy gate and the existing content checks. Record the source commit in the publication description.
 2. **Copy.** Fetch `GrokForum/crimewatch-site` and create a fresh branch, for example `publish/<date>-<source-commit>`, from the current site `main` in a clean checkout. Record that site commit as the base. Copy the built tree only with `pipeline/publish_to_site.sh`. If the copy produces no change, stop without creating a commit or pull request.
-3. **Commit.** Check the diff and confirm that every preserved site path is unchanged and that no local-only file is present. Commit as `GrokForum <319833888+GrokForum@users.noreply.github.com>`.
+3. **Commit.** Check the diff and confirm that every preserved site path is unchanged and that no file that must remain unpublished is present. Commit as `GrokForum <319833888+GrokForum@users.noreply.github.com>`.
 4. **Push the branch.** Push with an explicit refspec to that new branch in `https://github.com/GrokForum/crimewatch-site.git`. Never push to `main`, and never force-push.
 5. **Open a pull request.** Open a pull request against `crimewatch-site` `main`. Its description names the source commit, the site base commit, the head commit and the change type, so the release coordinator can merge a daily edition without further approval.
 6. **Wait for the check.** Wait, for a bounded time, until `pr-check / build-and-test` from GitHub Actions reports success on the exact head commit of the pull request.
-7. **Merge.** The release coordinator confirms that the site `main` is still the recorded base, that the pull request head is the commit that passed, and, for a normal change, that CAB approval applies to that content. The release coordinator then squash-merges with `gh pr merge <number> --repo GrokForum/crimewatch-site --squash --match-head-commit <head-sha>`, without `--delete-branch`. The branch is kept.
+7. **Merge.** The release coordinator confirms that the site `main` is still the recorded base, that the pull request head is the commit that passed, and, for a normal change, that approval by the CAB applies to that content. The release coordinator then squash-merges with `gh pr merge <number> --repo GrokForum/crimewatch-site --squash --match-head-commit <head-sha>`, without `--delete-branch`. The branch is kept.
 8. **Verify.** Confirm that the merged tree is identical to the tree that passed the check. Wait, for a bounded time, for the GitHub Pages deployment of the merged commit to succeed. Then check the live site at https://crimewatch.grokforum.site/: the live `manifest.json` and a sample of changed and unchanged files match the merged files, removed files are no longer served, and the DRAFT banner, noindex and `robots.txt` restrictions remain.
 
 ## Temporary exception before implementation
@@ -65,7 +65,7 @@ The revert must not remove or alter the site's `.github/`, `tests/` or `changes/
 
 ## Implementation and planned files
 
-After CAB approval, implement this proposal in a separate pull request.
+After approval by the CAB, implement this proposal in a separate pull request.
 
 - `GrokForum/crimewatch-sa`: add the branch, pull request, check and verification steps around `pipeline/publish_to_site.sh`, add tests, and update `pipeline/README.md` and the daily publication procedure.
 - `pipeline/publish_to_site.sh`, lines 18–19: reword the comment that begins "This mirrors the CrimeWatch deploy rsync". Proposed text: "Every publication copies its build with this script. It excludes changes/ and _config.yml and also preserves licence files, CNAME, README.md, STATUS.md, .git, and the root .github/ and tests/ folders." This removes the reference to a separate deployment copy. Update the similar comment on line 16 of `pipeline/tests/test_publish_to_site.py` at the same time. These are comment-only edits.
@@ -92,14 +92,14 @@ Use temporary local Git repositories and a fake GitHub interface, with no networ
 - A failed build or privacy gate prevents copying and pushing.
 - Failed, cancelled, skipped, missing and timed-out checks, and a successful check on a different commit or from a different application, all prevent merging.
 - A changed site `main` or a changed pull-request head prevents merging, as does a concurrent second publication.
-- A daily edition that passes its gates proceeds without per-edition approval; a normal change without CAB approval does not merge.
+- A daily edition that passes its gates proceeds without per-edition approval; a normal change without approval by the CAB does not merge.
 - A merged-tree mismatch, a failed Pages deployment, a missing live file or a live hash mismatch marks the publication as failed.
 - A revert pull request restores the previous content, preserves the site's own folders, and passes through the same check and merge steps. Run this rollback test before the first production use.
 - Disable each new guard in turn and confirm that at least one test fails.
 
 ## Settings change after implementation
 
-The first publication through the new flow is verified before the setting changes. After the implementation has two passing reviews on the same head, CAB approval, and a successful first publication verified on the live site, the release coordinator applies the ruleset already proposed in crimewatch-site #6 to `GrokForum/crimewatch-site` `main`:
+The first publication through the new flow is verified before the setting changes. After the implementation has two passing reviews on the same head, approval by the CAB, and a successful first publication verified on the live site, the release coordinator applies the ruleset already proposed in crimewatch-site #6 to `GrokForum/crimewatch-site` `main`:
 
 - Require the status check `pr-check / build-and-test` from GitHub Actions (integration 15368).
 - Require no approving pull-request review, so the single repository account can still merge. Publishing instructions prohibit direct pushes to `main`.
@@ -115,4 +115,4 @@ All tests above pass. A publication and a revert both complete through pull requ
 
 Leave this documentation pull request unmerged, or revert its merge with a forward commit, to return to the content at `e4fa8748009d1141f02d16775ff6977c20b00370`.
 
-If the implemented flow later needs to be withdrawn, pause publications. The release coordinator removes the site's required check and pull-request requirement only with CAB approval, records that settings change, and then reverts the implementation through a pull request. The root `.github/` and `tests/` exclusions, and the protection against force pushes and deletion, remain.
+If the implemented flow later needs to be withdrawn, pause publications. The release coordinator removes the site's required check and pull-request requirement only with approval by the CAB, records that settings change, and then reverts the implementation through a pull request. The root `.github/` and `tests/` exclusions, and the protection against force pushes and deletion, remain.
