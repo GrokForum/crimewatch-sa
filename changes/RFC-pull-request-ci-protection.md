@@ -12,9 +12,9 @@ Find build, test and local-only-file problems before a change reaches main, and 
 
 ## Files
 
-- .github/workflows/pr-check.yml: new workflow.
+- .github/workflows/pr-check.yml: new workflow, including the PEM and private-data checks.
 - .github/CODEOWNERS: assigns /.github/ to @GrokForum.
-- pipeline/tests/test_pull_request_ci.py: tests the workflow and the local-only-file check.
+- pipeline/tests/test_pull_request_ci.py: tests the workflow and the local-only-file check, including uppercase and mixed-case paths.
 - changes/RFC-pull-request-ci-protection.md: this record.
 
 ## Design
@@ -24,6 +24,12 @@ The workflow runs on every pull request to main, without a path filter, and can 
 This repository has no deployment workflow. The new workflow uses the same pinned actions, Python 3.13 and pinned requirements.txt as .github/workflows/nightly.yml. It runs the full test suite, the data-quality and privacy checks, builds the static site and checks the generated site with the same commands as that workflow.
 
 The pull-request check uses the committed data, whose sizes and hashes the test suite verifies against data/manifest.json. Downloading and re-ingesting the official SAPS workbook remains part of the nightly workflow, so pull requests do not depend on the availability of that external download.
+
+## Additional checks
+
+The local-only-file check also fails when a .pem file is present at any depth, regardless of letter case, or when data/private/ or its contents are present at the root or in a nested directory, also regardless of letter case. The only exception is the regular file at exactly ci/certs/saps-chain.pem, a public certificate chain. This is the only PEM file tracked in this repository.
+
+The tests cover uppercase and mixed-case versions of every guarded pattern, the new patterns and the certificate exception. The commit before these additional checks was a28ac487093773125ba0ae5f367ce20a05357eb3; they can be undone by reverting the commit that adds them.
 
 ## What stays
 

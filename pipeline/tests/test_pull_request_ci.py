@@ -122,3 +122,97 @@ def test_local_only_guard_rejects_files(tmp_path, pattern, name):
 def test_local_only_guard_rejects_dangling_symlink(tmp_path):
     (tmp_path / "broken.env").symlink_to(tmp_path / "missing")
     assert run_guard(tmp_path).returncode != 0
+
+
+@pytest.mark.parametrize("pattern,name", BLOCKED)
+@pytest.mark.parametrize("case", ["upper", "mixed"])
+def test_local_only_guard_rejects_case_variants(tmp_path, pattern, name, case):
+    if case == "upper":
+        name = name.upper()
+    else:
+        name = "".join(c.upper() if i % 2 == 0 else c.lower() for i, c in enumerate(name))
+    path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic-content-not-for-logs")
+    result = run_guard(tmp_path)
+    assert result.returncode != 0
+    assert "Unexpected local-only files" in result.stdout
+    assert "synthetic-content-not-for-logs" not in result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("name", [
+    "key.pem",
+    "a/b/key.pem",
+    "a/b/key.PEM",
+    "a/b/key.PeM",
+    ".pem",
+    "ci/certs/other.pem",
+    "CI/certs/saps-chain.pem",
+    "ci/certs/saps-chain.PEM",
+    "ci/Certs/saps-chain.PeM",
+    "nested/ci/certs/saps-chain.pem",
+    "data/private/evidence.txt",
+    "data/private/nested/evidence.txt",
+    "DATA/PRIVATE/evidence.txt",
+    "Data/Private/evidence.txt",
+    "nested/deeper/data/private/evidence.txt",
+    "nested/DATA/pRiVaTe/evidence.txt",
+])
+def test_local_only_guard_rejects_pem_and_private_data(tmp_path, name):
+    cert = tmp_path / "ci" / "certs" / "saps-chain.pem"
+    cert.parent.mkdir(parents=True)
+    cert.write_text("synthetic public certificate")
+    path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic-content-not-for-logs")
+    result = run_guard(tmp_path)
+    assert result.returncode != 0
+    assert "Unexpected local-only files" in result.stdout
+    listed = result.stdout.splitlines()[1:]
+    assert "./" + name in listed or any(
+        ("./" + name).startswith(item + "/") for item in listed
+    ), result.stdout
+    assert "./ci/certs/saps-chain.pem" not in listed
+    assert "synthetic-content-not-for-logs" not in result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("name", [
+    "ci/certs/saps-chain.pem",
+    "data/public/file.txt",
+    "data/private-summary.txt",
+    "assets/private/file.txt",
+    "notes.pem.txt",
+])
+def test_local_only_guard_accepts_public_certificate_and_other_files(tmp_path, name):
+    path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("synthetic")
+    result = run_guard(tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("kind", ["pem", "symlink", "private", "empty-private"])
+def test_new_local_only_patterns_fail_detection_when_removed(tmp_path, kind):
+    script = guard_script()
+    pem = """ -o '(' -iname '*.pem' ! '(' -path './ci/certs/saps-chain.pem' -type f ')' ')'"""
+    private = """ -o -ipath './data/private' -o -ipath '*/data/private'"""
+    if kind == "pem":
+        (tmp_path / "key.PEM").write_text("synthetic")
+    elif kind == "symlink":
+        (tmp_path / "key.pem").symlink_to(tmp_path / "missing")
+    elif kind == "private":
+        (tmp_path / "nested" / "data" / "private").mkdir(parents=True)
+        (tmp_path / "nested" / "data" / "private" / "file.txt").write_text("synthetic")
+    else:
+        (tmp_path / "data" / "PRIVATE").mkdir(parents=True)
+    remove = pem if kind in ("pem", "symlink") else private
+    assert script.count(remove) == 1
+    assert run_guard(tmp_path).returncode != 0
+    assert run_guard(tmp_path, script.replace(remove, "", 1)).returncode == 0
+
+
+def test_certificate_exception_does_not_allow_symlink(tmp_path):
+    cert = tmp_path / "ci" / "certs" / "saps-chain.pem"
+    cert.parent.mkdir(parents=True)
+    cert.symlink_to(tmp_path / "missing")
+    assert run_guard(tmp_path).returncode != 0

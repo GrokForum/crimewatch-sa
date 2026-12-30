@@ -34,7 +34,7 @@ jobs:
       - name: Check that local-only files are absent
         run: |
           set -euo pipefail
-          found=$(find . -path ./.git -prune -o '(' -iname '*.local.*' -o -iname '*.env' -o -iname '*.env.*' -o -iname 'drafts-local' -o -iname '*private-evidence*' -o -iname '*private_evidence*' -o -iname '*private evidence*' -o -iname 'secrets' ')' -print)
+          found=$(find . -path ./.git -prune -o '(' -iname '*.local.*' -o -iname '*.env' -o -iname '*.env.*' -o -iname 'drafts-local' -o -iname '*private-evidence*' -o -iname '*private_evidence*' -o -iname '*private evidence*' -o -iname 'secrets' -o '(' -iname '*.pem' ! '(' -path './ci/certs/saps-chain.pem' -type f ')' ')' -o -ipath './data/private' -o -ipath '*/data/private' ')' -print)
           if [ -n "$found" ]; then
             echo "Unexpected local-only files in the checkout:"
             echo "$found"
