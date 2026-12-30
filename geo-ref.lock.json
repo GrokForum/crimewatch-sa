@@ -1,5 +1,5 @@
 {
-  "_comment": "Shared geography key pin (Wave 2 shared groundwork). The reference files vendored under data/geo/ are byte copies of the files served from the pinned tag; the generator and tests fail closed if a vendored copy does not match its sha256 here.",
+  "_comment": "Shared geography key pin. The reference files vendored under data/geo/ are byte copies of the files served from the pinned tag; the generator and tests fail closed if a vendored copy does not match its sha256 here.",
   "source_repo": "GrokForum/watch-directory",
   "source_base_url": "https://watch.grokforum.site/data/v1/geo/",
   "tag": "geo-v1.0.0",
