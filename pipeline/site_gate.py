@@ -72,7 +72,30 @@ GC_BADGE_IMG = f'<img src="{GC_BADGE_SRC}" alt="Views for this page">'
 EXPECTED_CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; "
                 "img-src 'self' https://grokforum.goatcounter.com; "
                 "base-uri 'none'; form-action 'none'")
-JEKYLL_EXCLUDES = ("README.md", "changes/", "STATUS.md", "tests/")
+JEKYLL_EXCLUDES = ("README.md", "changes/", "STATUS.md", "tests/",
+                   "LICENSE", "LICENSE-DATA", "COMMERCIAL.md")
+
+def jekyll_excludes(cfg_text: str) -> set:
+    """Read the generated configuration: one top-level exclude list, matched as exact entries.
+
+    Any other syntax fails closed, including an include list that could serve an excluded file.
+    """
+    excluded = set()
+    in_list = False
+    for line in cfg_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if line == "exclude:" and not in_list:
+            in_list = True
+            continue
+        m = re.fullmatch(r"  - ([A-Za-z0-9_.-]+/?)", line)
+        if in_list and m:
+            excluded.add(m.group(1))
+            continue
+        return set()
+    return excluded
+
 
 HIDDEN_TAGS = ("template", "textarea", "noscript", "script", "style")
 HIDDEN_META = re.compile(r"(?is)<meta\b[^>]*\bnoindex\b")
@@ -480,8 +503,9 @@ def check_site(site: Path = DEFAULT_SITE, private_names=None, indexable=None, ho
     cfg = site / "_config.yml"
     if cfg.is_file():
         cfg_text = cfg.read_text(encoding="utf-8")
+        excluded = jekyll_excludes(cfg_text)
         for name in JEKYLL_EXCLUDES:
-            if name not in cfg_text:
+            if name not in excluded:
                 fails.append(f"_config.yml: must exclude {name}")
     if "method/index.html" in {p.relative_to(site).as_posix() for p in site.rglob("*.html")}:
         method_html = (site / "method" / "index.html").read_text(encoding="utf-8")

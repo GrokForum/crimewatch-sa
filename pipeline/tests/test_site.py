@@ -275,7 +275,7 @@ def test_every_html_page_has_eoe_notice(site):
         assert '<abbr title="Errors and omissions excepted">E&amp;OE</abbr>.' in html, path
         assert "E&OE." not in html, path
         assert "Findings are subject to the source data." in html, path
-        assert 'Our methodology is published on the <a href="/method/">Method and sources</a> page.' in html, path
+        assert 'Our methodology is published on the <a href="/method/">Method</a> page.' in html, path
         assert f'Report errors to <a href="mailto:{addr}">{addr}</a>; confirmed errors will be retracted.' in html, path
 
 
