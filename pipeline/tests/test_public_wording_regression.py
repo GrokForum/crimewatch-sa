@@ -143,7 +143,9 @@ def test_factual_methodology_and_privacy_rules_remain(site):
     assert "AI research assistants" in method
     assert "Where a bot derived a number, the page says it is arithmetic from the official counts and shows the inputs." in method
     assert "AI-derived arithmetic from the official counts" in readme
-    section = method.split("<h2>Privacy rules</h2>", 1)[1].split("</ol>", 1)[0]
+    assert '<a href="/privacy/">' in method.split("<h2>Privacy rules and visitors</h2>", 1)[1].split("<h2>", 1)[0]
+    privacy = html.unescape((site / "privacy/index.html").read_text(encoding="utf-8"))
+    section = privacy.split('<section id="shared-privacy">', 1)[1].split("<h3>Privacy rules for watch sites</h3>", 1)[1].split("</ol>", 1)[0]
     assert [html.unescape(x) for x in re.findall(r"<li>(.*?)</li>", section, re.S)] == content.PRIVACY_RULES
     assert len(content.PRIVACY_RULES) == 10
 
