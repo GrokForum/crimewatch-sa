@@ -10,7 +10,7 @@ AI research assistants working under a human owner draft the figures. Any derive
 
 Every figure links to its source, and its fact label indicates what the cited evidence supports. Corrections can be requested at privacy@grokforum.site.
 
-This repository is public. The site it generates is a DRAFT: every page carries a visible DRAFT banner and a robots `noindex` meta, and `robots.txt` disallows all crawling. Content and data updates are published after the required automated checks and reviews pass. Changes to code, methods, rules or configuration require prior approval.
+This repository is public. The site it generates is a DRAFT: every page carries a visible DRAFT banner and a robots `noindex` meta, and `robots.txt` disallows all crawling. Content and data updates are published after automatic checks and reviews. Any content that names a private person receives an independent privacy review before publication. Changes to code, methods, rules or configuration require prior approval.
 
 ## Pipeline
 
@@ -58,7 +58,7 @@ The derived files' sizes and sha256 are pinned in `data/manifest.json`. The CSVs
 
 ## Change process
 
-DEV work happens on a branch. A change is reviewed before it is merged. Rollback is git. Content and data updates are published when the required checks pass; changes to code, methods, rules or configuration require prior approval.
+DEV work happens on a branch. A change is reviewed before it is merged. Rollback is git. Content and data updates are published after automatic checks and reviews. Any content that names a private person receives an independent privacy review before publication. Changes to code, methods, rules or configuration require prior approval.
 
 
 ## Licence
