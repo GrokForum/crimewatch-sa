@@ -27,4 +27,6 @@ exec rsync -a --delete \
   --exclude STATUS.md \
   --exclude _config.yml \
   --exclude changes/ \
+  --exclude /.github \
+  --exclude /tests \
   "$src"/ "$dst"/
