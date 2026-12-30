@@ -1,0 +1,58 @@
+# A read-only pull-request check. This workflow never deploys.
+name: Pull request check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: pr-check / build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check that local-only files are absent
+        run: |
+          set -euo pipefail
+          found=$(find . -path ./.git -prune -o '(' -iname '*.local.*' -o -iname '*.env' -o -iname '*.env.*' -o -iname 'drafts-local' -o -iname '*private-evidence*' -o -iname '*private_evidence*' -o -iname '*private evidence*' -o -iname 'secrets' ')' -print)
+          if [ -n "$found" ]; then
+            echo "Unexpected local-only files in the checkout:"
+            echo "$found"
+            exit 1
+          fi
+          echo "No local-only files found."
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Data-quality gate
+        run: python pipeline/dq_check.py data/saps_q2_2026_27_long.csv
+      - name: POPIA gate (data)
+        run: python pipeline/popia_gate.py data
+      - name: Build static site
+        run: python pipeline/build_site.py build/site
+      - name: POPIA and hygiene gate (generated site)
+        run: python pipeline/site_gate.py build/site
