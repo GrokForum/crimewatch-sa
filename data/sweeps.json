@@ -3,6 +3,177 @@
   "disclaimer": "We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at privacy@grokforum.site and we will review the link.",
   "days": [
     {
+      "date": "2026-12-31",
+      "compiled_sast": "about 05:53 SAST",
+      "summary": "SAPS reports 168,090 arrests in festive-season operations since 12 October; Police arrest suspect over Nyanga triple murder and three others over earlier robbery; Three men face murder charges over killing of metro police officer in Springs; Police open two murder cases and an inquest after three people shot dead in Burgersdorp; Three men arrested in Randburg with detonators during investigation into alleged cash-in-transit robbery plot; Two men charged over jewellery store robbery apply for bail in Durban; Bheki Cele urges police to find those responsible for murder of Sbahle Mpisane; SAPS reports eight-year prison sentences for two men convicted of stock theft near Potchefstroom.",
+      "items": [
+        {
+          "id": "2026-12-31-festive-operations",
+          "kind": "official",
+          "title": "SAPS reports 168,090 arrests in festive-season operations since 12 October",
+          "place": "South Africa",
+          "summary": "SAPS National Commissioner Fannie Masemola said on 30 December 2026 that, since the launch of Safer Festive Season Operations on 12 October 2026, SAPS and other law enforcement agencies and government departments had arrested a total of 168,090 suspects for various crimes. He said detectives had arrested more than 22,000 wanted suspects and that 5,917 illegal liquor outlets had been shut down. These are police-recorded operational counts, not convictions.",
+          "label": "Proven",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 30 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138229556444066294"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-nyanga-arrests",
+          "kind": "x-pulse",
+          "title": "Police arrest suspect over Nyanga triple murder and three others over earlier robbery",
+          "place": "Nyanga, Western Cape",
+          "summary": "SAPS said detectives arrested a 40-year-old suspect on 29 December 2026 over the killing of three men in Nyanga on 27 December. Police said the killings were revenge for an earlier robbery at a hair salon that had not been reported to police, and that innocent victims were killed when the alleged gunman could not locate the robbery suspects. Police arrested three robbery suspects. SAPS said the four were expected to appear at the Athlone court on 30 December 2026.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 30 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138154639178510562"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-springs-empd",
+          "kind": "news",
+          "title": "Three men face murder charges over killing of metro police officer in Springs",
+          "place": "Springs, Gauteng",
+          "summary": "IOL reported that three men aged between 25 and 38 were arrested in connection with the murder of an off-duty Ekurhuleni Metro Police Department officer in Springs on 13 November 2026, while he was responding to a report of a housebreaking. Another man was injured. Two suspects were arrested on 19 December and a third on 29 December 2026, according to EMPD. All three face murder charges, and the third suspect is expected to appear before the Springs Magistrate’s Court.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL (30 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-30-three-suspects-arrested-for-murder-of-empd-officer-eddie-mothibe/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-burgersdorp-shooting",
+          "kind": "x-pulse",
+          "title": "Police open two murder cases and an inquest after three people shot dead in Burgersdorp",
+          "place": "Burgersdorp, Eastern Cape",
+          "summary": "SAPS said police opened two murder cases and an inquest after three people, including an off-duty police trainee, were found dead with gunshot wounds in Burgersdorp on 27 December 2026 at about 11:10 SAST. Police suspect that one of the dead, a 38-year-old security officer, shot the other two and then himself, using a firearm booked out from his employer, and said the incident may be linked to a relationship dispute. Police said no arrest was made and the firearm would undergo ballistic analysis.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 30 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138239030445703197"
+            },
+            {
+              "title": "The Citizen (30 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/saps-trainee-killed-in-apparent-double-murder-suicide/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-randburg-detonators",
+          "kind": "x-pulse",
+          "title": "Three men arrested in Randburg with detonators during investigation into alleged cash-in-transit robbery plot",
+          "place": "Randburg, Gauteng",
+          "summary": "SAPS said police arrested three men, aged 32, 37 and 43, in Randburg on 30 December 2026 during an operation following information about an alleged planned cash-in-transit robbery. Police said they recovered instantaneous electric detonators and vehicles sought by police. The suspects face charges of possession of a suspected stolen motor vehicle and possession of instantaneous electric detonators.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 30 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138393700757803310"
+            },
+            {
+              "title": "TimesLIVE (30 December 2026)",
+              "url": "https://www.timeslive.co.za/news/south-africa/2026-12-30-three-arrested-with-detonators-in-randburg-police-say/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-durban-jewellery-robbery-bail",
+          "kind": "news",
+          "title": "Two men charged over jewellery store robbery apply for bail in Durban",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "IOL reported that two men, aged 33 and 35, applied for bail in the Durban Magistrates’ Court on 30 December 2026. They face charges of murder, multiple counts of attempted murder, housebreaking with intent to rob and robbery in connection with a jewellery store robbery on 10 December 2026.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL (30 December 2026)",
+              "url": "https://iol.co.za/news/south-africa/kwazulu-natal/2026-12-30-two-accused-in-umhlanga-jewellery-store-robbery-apply-for-bail/"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-mpisane-investigation",
+          "kind": "x-pulse",
+          "title": "Bheki Cele urges police to find those responsible for murder of Sbahle Mpisane",
+          "place": "Johannesburg, Gauteng",
+          "summary": "SABC News reported on 30 December 2026 that former Police Minister Bheki Cele urged police to track down and arrest those responsible for the murder of fitness influencer Sbahle Mpisane.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SABC News (@SABCNews, 30 December 2026)",
+              "url": "https://x.com/SABCNews/status/2138259745991454768"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-potchefstroom-stock-theft",
+          "kind": "x-pulse",
+          "title": "SAPS reports eight-year prison sentences for two men convicted of stock theft near Potchefstroom",
+          "place": "Potchefstroom, North West",
+          "summary": "SAPS reported that the Potchefstroom Regional Court found two men guilty on 9 December 2026 of stock theft and contravening the Immigration Act, and sentenced both to eight years of direct imprisonment. The case concerned a cow slaughtered on a farm near Potchefstroom, discovered on 12 October 2026; SAPS gave the estimated value of the cow as R150,000.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 30 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138396519501824440"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "compiled_sast": "about 05:58 SAST",
       "summary": "SAPS identifies 87,951 unresolved cases involving women and children; three men shot dead in Nyanga as police register three counts of murder; Tubatse police investigate murder of 35-year-old man allegedly beaten to death over donkey theft accusations; 28-year-old murder suspect appears in Senwabarwana court after arrest; SAPS reports 18,045 arrests during Christmas week crime crackdown; police sergeant arrested in George on charges of attempted murder and robbery; no arrests after three armed men attack two people at a farm outside Rossouw on Christmas Day; seven armed men hold occupants of a KwaZulu-Natal home and steal R15,000 in stokvel funds; SAPS reports 51 arrests and 18 vehicles recovered in and around Musina; missing infant found in Mpumalanga and woman charged with kidnapping; police shoot and injure 38-year-old man in Sekhukhune, and IPID was notified; poachers kill a mother rhino and her calf at a private game reserve in KwaZulu-Natal.",
