@@ -3,6 +3,146 @@
   "disclaimer": "We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at privacy@grokforum.site and we will review the link.",
   "days": [
     {
+      "date": "2027-01-01",
+      "compiled_sast": "about 05:57 SAST",
+      "summary": "Man charged with possession offences after Soweto explosion killed two and injured six; Police investigate murder after man shot dead in KwaNojoli; Police arrest suspect over alleged hijacking and kidnapping of Motherwell taxi driver; Two men accused over Durban jewellery robbery granted bail; Inquest into death of Anele Tembe postponed to January 2027; Gauteng Police Commissioner reports more than 1,000 arrests in crime-prevention operation; Criminology experts urge action against organisers and financiers of violent crime.",
+      "items": [
+        {
+          "id": "2027-01-01-soweto-explosion",
+          "kind": "news",
+          "title": "Man charged with possession offences after Soweto explosion killed two and injured six",
+          "place": "Soweto, Gauteng",
+          "summary": "SAPS said an explosion occurred in Soweto at approximately 21:40 on 30 December 2026. Police said two people died and six others were injured, and that they recovered two vehicles suspected to be stolen and three firearms. A man, 47, was arrested and charged with possession of suspected stolen motor vehicles, as well as possession of unlicensed firearms and ammunition. IOL reported that the cause of the explosion had yet to be established and that police had not confirmed whether the recovered firearms or vehicles were linked to the blast.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 31 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138550222200430596"
+            },
+            {
+              "title": "IOL (31 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-31-man-arrested-after-deadly-dobsonville-explosion-leaves-two-dead-six-injured/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-kwanojoli-shooting",
+          "kind": "official",
+          "title": "Police investigate murder after man shot dead in KwaNojoli",
+          "place": "KwaNojoli, Eastern Cape",
+          "summary": "SAPS said KwaNojoli police opened a murder case for investigation after a man, 45, was fatally shot in the early hours of 31 December 2026. Police said the motive was unknown and that no arrests had been made at the time of its statement.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 31 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138591870502486266"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-motherwell-kidnapping",
+          "kind": "official",
+          "title": "Police arrest suspect over alleged hijacking and kidnapping of Motherwell taxi driver",
+          "place": "Motherwell, Eastern Cape",
+          "summary": "SAPS said a man, 41, was arrested in connection with an alleged hijacking and kidnapping of a taxi driver in Motherwell on 11 December 2026. Police allege that armed men took the driver away and that the suspects began removing the engine from his taxi. SAPS said the suspect is expected to appear before the Motherwell Magistrate's Court on 4 January 2027 on charges of hijacking and kidnapping, and that police are still tracing other suspects.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 31 December 2026)",
+              "url": "https://x.com/SAPoliceService/status/2138593045012525111"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-durban-robbery-bail",
+          "kind": "news",
+          "title": "Two men accused over Durban jewellery robbery granted bail",
+          "place": "Durban, KwaZulu-Natal",
+          "summary": "IOL reported that the Durban Magistrates' Court granted two men R10,000 bail each. The men face charges of murder, six counts of attempted murder, housebreaking with intent to rob, and robbery over a jewellery store robbery in Durban on 10 December 2026. The stolen jewellery was allegedly sold for R690,000 in Pietermaritzburg, according to IOL.",
+          "label": "Alleged",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL (31 December 2026)",
+              "url": "https://iol.co.za/news/south-africa/kwazulu-natal/2026-12-31-umhlanga-jewellery-robbery-stolen-items-allegedly-sold-for-r690000/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-cape-town-tembe-inquest",
+          "kind": "news",
+          "title": "Inquest into death of Anele Tembe postponed to January 2027",
+          "place": "Cape Town, Western Cape",
+          "summary": "IOL reported that the inquest into the death of Anele Tembe, who died in Cape Town on 11 April 2021, has been postponed to January 2027. The inquest is examining the circumstances of her death and whether anyone can be held responsible. IOL reported that the evidence heard included CCTV footage and inconclusive DNA findings. Whether foul play was involved has not been established.",
+          "label": "Established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "IOL (31 December 2026)",
+              "url": "https://iol.co.za/news/crime-and-courts/2026-12-31-cctv-dna-and-domestic-violence-claims-examined-in-anele-tembe-inquest/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-gauteng-crime-prevention-arrests",
+          "kind": "x-pulse",
+          "title": "Gauteng Police Commissioner reports more than 1,000 arrests in crime-prevention operation",
+          "place": "Gauteng",
+          "summary": "SABC News reported on 31 December 2026 that Gauteng Police Commissioner Lieutenant General Tommy Mthombeni said more than 1,000 people had been arrested for various offences since the previous day as part of a crime-prevention operation. This is a police operational count of arrests, not a count of convictions.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SABCNews",
+              "role": "media",
+              "display": "@SABCNews"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SABC News (@SABCNews, 31 December 2026)",
+              "url": "https://x.com/SABCNews/status/2138706027289731351"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01-organised-violent-crime",
+          "kind": "news",
+          "title": "Criminology experts urge action against organisers and financiers of violent crime",
+          "place": "South Africa",
+          "summary": "The Citizen reported on 31 December 2026 that criminology and security experts said law enforcement needed to target those who finance, organise and benefit from violent crime, as well as the people who carry it out. The experts pointed to alleged police corruption, organised syndicates and overstretched detectives. Their explanations are assessments of the causes of violent crime.",
+          "label": "Not established",
+          "handles": [],
+          "sources": [
+            {
+              "title": "The Citizen (31 December 2026)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "compiled_sast": "about 05:53 SAST",
       "summary": "SAPS reports 168,090 arrests in festive-season operations since 12 October; Police arrest suspect over Nyanga triple murder and three others over earlier robbery; Three men face murder charges over killing of metro police officer in Springs; Police open two murder cases and an inquest after three people shot dead in Burgersdorp; Three men arrested in Randburg with detonators during investigation into alleged cash-in-transit robbery plot; Two men charged over jewellery store robbery apply for bail in Durban; Bheki Cele urges police to find those responsible for murder of Sbahle Mpisane; SAPS reports eight-year prison sentences for two men convicted of stock theft near Potchefstroom.",
