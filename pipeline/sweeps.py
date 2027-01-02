@@ -24,12 +24,13 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
 import site_content as C
 from popia_gate import EMAIL_RE, ID_RE, PHONE_RE
+import internal_names
 import minor_guard
 import place_guard
 import redaction_guard
@@ -355,6 +356,7 @@ def validate(catalog: dict) -> list[str]:
     if not isinstance(days, list) or not days:
         fails.append("catalog has no days")
         return fails
+    fails.extend(internal_names.check_catalog(catalog))
     hosts = _source_hosts()
     place_allow, place_errors = place_guard.load_allowlist()
     fails.extend(place_errors)
@@ -450,14 +452,47 @@ def _url_date(url: str) -> date | None:
     return None
 
 
+def _balanced_brackets(text: str) -> str:
+    """Close brackets left open by taking only the start of a source title,
+    and drop closing brackets that have no opening one."""
+    pairs = {"(": ")", "[": "]", "{": "}"}
+    opening = {v: k for k, v in pairs.items()}
+    stack = []
+    out = []
+    for ch in text:
+        if ch in pairs:
+            stack.append(ch)
+            out.append(ch)
+        elif ch in opening:
+            if stack and stack[-1] == opening[ch]:
+                stack.pop()
+                out.append(ch)
+        else:
+            out.append(ch)
+    while stack:
+        out.append(pairs[stack.pop()])
+    return "".join(out)
+
+
 def _outlet_name(src: dict) -> str:
     """The outlet only: the source title when it is a plain outlet name, the
     part of it before the first comma when that is short, otherwise the host."""
     title = (src.get("title") or "").strip()
+    # Remove a bracketed month-first date, "(December 31, 2026)", because its
+    # comma would otherwise leave a partial date in the outlet name.
+    if "," in title:
+        for start, end, _d in _parse_title_dates(title):
+            before, after = title[:start].rstrip(), title[end:].lstrip()
+            if ("," in title[start:end] and before[-1:] in ("(", "[")
+                    and after[:1] in (")", "]")):
+                title = (before[:-1] + after[1:]).strip()
+                break
     head = title.split(",", 1)[0].strip()
     for cand in (title, head):
         if cand and _PLAIN_OUTLET_RE.match(cand) and len(cand.split()) <= 5:
-            return cand
+            balanced = _balanced_brackets(cand)
+            if any(ch.isalnum() for ch in balanced):
+                return balanced
     host = (urlparse(src.get("url") or "").hostname or "source").lower()
     return host[4:] if host.startswith("www.") else host
 
@@ -471,12 +506,99 @@ def masks_link_text(item: dict) -> bool:
     return bool(place_guard.PERSON_RE.search(text))
 
 
+# RFC-027: dates recorded on the source itself. Existing records have only a
+# title and a URL; the optional fields below are read if a future record has one.
+_SOURCE_DATE_FIELDS = ("date", "source_date", "published", "published_date", "published_at")
+_MONTH_LIST = (
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+)
+_MONTHS = {}
+for _i, _m in enumerate(_MONTH_LIST, 1):
+    _MONTHS[_m] = _i
+    _MONTHS[_m[:3]] = _i
+_MONTHS["sept"] = 9
+_MONTH_ALT = "|".join(sorted(_MONTHS, key=len, reverse=True))
+_FULL_DATE_RE = re.compile(
+    rf"(?i)(?<![0-9A-Za-z])(?:"
+    rf"(?P<d>[0-9]{{1,2}})\s+(?P<m>{_MONTH_ALT})\.?\s+(?P<y>20[0-9]{{2}})"
+    rf"|(?P<m2>{_MONTH_ALT})\.?\s+(?P<d2>[0-9]{{1,2}}),?\s+(?P<y2>20[0-9]{{2}})"
+    rf"|(?P<iso>20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}})"
+    rf")(?![0-9A-Za-z])"
+)
+def _parse_title_dates(text: str):
+    """Yield (position, end, date) for full dates, including the year, in text."""
+    for m in _FULL_DATE_RE.finditer(text):
+        try:
+            if m.group("iso"):
+                d = date.fromisoformat(m.group("iso"))
+            elif m.group("d"):
+                d = date(int(m.group("y")), _MONTHS[m.group("m").lower()], int(m.group("d")))
+            else:
+                d = date(int(m.group("y2")), _MONTHS[m.group("m2").lower()], int(m.group("d2")))
+        except ValueError:
+            continue
+        yield m.start(), m.end(), d
+
+
+def _title_date(title: str) -> date | None:
+    """A publication date written as a citation annotation in the source title:
+    "Outlet (@account, 31 December 2026)", "Outlet (31 December 2026)",
+    or "Outlet, 31 Dec 2026". A date inside the wording of a
+    headline ("Flooding on 3 December 2026 affected homes") is not taken as the
+    publication date."""
+    title = (title or "").strip()
+    for start, end, d in _parse_title_dates(title):
+        before = title[:start].rstrip()
+        after = title[end:].strip()
+        preceded = (
+            not before
+            or before[-1] in "([,;:|–—"
+            or before.endswith(" -")
+        )
+        followed = (
+            not after
+            or after[0] in ")],"
+            or after[0] == ";"
+        )
+        if preceded and followed:
+            return d
+    return None
+
+
+def _source_date(src: dict) -> date | None:
+    """Publication date of the source: a recorded date field, then the URL,
+    then the citation date in the source title."""
+    for key in _SOURCE_DATE_FIELDS:
+        value = src.get(key)
+        if not isinstance(value, str):
+            continue
+        value = value.strip()
+        m = re.fullmatch(r"(20[0-9]{2}-[0-9]{2}-[0-9]{2})(?:[T ][0-9]{2}:[0-9]{2}.*)?", value)
+        if m:
+            try:
+                if len(value) == 10:
+                    return date.fromisoformat(value)
+                datetime.fromisoformat(value.replace("Z", "+00:00"))
+                return date.fromisoformat(m.group(1))
+            except ValueError:
+                continue
+        parsed = list(_parse_title_dates(value))
+        if len(parsed) == 1 and parsed[0][0] == 0 and parsed[0][1] == len(value):
+            return parsed[0][2]
+    when = _url_date(src.get("url") or "")
+    if when is not None:
+        return when
+    title = src.get("title") or ""
+    return _title_date(title) if isinstance(title, str) else None
+
+
 def source_link_text(item: dict, src: dict, edition_date: str) -> str:
     """Link text for one source. The link itself is never dropped or changed."""
     title = src.get("title") or ""
     if not masks_link_text(item):
         return title
-    when = _url_date(src.get("url") or "")
+    when = _source_date(src)
     if when is not None:
         stamp = _long_date(when)
     else:

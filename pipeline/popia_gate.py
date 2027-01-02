@@ -217,6 +217,20 @@ def check_sweep_places(data_dir: Path = DATA_DIR) -> list:
 
 
 
+def check_sweep_internal_names(data_dir: Path = DATA_DIR) -> list:
+    """Internal-name check on data/sweeps.json (RFC-027); empty if there is no catalog."""
+    import internal_names
+
+    catalog_path = Path(data_dir) / "sweeps.json"
+    if not catalog_path.exists():
+        return []
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"sweeps.json: unreadable ({exc})"]
+    return internal_names.check_catalog(catalog)
+
+
 def check_station_keys(data_dir: Path = DATA_DIR) -> list:
     """Validate data/station_keys.json against POPIA patterns and uniqueness."""
     path = Path(data_dir) / "station_keys.json"
@@ -249,7 +263,7 @@ def main(argv):
     target = Path(argv[1]) if len(argv) > 1 else DATA_DIR
     failures = check_tree(target) if target.is_dir() else check_file(target)
     if target.is_dir():
-        failures = failures + check_sweep_places(target) + check_station_keys(target)
+        failures = failures + check_sweep_places(target) + check_station_keys(target) + check_sweep_internal_names(target)
     if failures:
         for item in failures:
             print("FAIL", item)
