@@ -3,6 +3,164 @@
   "disclaimer": "We may link to an external site that itself publishes personal information. We do not control other sites. If a link on this site leads to personal information that should not be public, tell us at privacy@grokforum.site and we will review the link.",
   "days": [
     {
+      "date": "2027-01-02",
+      "compiled_sast": "about 05:53 SAST",
+      "summary": "Two delivery workers rescued after alleged kidnapping for ransom; Man sentenced to life imprisonment for murder of Johannesburg woman; Police search for suspects after off-duty police officer shot dead in Cape Town; Suspect charged after shot fired at traffic officer's vehicle in Lusikisiki; Police report 360 arrests in Tshwane and 42 in Johannesburg during New Year operations; Police arrest ten suspects and seize firearm in Sabie illicit-mining operation; Suspect in alleged false testimony case due back in Pretoria court on 3 March 2027; Residents call for army to remain amid alleged illegal-mining gunfire in Randfontein.",
+      "items": [
+        {
+          "id": "2027-01-02-randfontein-kidnapping",
+          "kind": "news",
+          "title": "Two delivery workers rescued after alleged kidnapping for ransom",
+          "place": "Randfontein, Gauteng",
+          "summary": "IOL reported that two delivery workers were allegedly kidnapped in Johannesburg and taken to Randfontein, where their captors allegedly demanded R10 million. The Johannesburg Metropolitan Police Department said it rescued both men unharmed after a tip-off, and that six suspects were in custody while two others remained at large. The department said the case would be handed to SAPS for further investigation.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (1 January 2027)",
+              "url": "https://iol.co.za/news/crime-and-courts/2027-01-01-r10m-ransom-demand-how-a-delivery-job-ended-in-a-kidnapping-and-dramatic-rescue/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-johannesburg-life-sentence",
+          "kind": "news",
+          "title": "Man sentenced to life imprisonment for murder of Johannesburg woman",
+          "place": "Johannesburg, Gauteng",
+          "summary": "IOL reported that the Johannesburg High Court sentenced a man to life imprisonment for the murder of a pregnant woman in Johannesburg. This was a court sentence, distinct from a police arrest or charge.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "IOL",
+              "role": "media",
+              "display": "@IOL"
+            }
+          ],
+          "sources": [
+            {
+              "title": "IOL (@IOL, 1 January 2027)",
+              "url": "https://x.com/IOL/status/2138880270346731525"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-cape-town-police-officer",
+          "kind": "news",
+          "title": "Police search for suspects after off-duty police officer shot dead in Cape Town",
+          "place": "Manenberg, Western Cape",
+          "summary": "IOL reported that an off-duty police officer was found shot dead by city law-enforcement officers in Cape Town on the afternoon of 31 December 2026, and that Manenberg police were called to the scene. Police said the motive was unknown and that the investigation had been handed to the Hawks. Police were searching for the suspects at the time of the report.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "IOL (1 January 2027)",
+              "url": "https://iol.co.za/news/crime-and-courts/2027-01-01-off-duty-police-sergeant-shot-dead-in-athlone-industria/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-lusikisiki-traffic-officer",
+          "kind": "news",
+          "title": "Suspect charged after shot fired at traffic officer's vehicle in Lusikisiki",
+          "place": "Lusikisiki, Eastern Cape",
+          "summary": "eNCA reported that one person was arrested after a shot was fired at a traffic officer's vehicle in Lusikisiki during a drunk-driving operation. The officer had attended to people allegedly burning tyres during New Year celebrations. The suspect faces charges including attempted murder and unlawful discharge of a firearm in a public place, and is expected to appear in court on Monday 4 January 2027.",
+          "label": "Alleged",
+          "sources": [
+            {
+              "title": "eNCA (1 January 2027)",
+              "url": "https://www.enca.com/news/suspect-arrested-after-shooting-traffic-officer"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-gauteng-new-year-arrests",
+          "kind": "news",
+          "title": "Police report 360 arrests in Tshwane and 42 in Johannesburg during New Year operations",
+          "place": "Gauteng",
+          "summary": "SAPS said it arrested 360 suspects during the New Year's Eve crossover operation in Tshwane District. The Citizen reported a further 42 arrests in a Johannesburg operation. These are police counts of arrests, which included traffic, immigration, drugs and firearms matters, and are not counts of convictions.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 1 January 2027)",
+              "url": "https://x.com/SAPoliceService/status/2138956851819446322"
+            },
+            {
+              "title": "The Citizen (1 January 2027)",
+              "url": "https://www.citizen.co.za/news/south-africa/crime/more-than-400-suspects-arrested-in-gauteng-new-year-crackdown/"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-sabie-illicit-mining",
+          "kind": "official",
+          "title": "Police arrest ten suspects and seize firearm in Sabie illicit-mining operation",
+          "place": "Sabie, Mpumalanga",
+          "summary": "SAPS said police arrested ten suspects and confiscated an unlicensed firearm and 173 rounds of ammunition during an illicit-mining operation in Sabie. The arrests are police actions and do not establish guilt.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "SAPoliceService",
+              "role": "police",
+              "display": "@SAPoliceService"
+            }
+          ],
+          "sources": [
+            {
+              "title": "SAPS (@SAPoliceService, 1 January 2027)",
+              "url": "https://x.com/SAPoliceService/status/2139064882708312311"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-pretoria-court-return",
+          "kind": "news",
+          "title": "Suspect in alleged false testimony case due back in Pretoria court on 3 March 2027",
+          "place": "Pretoria, Gauteng",
+          "summary": "EWN reported that a man will return to the Pretoria Magistrate's Court on 3 March 2027 while investigations continue into allegations that he lied under oath before the Madlanga Commission of Inquiry.",
+          "label": "Alleged",
+          "handles": [
+            {
+              "handle": "ewnupdates",
+              "role": "media",
+              "display": "@ewnupdates"
+            }
+          ],
+          "sources": [
+            {
+              "title": "EWN (@ewnupdates, 1 January 2027)",
+              "url": "https://x.com/ewnupdates/status/2138993659412369681"
+            }
+          ]
+        },
+        {
+          "id": "2027-01-02-randfontein-mining-gunfire",
+          "kind": "news",
+          "title": "Residents call for army to remain amid alleged illegal-mining gunfire in Randfontein",
+          "place": "Randfontein, Gauteng",
+          "summary": "News24 reported that residents in Randfontein were affected by gunfire linked in its report to illegal mining and were asking for the army to stay. The report conveyed residents' request; it did not measure the effect of the army deployment.",
+          "label": "Established",
+          "handles": [
+            {
+              "handle": "News24",
+              "role": "media",
+              "display": "@News24"
+            }
+          ],
+          "sources": [
+            {
+              "title": "News24 (@News24, 1 January 2027)",
+              "url": "https://x.com/News24/status/2138960974165999905"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "compiled_sast": "about 05:57 SAST",
       "summary": "Man charged with possession offences after Soweto explosion killed two and injured six; Police investigate murder after man shot dead in KwaNojoli; Police arrest suspect over alleged hijacking and kidnapping of Motherwell taxi driver; Two men accused over Durban jewellery robbery granted bail; Inquest into death of Anele Tembe postponed to January 2027; Gauteng Police Commissioner reports more than 1,000 arrests in crime-prevention operation; Criminology experts urge action against organisers and financiers of violent crime.",
