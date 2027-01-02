@@ -1,0 +1,20 @@
+{
+  "algorithm": "sha256 of casefolded whole words or phrases separated by single spaces",
+  "blocked_sha256": [
+    "47a7db1ca5e0b95db0cd0b3d54b932535d3e74013fe97c767b324db89793555b",
+    "3b9a47df0879d5149f451cccdaedacbd6d3f620f6f7f1fb11f1e390a9c71ea59",
+    "850ca8e0ec3f2106b6a230cd36a86cf163b3b005dd2b6c94eafaf604cbdf03a8",
+    "a01e7b27894b0a59510a675d78228eb0101758c764edf482046229b5a04d81ae",
+    "2ef14060f7c45647e680cd38ab4c19cd04ac834ee9fbf305258003a7e99605d9",
+    "3d1bb9f68e6ac157317fdbd21d3a0c0c7e8caf8579ca7209f9db69e19861fce3",
+    "d7c5fd739a7ae277eb7dc33250ed77def5a13085cbc67ebc7a6b350c4929fbf2",
+    "099d2f3e4349d7668ada1e49dcf902ccf279305dc0298a62aac7211e30030147",
+    "5cb34c300fb9cd37c6e88f0dfde7ee8354bcf37cbb0165283a9d508ec661fa69",
+    "732fe7f34e7abdd7aa762c1a450b30001f49be30b4ed3c8e65290880c06b8348",
+    "bf5b1a77289a1fcacf2eb34c8c1ae7a0b6243b7c58437d175ff8ca1921e1021a"
+  ],
+  "allowed_public_method_references": [
+    "MediaWatch SA methodology",
+    "https://github.com/GrokForum/mediawatch-sa/blob/main/docs/METHODOLOGY.md"
+  ]
+}
