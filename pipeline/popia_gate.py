@@ -218,7 +218,7 @@ def check_sweep_places(data_dir: Path = DATA_DIR) -> list:
 
 
 def check_sweep_internal_names(data_dir: Path = DATA_DIR) -> list:
-    """Internal-name check on data/sweeps.json (RFC-027); empty if there is no catalog."""
+    """Internal-name check on data/sweeps.json; empty if there is no catalog."""
     import internal_names
 
     catalog_path = Path(data_dir) / "sweeps.json"

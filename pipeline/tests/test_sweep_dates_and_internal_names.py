@@ -1,4 +1,4 @@
-"""RFC-027: masked links show the source's own date, and the public catalog
+"""Masked links show the source's own date, and the public catalog
 refuses internal working names. Unit examples are invented."""
 import copy
 import json

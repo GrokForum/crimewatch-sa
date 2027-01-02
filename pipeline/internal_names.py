@@ -1,4 +1,4 @@
-"""Refuse internal working names in the public daily-sweep catalog (RFC-027).
+"""Refuse internal working names in the public daily-sweep catalog.
 
 The list stores hashes, like the site gate's list. Errors name the field, never
 the matched term.

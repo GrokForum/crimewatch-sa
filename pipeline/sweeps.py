@@ -506,7 +506,7 @@ def masks_link_text(item: dict) -> bool:
     return bool(place_guard.PERSON_RE.search(text))
 
 
-# RFC-027: dates recorded on the source itself. Existing records have only a
+# Dates recorded on the source itself. Existing records have only a
 # title and a URL; the optional fields below are read if a future record has one.
 _SOURCE_DATE_FIELDS = ("date", "source_date", "published", "published_date", "published_at")
 _MONTH_LIST = (
@@ -526,6 +526,8 @@ _FULL_DATE_RE = re.compile(
     rf"|(?P<iso>20[0-9]{{2}}-[0-9]{{2}}-[0-9]{{2}})"
     rf")(?![0-9A-Za-z])"
 )
+
+
 def _parse_title_dates(text: str):
     """Yield (position, end, date) for full dates, including the year, in text."""
     for m in _FULL_DATE_RE.finditer(text):
